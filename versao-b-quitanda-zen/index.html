@@ -1053,7 +1053,8 @@ function transferModal(){ modal(`<div class="big">📲</div><h2>${t('xfer')[0]}<
    <button class="btn ghosty" data-act="mclose">${t('close')}</button>`);
   saveCode().then(c=>{ const el=$('xcode'); if(el) el.value=c; }).catch(()=>{}); }
 function gain(xp,co){
-  xp=Math.round(xp*(1+(S.decor.length+S.ev.got.length)/100)*lapBonus());   // cada decoração e cada prêmio de evento dá +1% XP co=Math.round(co*lapBonus()); S.xp+=xp; S.coins+=co; S.stats.xp+=xp;
+  xp=Math.round(xp*(1+(S.decor.length+S.ev.got.length)/100)*lapBonus());   // cada decoração e cada prêmio de evento dá +1% XP
+  co=Math.round(co*lapBonus()); S.xp+=xp; S.coins+=co; S.stats.xp+=xp;
   const ups=[]; while(S.xp>=need(S.level)){ S.xp-=need(S.level); S.level++; ups.push(S.level); }
   if(ups.length) levelUp(ups); return xp;
 }

@@ -92,6 +92,8 @@ Os itens do tabuleiro com arte ficam em `versao-b-quitanda-zen/itens/<código>.w
 
 **Celular de tela baixa (27/11/2026, Quitanda e Rota):** em telas de até ~780 dp de altura (`@media (max-height:780px)`), o tabuleiro ganha espaço com topo, pedidos, cestos e menu mais enxutos; a barra de informação ficou em linha e com altura fixa, para o tabuleiro não mudar de tamanho ao tocar num item. Na Rota, o espaço do Selo só aparece a partir da fase que o explica (`SEAL_TUT`) e os cestos usam nomes curtos (`CURTO`). Na Quitanda, o painel do mapa se chama "Mapa das Feiras" (antes "Rota das Feiras", o nome do outro jogo). Detalhes e medidas nas seções 3.17 e 4.15 do `design-de-jogo.md`.
 
+**XP e nível travados (corrigido em 03/12/2026, Quitanda):** desde a mecânica de eventos (19/11/2026), um comentário na função `gain()` engolia o resto da linha, e as entregas, missões, receitas e álbum deixaram de creditar XP e moedas; o nível ficava parado em qualquer volta. A linha foi separada. O XP e as moedas não creditados nesse período não voltam.
+
 **Valor dos pedidos:** cada pedido mostra quantas moedas paga (`orderPay(o)`, a mesma conta que `deliver()` credita). Na Quitanda: itens (`COV`) com o bônus da volta, em dobro no relâmpago dentro do prazo e com +30 da receita ainda não descoberta. Na Rota: `ORDER_COIN` (2) × nível de cada item.
 
 ## Rota das Feiras: mercados, arte, álbum e troca de aparelho
