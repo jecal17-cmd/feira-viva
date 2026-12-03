@@ -94,6 +94,8 @@ Os itens do tabuleiro com arte ficam em `versao-b-quitanda-zen/itens/<código>.w
 
 **XP e nível travados (corrigido em 03/12/2026, Quitanda):** desde a mecânica de eventos (19/11/2026), um comentário na função `gain()` engolia o resto da linha, e as entregas, missões, receitas e álbum deixaram de creditar XP e moedas; o nível ficava parado em qualquer volta. A linha foi separada. O XP e as moedas não creditados nesse período não voltam.
 
+**Tutorial guiado (03/12/2026, Quitanda):** nove passos com o Seu Zé no tabuleiro: fusão simples, fusão de 3, entregar, cesto, ver/vender item, anúncio com prêmio, 🧲/⚡, meta da feira e menu. O tabuleiro se ajeita para cada passo ser possível; "Rever o tutorial" fica no fim da Ajuda. Detalhes no `design-de-jogo.md`, seção 4.16.
+
 **Valor dos pedidos:** cada pedido mostra quantas moedas paga (`orderPay(o)`, a mesma conta que `deliver()` credita). Na Quitanda: itens (`COV`) com o bônus da volta, em dobro no relâmpago dentro do prazo e com +30 da receita ainda não descoberta. Na Rota: `ORDER_COIN` (2) × nível de cada item.
 
 ## Rota das Feiras: mercados, arte, álbum e troca de aparelho
