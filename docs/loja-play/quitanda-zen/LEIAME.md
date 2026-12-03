@@ -122,7 +122,7 @@ Em **GitHub → Settings → Secrets and variables → Actions → New repositor
 4. No AdMob, em **Privacidade e mensagens**, crie a mensagem de consentimento do GDPR (o jogo já chama esse formulário) e publique.
 5. Mais tarde, o AdMob vai pedir o arquivo `app-ads.txt` no site da desenvolvedora (o mesmo informado na Play). Ele precisa ficar na raiz do domínio, por exemplo num repositório `jecal17-cmd.github.io`. Os anúncios funcionam sem ele, mas podem render menos.
 
-Sem essas variáveis, o AAB sai com os anúncios de **teste** do Google: funciona, mas não gera receita. Serve para o teste interno.
+Desde 03/12/2026 os IDs reais da Quitanda já estão gravados no workflow (`quitanda-aab.yml`), então as variáveis são opcionais (se existirem, têm prioridade). Os APKs de teste continuam com os anúncios de **teste** do Google.
 
 ### 3. Gerar o AAB
 

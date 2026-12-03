@@ -7,7 +7,7 @@
 #   QUITANDA_KEY_ALIAS         apelido da chave (ex.: upload)
 #   QUITANDA_KEY_PASSWORD      senha da chave
 # Variáveis (mesma tela, aba Variables; não são secretas):
-#   ADMOB_APP_ID, ADMOB_REWARDED_ID, ADMOB_INTERSTITIAL_ID  (sem elas, o app sai com anúncios de TESTE)
+#   ADMOB_APP_ID, ADMOB_REWARDED_ID, ADMOB_INTERSTITIAL_ID  (opcionais: sem elas, usa os IDs reais gravados abaixo)
 #   PLAY_LICENSE_KEY  chave de licença do app (Play Console → Monetizar → Configuração de monetização); opcional,
 #                     faz o app conferir a assinatura de cada compra
 name: Quitanda · AAB para a Play Store
@@ -40,9 +40,11 @@ jobs:
     env:
       VERSION_NAME: ${{ inputs.versao || '1.0.0' }}
       VERSION_CODE: ${{ inputs.codigo || github.run_number }}
-      ADMOB_APP_ID: ${{ vars.ADMOB_APP_ID }}
-      ADMOB_REWARDED_ID: ${{ vars.ADMOB_REWARDED_ID }}
-      ADMOB_INTERSTITIAL_ID: ${{ vars.ADMOB_INTERSTITIAL_ID }}
+      # IDs reais do AdMob (app "Quitanda Zen: Feira do Brasil", com.feiraviva.quitanda). Não são secretos:
+      # vão dentro do app de qualquer jeito. As variáveis do repositório, se existirem, têm prioridade.
+      ADMOB_APP_ID: ${{ vars.ADMOB_APP_ID || 'ca-app-pub-2704936083968260~1554297699' }}
+      ADMOB_REWARDED_ID: ${{ vars.ADMOB_REWARDED_ID || 'ca-app-pub-2704936083968260/2484235980' }}
+      ADMOB_INTERSTITIAL_ID: ${{ vars.ADMOB_INTERSTITIAL_ID || 'ca-app-pub-2704936083968260/1810494744' }}
       PLAY_LICENSE_KEY: ${{ vars.PLAY_LICENSE_KEY }}
       COMPRAS: ${{ inputs.compras && 'play' || '' }}
       TEM_CHAVE: ${{ secrets.QUITANDA_KEYSTORE_BASE64 != '' }}
