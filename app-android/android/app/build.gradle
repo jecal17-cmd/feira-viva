@@ -12,7 +12,9 @@ def keystorePath = cfg('QUITANDA_KEYSTORE')
 // ID de app de TESTE do Google (exemplo oficial); a publicação usa o ID real vindo de ADMOB_APP_ID
 def admobAppId = cfg('ADMOB_APP_ID') ?: 'ca-app-pub-3940256099942544~3347511713'
 // Chave de licença do app (Play Console → Monetizar → Configuração de monetização). Opcional: com ela, o app confere a assinatura de cada compra
-def playLicenseKey = cfg('PLAY_LICENSE_KEY') ?: ''
+// Chave de licença do app na Play Console (Monetizar com o Play › Configuração de monetização). É pública: vai dentro
+// do app. Serve para o plugin de compras conferir a assinatura de cada compra. A variável PLAY_LICENSE_KEY, se existir, tem prioridade.
+def playLicenseKey = cfg('PLAY_LICENSE_KEY') ?: 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxYdDOze4NaUenMdkEW7B1x9A0me/UBpS/JZnO5/hRvANUWhrnKT11VeXBd+CWXqU8btAjbAZadojiVBsn7FJu+HJkUpU0uX4mbkC+5op73B8rfyAYEiqfF1Vd7Qys+GE6IzhBe1VgEbNeM+uTeKzktczsxCHGQTCoMDPUD1tyYlObKRtChHHfVVu908GebTjdsjBl4g4ONm0GUtsavrkSArveuBu9PMi3SuJNaWDoWOVZKm15F6gLVllYMddh3ZveLGdSBFXESXkO69hPgWMjVdTlYVq7LY6lnBSLzx5dZDnvjgf20sGrkBfGh9R53slQhLkiVflSM2qO0CH5dUgWQIDAQAB'
 
 android {
     namespace = "com.feiraviva.quitanda"
