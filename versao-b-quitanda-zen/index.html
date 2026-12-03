@@ -331,6 +331,86 @@ h1{font-size:26px;line-height:1.1} h2{font-size:18px;margin-top:6px}
 .seg button{background:var(--panel);border-radius:99px;padding:5px 12px;font-weight:800;font-size:12.5px;box-shadow:inset 0 0 0 2px var(--line)}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);box-shadow:none}
 .info i{color:var(--muted);font-size:12px}
+/* Tutorial animado (Escola da Feira do Seu Zé): camada por cima do jogo. Só os botões dela recebem toque;
+   o resto passa para o jogo, e o bloqueio fora do destaque é feito em tutBarra(). */
+#tut{position:fixed;inset:0;z-index:14;pointer-events:none;font-family:var(--text);color:#1D4A3F}
+#tut .tdim{position:fixed;border-radius:16px;transition:left .25s,top .25s,width .25s,height .25s;box-shadow:0 0 0 200vmax rgba(16,40,33,.72),0 0 0 3px var(--sun);animation:tAnel 1.2s ease-in-out infinite}
+#tut .tdim.cheio{inset:0!important;width:auto!important;height:auto!important;border-radius:0;box-shadow:none;background:rgba(16,40,33,.74);animation:none}
+#tut .tdim.leve{inset:0!important;width:auto!important;height:auto!important;border-radius:0;box-shadow:none;background:rgba(16,40,33,.45);animation:none}
+@keyframes tAnel{50%{box-shadow:0 0 0 200vmax rgba(16,40,33,.72),0 0 0 8px var(--sun)}}
+#tut .tmao{position:fixed;left:0;top:0;width:66px;height:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));opacity:0}
+#tut .tfant{position:fixed;left:0;top:0;width:46px;height:46px;opacity:0;filter:drop-shadow(0 6px 4px rgba(0,0,0,.3))}
+#tut .tfant img,#tut .tfant .ii{width:100%;height:100%}
+#tut .tbal{position:fixed;left:16px;right:16px;margin:0 auto;max-width:360px;background:#FFF6D9;border:3px solid var(--sun);border-radius:22px;padding:12px 14px 12px 96px;min-height:96px;box-shadow:0 8px 0 rgba(0,0,0,.18);pointer-events:auto;animation:tEntra .35s ease-out both}
+#tut .tbal.semze{padding-left:14px;background:#fff;border-color:#fff}
+#tut .tbal .tze{position:absolute;left:2px;bottom:0;width:92px;height:auto}
+#tut .tbal .tseta{position:absolute;width:0;height:0;border:12px solid transparent}
+#tut .tbal.cima .tseta{bottom:-24px;border-top-color:var(--sun)}#tut .tbal.baixo .tseta{top:-24px;border-bottom-color:var(--sun)}
+#tut .tbal.semze.cima .tseta{border-top-color:#fff}#tut .tbal.semze.baixo .tseta{border-bottom-color:#fff}
+#tut .tlab{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:#557A6E;letter-spacing:.05em}
+#tut .tlab .tm{color:#E4573D}
+#tut .ttit{font-family:var(--display);font-size:20px;font-weight:800;line-height:1.15;margin:2px 0 0}
+#tut mark{background:var(--sun);color:#1D4A3F;border-radius:6px;padding:0 6px}
+#tut .tverde{color:#2A8F63}
+#tut .ttx{font-size:13.5px;line-height:1.35;margin:4px 0 0}
+#tut .teq{display:flex;align-items:center;gap:5px;margin-top:6px;font-family:var(--display);font-size:19px;font-weight:800}
+#tut .teq .ii,#tut .teq img{width:30px;height:30px}
+#tut .tniv{font-size:12px;background:#E4573D;color:#fff;border-radius:8px;padding:2px 7px;font-family:var(--text)}
+#tut .tniv.v{background:#2A8F63}
+#tut .tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12px;font-weight:800}
+#tut .tchips span{background:#fff;border:2px solid #B5D6C5;border-radius:99px;padding:3px 9px}
+#tut .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px;font-size:13px;line-height:1.3}
+#tut .tgrid div{border-radius:14px;padding:9px;background:#FBF1D9}#tut .tgrid div:first-child{background:#FDECE8}
+#tut .tpe{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;color:#557A6E}
+#tut .tbt{font-family:var(--display);font-weight:800;font-size:16px;background:#2A8F63;color:#fff;border:0;border-radius:14px;padding:10px 18px;min-height:44px;cursor:pointer}
+#tut .tbt.grande{display:block;width:100%;font-size:20px;padding:13px;border-radius:18px}
+#tut .tbt.pulsa{animation:tPulsa 1.4s ease-in-out infinite}
+#tut .tlink{background:none;border:0;color:#557A6E;font:800 14px var(--text);padding:8px;min-height:40px;cursor:pointer}
+#tut .tpular{position:absolute;right:8px;top:-34px;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:99px;font:800 12px var(--text);padding:6px 12px;cursor:pointer}
+#tut .tbal.baixo .tpular{top:auto;bottom:-40px}
+#tut .tpop{position:fixed;inset:0;display:grid;place-items:center;padding:20px;pointer-events:auto;overflow:auto}
+#tut .tcard{position:relative;width:100%;max-width:342px;background:#FFF6D9;border:4px solid var(--sun);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;animation:tEntra .45s ease-out both}
+#tut .tcard.ze{padding-top:96px;margin-top:80px}
+#tut .tcard .tzeg{position:absolute;top:-92px;left:50%;width:150px;margin-left:-75px;animation:tBoia 2.4s ease-in-out infinite}
+#tut .tcard h1{font-family:var(--display);font-size:28px;line-height:1.05;margin:0}
+#tut .tcard p{margin:0;font-size:15.5px;line-height:1.4}
+#tut .ttag{background:#2A8F63;color:#fff;border-radius:99px;padding:4px 14px;font-size:12px;font-weight:800;letter-spacing:.04em}
+#tut .tdots{display:flex;gap:6px}#tut .tdots i{width:8px;height:8px;border-radius:4px;background:#E6DA86}#tut .tdots i.on{width:28px;background:#2A8F63}
+#tut .tdemo{position:relative;width:250px;height:116px;background:#DCEFE4;border-radius:20px;flex:none}
+#tut .tdemo .c{position:absolute;top:26px;width:64px;height:64px;border-radius:14px;background:#fff}
+#tut .tdemo .c .ii,#tut .tdemo .c img{position:absolute;left:8px;top:8px;width:48px;height:48px}
+#tut .tdemo .c1{left:38px;animation:tOrig 2.6s linear infinite}#tut .tdemo .c2{left:148px}
+#tut .tdemo .vb{animation:tVelho 2.6s linear infinite}#tut .tdemo .nb{opacity:0;animation:tNovo 2.6s ease-out infinite}
+#tut .tdemo .g{position:absolute;left:38px;top:26px;width:64px;height:64px;animation:tArrasta 2.6s ease-in-out infinite}
+#tut .tdemo .g .gi{position:absolute;left:6px;top:6px;width:52px;height:52px;animation:tSome 2.6s linear infinite;filter:drop-shadow(0 6px 4px rgba(0,0,0,.25))}
+#tut .tdemo .g .gm{position:absolute;left:26px;top:30px;width:54px}
+#tut .tdemo .br{position:absolute;left:126px;top:4px;width:108px;height:108px;border-radius:50%;background:radial-gradient(circle,rgba(242,179,61,.75),rgba(242,179,61,0) 65%);opacity:0;animation:tBrilho 2.6s ease-out infinite}
+@keyframes tArrasta{0%,10%{transform:translate(0,0)}45%,100%{transform:translate(110px,0)}}
+@keyframes tSome{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes tOrig{0%,9%{opacity:1}10%,92%{opacity:.25}100%{opacity:1}}
+@keyframes tVelho{0%,48%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
+@keyframes tNovo{0%,48%{opacity:0;transform:scale(.4)}56%{opacity:1;transform:scale(1.25)}64%,90%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@keyframes tBrilho{0%,48%{opacity:0;transform:scale(.3)}58%{opacity:1;transform:scale(1.1)}80%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes tEntra{from{transform:scale(.7) translateY(10px);opacity:0}70%{transform:scale(1.03)}to{transform:none;opacity:1}}
+@keyframes tBoia{50%{transform:translateY(-6px) rotate(-2deg)}}
+@keyframes tPulsa{50%{transform:scale(1.05);box-shadow:0 0 0 8px rgba(242,179,61,.35)}}
+#tut .tad{display:flex;gap:12px;align-items:flex-end;justify-content:center}#tut .tad img{width:96px;height:auto}
+#tut .tlab{flex-wrap:wrap}
+#tut .tpremios{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#tut .tpremios div{border-radius:16px;padding:8px 12px;font-family:var(--display);font-size:22px;font-weight:800;line-height:1;background:#2A8F63;color:#fff}
+#tut .tpremios div small{display:block;font:800 12px var(--text);margin-top:2px}
+#tut .tpremios div:nth-child(2){background:var(--sun);color:#1D4A3F}#tut .tpremios div:nth-child(3){background:#fff;color:#B4472E;border:2px solid #B4472E}
+#tut .tfesta{position:fixed;inset:0;display:grid;place-items:center;pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;overflow:hidden}
+#tut .tfesta .ts{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
+#tut .tfesta .tzc{width:150px;animation:tBoia 1.6s ease-in-out infinite}
+#tut .tcarimbo{background:#2A8F63;color:#fff;border:5px solid #fff;border-radius:24px;padding:14px 22px;text-align:center;box-shadow:0 10px 0 #1D4A3F;animation:tCarimbo .6s ease-out both}
+#tut .tcarimbo b{display:block;font-family:var(--display);font-size:40px;line-height:1}
+#tut .tcarimbo span{font-size:15px}
+#tut .tfesta small{color:#fff;font-size:13px;margin-top:8px;opacity:.85}
+@keyframes tCarimbo{0%{transform:scale(2.2) rotate(-14deg);opacity:0}60%{transform:scale(.94) rotate(-5deg);opacity:1}100%{transform:rotate(-5deg)}}
+#tut .tcf{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:tCai 2.4s linear infinite}
+@keyframes tCai{from{transform:translateY(-40px) rotate(0)}to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){#tut *{animation-duration:0s!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
@@ -351,6 +431,7 @@ h1{font-size:26px;line-height:1.1} h2{font-size:18px;margin-top:6px}
 </div></div>
 <div class="sheet" id="sheet" hidden><div id="sheetin"></div></div>
 <div class="trip" id="trip" hidden><div class="tripin"><h2 id="triph"></h2><div class="map" id="tripmap"></div><p id="tripp"></p><button class="btn ghosty" data-act="tripskip" id="tripskip"></button></div></div>
+<div id="tut" hidden><div class="tdim"></div><div class="tfant"></div><img class="tmao" src="tutorial/mao-aponta.webp" alt="" draggable="false"><div class="tbal" hidden></div><div class="tpop" hidden></div><button class="tfesta" hidden aria-label="Continuar"></button></div>
 <div class="over" id="over" hidden><div class="card" id="card"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
@@ -988,8 +1069,11 @@ const SFX_B64={pedido:'SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAA
 // Volumes de Ajustes (0 a 1): sons (toques, moedas, canto) e música, cada um com a sua barra.
 const vSom=()=>S.opts.vSom==null?1:S.opts.vSom, vMus=()=>S.opts.vMus==null?1:S.opts.vMus;
 const Sfx={buf:{},p:{},
-  carregar(k){ if(this.p[k]||!audio) return this.p[k]; try{ const s=atob(SFX_B64[k]), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i);
-    this.p[k]=new Promise((ok,no)=>audio.decodeAudioData(u.buffer,ok,no)).then(b=>(this.buf[k]=b)).catch(()=>null); }catch(e){ this.p[k]=Promise.resolve(null); } return this.p[k]; },
+  // Sons embutidos (SFX_B64) ou arquivos em sons/NOME.ogg (gerados no Gemini; docs/arte/musica/preparar_audios_gemini.py)
+  carregar(k){ if(this.p[k]||!audio) return this.p[k];
+    const dados=SFX_B64[k]?Promise.resolve().then(()=>{ const s=atob(SFX_B64[k]), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u.buffer; })
+      :fetch(`sons/${k}.ogg`).then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); });
+    this.p[k]=dados.then(b=>new Promise((ok,no)=>audio.decodeAudioData(b,ok,no))).then(b=>(this.buf[k]=b)).catch(()=>null); return this.p[k]; },
   tocar(k,vol){ if(!S.opts.sound) return; try{ audio=audio||new (window.AudioContext||window.webkitAudioContext)(); audio.resume&&audio.resume(); }catch(e){ return; }
     const go=b=>{ if(!b) return; const s=audio.createBufferSource(), g=audio.createGain(); g.gain.value=(vol||.9)*vSom(); s.buffer=b; s.connect(g); g.connect(audio.destination); s.start(audio.currentTime+.01); };
     if(this.buf[k]) go(this.buf[k]); else { const p=this.carregar(k); if(p) p.then(go); } } };
@@ -1006,7 +1090,7 @@ const Musica={ tm:null, i:2, n:0, cur:null, src:null, g:null, buf:{}, falhou:fal
   ligar(){ const on=S.opts.music!==false; if(!on){ this.parar(); return; }
     try{ audio=audio||new (window.AudioContext||window.webkitAudioContext)(); audio.resume&&audio.resume(); }catch(e){ return; }
     if(this.falhou){ this.procedural(); return; }
-    this.tocar(String(S.stop%FEIRAS.length+1).padStart(2,'0')); },
+    this.tocar(S.tut<4?'tutorial':String(S.stop%FEIRAS.length+1).padStart(2,'0')); },
   carregar(k){ return this.buf[k]||(this.buf[k]=fetch(`musica/${k}.ogg`).then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(b=>new Promise((ok,no)=>audio.decodeAudioData(b,ok,no)))); },
   tocar(k){ if(this.cur===k&&this.src) return; this.cur=k;
     this.carregar(k).then(b=>{ if(this.cur!==k||S.opts.music===false) return;
@@ -1071,7 +1155,7 @@ function levelUp(ups){
     if(n%5===0){ S.boost.mag++; news.push(t('uGiftMag')); }
     if(n%10===0){ S.boost.rec++; news.push(t('uGiftRec')); }
   }
-  S.coins+=co; beep(660); beep(880,.12); beep(1100,.24);
+  S.coins+=co; Sfx.tocar('nivel',.75);
   modal(`<div class="big">🎉</div><h1>${t('lvlTitle',S.level)}</h1><p>${t('lvlP',fmt(co))}</p>${news.length?'<ul>'+news.map(x=>`<li>${x}</li>`).join('')+'</ul>':''}<button class="btn" data-act="lvlok">${t('cont')}</button>`);
 }
 let verTaps=0;
@@ -1198,7 +1282,7 @@ function spawn(k){
   if(!empty.length){ toast(t('boardFull')); return; }
   if(b.c>=cap())b.t=Date.now(); b.c--; const f=S.up.far, r=Math.random(), n=r<Math.min(.2,.03*f)?3:r<Math.min(.6,.1+.06*f)?2:1;
   tutFez('cesto');
-  const i=pick(empty); S.board[i]={l:k,n}; popAt=i; S.stats.items++; bump('spawn',1); beep(520); render();
+  const i=pick(empty); S.board[i]={l:k,n}; popAt=i; S.stats.items++; bump('spawn',1); Sfx.tocar('cesto',.6); render();
 }
 function merge(from,to,quiet,via){
   const r=doMerge(S.board,S.cols,S.rows,from,to,via); if(!r) return false;
@@ -1208,7 +1292,7 @@ function merge(from,to,quiet,via){
   tutFez(r.third>=0?'tripla':'junta');
   const x=gain(Math.ceil(r.n/2)+(r.third>=0?2:0)+Math.min(5,Math.floor(combo/4)),0);
   popAt=to; fx(to,`+${x} XP${combo>=3?' · combo ×'+combo:''}${r.third>=0?(LANG==='en'?' · triple!':' · tripla!'):''}`);
-  if(!quiet) beep(r.third>=0?780:600+Math.min(combo,10)*20); return true;
+  if(!quiet) Sfx.tocar(r.third>=0?'tripla':r.n>=4?'fusao2':'fusao',r.third>=0?.8:.7); return true;
 }
 function drop(from,to,via){
   if(from===to) return; const a=S.board[from], b=S.board[to];
@@ -1541,6 +1625,7 @@ function render(){ if(S&&S.ev) evFab();
   fxQ=[];
   $('home').hidden=!homeOn; if(homeOn) renderHome();
   if(sheetName) renderSheet();
+  tutDesenha();
   save();
 }
 function renderOrders(){
@@ -1553,30 +1638,62 @@ function renderOrders(){
 function renderInfo(){
   const el=$('info'), it=sel!=null?S.board[sel]:null, o=selOrder!=null&&S.orders.find(x=>x.id===selOrder); let passo=0;
   if(it||o||S.tut>=4) el.classList.remove('coach');
-  if(it&&S.tut<4&&TUT[S.tutG|0]==='item') tutAvanca(true);
   if(it){ const d=item(it.l,it.n), gl=gloss(it.l,it.n);
     el.innerHTML=`<p><b>${d[0]} ${d[1]}</b> · ${t('itemInfo',lname(it.l),it.n,it.n>=MAX)}${gl?`<br><i>${gl}</i>`:''}</p>${orderFor(it)?`<button class="btn sm" data-act="deliver">${t('deliver')}</button>`:''}${it.n>=encLvl()?`<button class="btn sm" data-act="enc">${t('enc')}</button>`:''}<button class="btn sm ghosty" data-act="sell">${t('sellB',COV[it.n])}</button>`;
   } else if(o){ const c=CAST.find(x=>x.id===o.who), f=S.friends[c.id]||{h:0,lv:0};
     el.innerHTML=`<p><b>${pf(c)} ${c.n}</b>, ${tx(c.role)} · ❤️ ${f.lv}<br>${t('asks')}: ${o.items.filter(x=>!x.done).map(x=>`<b>${item(x.l,x.n)[1]}</b> (${t('lvN',x.n)})`).join(' + ')}<br>“${tx(c.q)}”</p><button class="btn sm ghosty" data-act="swap:${o.id}">${t('swap')}</button>`;
-  } else if(S.tut<4){ passo=tutPasso(); const bt=TUT_BT[TUT[passo]];
-    el.classList.add('coach'); el.innerHTML=`<span class="zs">👨‍🌾</span><p><b>${passo+1}/${TUT.length}</b> · ${t('tut')[passo].replace('{g}',Math.round(AD_CHARGE*bonus())).replace('{n}',goal(S.stop))}</p>${bt?`<button class="btn sm${bt==='tutSkip'?' ghosty':''}" data-act="tutok">${t(bt)}</button>`:''}`; return; }
+  }
   else if(offer&&Date.now()<offer.until){
     el.innerHTML=`<p>${t('thanks',offer.who.f+' '+offer.who.n,fmt(offer.xp),fmt(offer.co))}</p>${S.stop>=1&&S.daily.adDouble<DOUBLE_MAX?`<button class="btn sm" data-act="double">${t('double')}</button>`:''}`;
   }
   else { offer=null; el.innerHTML=`<p>${t('help')}</p><button class="btn sm ghosty" data-act="sort">${t('sort')}</button>`; }
   el.classList.remove('coach');
 }
-// Tutorial guiado no próprio tabuleiro (Seu Zé na barra de informação). S.tutG = passo atual; S.tut = 4 quando acaba.
-// Passos de ação avançam quando o jogador faz a coisa (tutFez); os de explicação têm botão. tutPrep arruma o
-// tabuleiro antes de desenhar, para o passo sempre ser possível: põe um par, um trio em linha ou um pedido pronto.
-const TUT=['junta','tripla','entrega','cesto','item','anuncio','ima','meta','menu'];
-const TUT_BT={anuncio:'tutSkip',ima:'tutOk',meta:'tutOk',menu:'tutGo'};   // passos com botão (o resto só avança fazendo)
-function tutFez(k){ if(S.tut>=4) return; const p=TUT[S.tutG|0]; if(k===p||(p==='junta'&&k==='tripla')) tutAvanca(true); }
-function tutAvanca(quieto){ if(S.tut>=4) return; S.tutG=(S.tutG|0)+1; S.tutP=null;
+// ===== Tutorial animado: a Escola da Feira do Seu Zé =====
+// Uma camada (#tut) por cima do jogo mostra pop-ups, um balão do Seu Zé, a tela escurecida com um destaque
+// e uma mão que faz o gesto. Nos passos de ação o jogador faz a jogada de verdade no tabuleiro (tutFez avança);
+// fora do destaque o toque é barrado (tutBarra). S.tut = 4 quando acaba; S.tutG = passo; S.tutV = 2 (esta versão).
+// tutPrep arruma o tabuleiro antes de desenhar, para o passo sempre ser possível (par, trio, pedido pronto, cesto).
+const TUT=['ola','junta','tripla','entrega','cesto','anuncio','dica1','dica2','dica3','fim'];
+const TUT_ACAO={junta:1,tripla:1,entrega:1,cesto:1};
+const TT={
+ pt:{escola:'ESCOLA DA FEIRA', bemvindo:m=>`Bem-vindo ao <span style="color:#E4573D">${m}!</span>`, ola:'Eu sou o Seu Zé. Em <b>1 minuto</b> te ensino a tocar a sua banca, e ainda ganha um presente no fim.',
+   chips:['1 Juntar','2 Fusão de 3','3 Entregar','4 Colher','5 Prêmios'], vamos:'Vamos lá!', jasei:'Já sei jogar, pular', licao:(a,b)=>`LIÇÃO ${a} DE ${b}`, suavez:'SUA VEZ',
+   l1t:'<mark>Junte</mark> dois iguais', l1:'Arraste um item até outro <b>igual</b>. Os dois viram um item novo, um nível acima. Cada fusão dá XP.', nivel1:'+1 nível', tentar:'Tentar agora',
+   l1b:a=>`Arraste ${a} até o outro igual`, mestre:'TRUQUE DE MESTRE', l2t:'<mark>Fusão de 3</mark>: passe por cima dos dois, sem soltar o dedo', nivel2:'+2 níveis', l2:'Vale mais que duas fusões simples e economiza espaço.',
+   l3t:'Borda <span class="tverde">verde</span> = você já tem o pedido. Toque para entregar!', l3c:['moedas','XP','amizade'],
+   l4t:'Faltou item? Toque no <mark>cesto</mark> para colher', l4:'Cada toque usa 1 carga. Elas voltam sozinhas com o tempo.',
+   premios:'PRÊMIOS', l5t:'Cestos vazios? <mark>Assista e ganhe</mark>', l5g:g=>`+${g} cargas <small>em cada cesto</small>`, l5:m=>`Um anúncio curto, só quando você quiser. Dá para usar até ${m} vezes por dia, no botão ▶ aqui embaixo.`,
+   verad:'Ver anúncio e ganhar', agoranao:'Agora não', dica:(a,b)=>`DICA ${a} DE ${b}`, d1t:'Suas ferramentas', d1a:'<b style="color:#B4472E">Junta-tudo</b><br>Faz todas as fusões de uma vez.', d1b:'<b style="color:#8A5C00">Recarga</b><br>Enche todos os cestos na hora.', d1p:'Você ganha mais ao subir de nível',
+   d2t:'Meta da feira', d2:n=>`Atenda <b>${n} clientes</b> para concluir a feira e viajar ao próximo mercado. Itens grandes também valem na Encomenda.`,
+   d3t:'O menu', d3:'Mapa, missões com prêmio, receitas e melhorias. A ajuda completa fica no botão de interrogação.', proxima:'Próxima', entendi:'Entendi',
+   diplomaTag:'DIPLOMA DA ESCOLA DA FEIRA', fimT:'Feirante de primeira!', fim:'Agora a banca é sua. Atenda os clientes e viaje pelo Brasil.', moedas:'moedas', junta:'Junta-tudo', abrir:'Abrir a banca', rever:'Para rever: botão de ajuda › Rever o tutorial',
+   muitobem:'Muito bem!', festa:{junta:'Você fez sua primeira fusão', tripla:'Fusão de 3: dois níveis de uma vez!', entrega:'Pedido entregue: moedas e XP no bolso', cesto:'Item novo no tabuleiro'}, continuar:'toque para continuar', pular:'Pular tutorial', aqui:'Toque na parte iluminada'},
+ en:{escola:'MARKET SCHOOL', bemvindo:m=>`Welcome to <span style="color:#E4573D">${m}!</span>`, ola:'I’m Seu Zé. In <b>1 minute</b> I’ll teach you to run your stall, and there’s a gift at the end.',
+   chips:['1 Merge','2 Triple merge','3 Deliver','4 Pick','5 Rewards'], vamos:'Let’s go!', jasei:'I know how to play, skip', licao:(a,b)=>`LESSON ${a} OF ${b}`, suavez:'YOUR TURN',
+   l1t:'<mark>Merge</mark> two matching items', l1:'Drag an item onto a <b>matching</b> one. They become a new item, one level up. Every merge earns XP.', nivel1:'+1 level', tentar:'Try it now',
+   l1b:a=>`Drag ${a} onto the matching one`, mestre:'MASTER TRICK', l2t:'<mark>Triple merge</mark>: drag across both without lifting your finger', nivel2:'+2 levels', l2:'Worth more than two simple merges, and it saves space.',
+   l3t:'A <span class="tverde">green</span> border means you have the order. Tap to deliver!', l3c:['coins','XP','friendship'],
+   l4t:'Need more items? Tap a <mark>basket</mark> to pick one', l4:'Each tap uses 1 charge. Charges come back over time.',
+   premios:'REWARDS', l5t:'Baskets empty? <mark>Watch and win</mark>', l5g:g=>`+${g} charges <small>in every basket</small>`, l5:m=>`A short ad, only when you want. Use it up to ${m} times a day with the ▶ button below.`,
+   verad:'Watch ad and win', agoranao:'Not now', dica:(a,b)=>`TIP ${a} OF ${b}`, d1t:'Your tools', d1a:'<b style="color:#B4472E">Merge-all</b><br>Makes every merge at once.', d1b:'<b style="color:#8A5C00">Refill</b><br>Fills every basket right away.', d1p:'You get more as you level up',
+   d2t:'Market goal', d2:n=>`Serve <b>${n} customers</b> to finish this market and travel to the next one. Big items also count in the Bulk order.`,
+   d3t:'The menu', d3:'Map, missions with prizes, recipes and upgrades. The question-mark button explains everything.', proxima:'Next', entendi:'Got it',
+   diplomaTag:'MARKET SCHOOL DIPLOMA', fimT:'Top-notch vendor!', fim:'The stall is yours now. Serve your customers and travel across Brazil.', moedas:'coins', junta:'Merge-all', abrir:'Open the stall', rever:'To replay: help button › Replay the tutorial',
+   muitobem:'Well done!', festa:{junta:'Your first merge', tripla:'Triple merge: two levels at once!', entrega:'Order delivered: coins and XP for you', cesto:'A new item on the board'}, continuar:'tap to continue', pular:'Skip tutorial', aqui:'Tap the highlighted area'}};
+const tt=k=>TT[LANG==='en'?'en':'pt'][k];
+let tutFase='', tutChave='', tutMao=[], tutBuraco=null, tutFestaTm=null;
+const tutReduz=()=>{ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } };
+function tutFez(k){ if(S.tut>=4) return; const p=TUT[S.tutG|0]; if(!TUT_ACAO[p]||tutFase==='festa') return;
+  if(k===p||(p==='junta'&&k==='tripla')){ tutFase='festa'; tutFestaTm=setTimeout(()=>{ if(tutFase==='festa') tutAvanca(); },2600); setTimeout(()=>Sfx.tocar('muitobem',.8),250); } }
+function tutAvanca(){ if(S.tut>=4) return; clearTimeout(tutFestaTm); S.tutG=(S.tutG|0)+1; S.tutP=null; tutFase='';
   if(TUT[S.tutG]==='anuncio'&&S.daily.adCharge>=AD_MAX) S.tutG++;   // sem anúncio disponível hoje: pula
-  if(S.tutG>=TUT.length){ S.tut=4; const x=gain(30,50); setTimeout(()=>toast(t('tutEnd',x,Math.round(50*lapBonus()))),300); Sfx.tocar('premio'); }
-  else if(!quieto) beep(760);
-  if(!quieto) render(); }
+  if(S.tutG>=TUT.length) S.tutG=TUT.length-1;
+  Sfx.tocar('passo',.6); render(); }
+function tutIr(nome){ clearTimeout(tutFestaTm); S.tutG=TUT.indexOf(nome); S.tutP=null; tutFase=''; render(); }
+function tutFim(){ S.tut=4; S.tutP=null; tutFase=''; const x=gain(30,50); S.boost.mag++; save(); Musica.ligar();
+  setTimeout(()=>toast(LANG==='en'?`+${x} XP, +${Math.round(50*lapBonus())} coins and +1 Merge-all`:`+${x} XP, +${Math.round(50*lapBonus())} moedas e +1 Junta-tudo`),300); render(); }
+function tutRecomeca(){ S.tut=0; S.tutG=0; S.tutV=2; S.tutP=null; tutFase=''; }
 // Escolhe k casas vizinhas em linha estragando o mínimo: casa vazia não custa nada, item custa mais quanto maior o nível.
 function tutLugar(k){ let best=null, bc=1e9; const meio=(S.rows-1)/2;
   for(let r=0;r<S.rows;r++) for(let c=0;c+k<=S.cols;c++){ let cost=Math.abs(r-meio)*.5;
@@ -1584,30 +1701,135 @@ function tutLugar(k){ let best=null, bc=1e9; const meio=(S.rows-1)/2;
     if(cost<bc){ bc=cost; best=[...Array(k)].map((_,j)=>r*S.cols+c+j); } }
   return best; }
 const tutPor=(cs,l,n)=>cs.forEach(i=>{ S.board[i]={l,n}; if(S.seen&&!S.seen[l+n]) S.seen[l+n]=n===1?2:1; });
+const tutIgual=(P,n)=>{ const x=P&&S.board[P[0]]; return !!x&&x.n===n&&P.every(i=>S.board[i]&&S.board[i].l===x.l&&S.board[i].n===x.n); };
 function tutPrep(){
-  if(S.tut>=4||homeOn||drag) return; const p=TUT[S.tutG|0], ls=lines();
-  if(p==='junta'&&!findPair()) tutPor(tutLugar(2),ls[1]||ls[0],1);
-  if(p==='tripla'){ const P=S.tutP, x=P&&S.board[P[0]], ok=x&&P.every(i=>S.board[i]&&S.board[i].l===x.l&&S.board[i].n===x.n);
-    if(!ok){ S.tutP=tutLugar(3); tutPor(S.tutP,ls[0],1); } }
+  if(S.tut>=4||homeOn||drag||tutFase==='festa') return; const p=TUT[S.tutG|0], ls=lines();
+  if(p==='junta'&&!tutIgual(S.tutP,1)){ S.tutP=tutLugar(2); tutPor(S.tutP,ls[1]||ls[0],1); }
+  if(p==='tripla'&&!tutIgual(S.tutP,1)){ S.tutP=tutLugar(3); tutPor(S.tutP,ls[0],1); }
   if(p==='entrega'){ const have=new Set(S.board.filter(Boolean).map(x=>x.l+x.n));
     if(!S.orders.some(o=>o.items.some(y=>!y.done&&have.has(y.l+y.n)))){
       const it=S.board.filter(Boolean).sort((a,b)=>b.n-a.n)[0];
       if(it){ const loc=castAt(S.stop).filter(c=>c.at>=0), c=loc[0]||castAt(S.stop)[0]; S.orders[0]={id:S.nextId++,who:c.id,items:[{l:it.l,n:it.n,done:false}]}; } } }
+  if(p==='cesto'){ const k=ls[0], b=S.baskets[k]; if(b&&b.c<1) b.c=1;
+    if(!S.board.some(x=>!x)){ const i=S.board.reduce((m,x,j)=>x&&(m<0||x.n<S.board[m].n)?j:m,-1); if(i>=0) S.board[i]=null; } }
 }
-function tutPasso(){
-  const glow=q=>document.querySelectorAll(q).forEach(e=>e.classList.add('tutglow')), cel=cs=>cs.forEach(i=>glow(`#board [data-cell="${i}"]`));
-  const g=S.tutG|0, p=TUT[g];
-  if(p==='junta'){ const pr=findPair(); if(pr) cel(pr.slice(0,2)); }
-  else if(p==='tripla'&&S.tutP) cel(S.tutP);
-  else if(p==='entrega') glow('.order.ready');
-  else if(p==='cesto') glow('[data-act^="basket:"]');
-  else if(p==='item'){ const i=S.board.findIndex(Boolean); if(i>=0) cel([i]); }
-  else if(p==='anuncio') glow('[data-act="adcharge"]');
-  else if(p==='ima') glow('[data-act="magnet"],[data-act="recharge"]');
-  else if(p==='meta') glow('#stripbox .strip,#stripbox .encb');
-  else if(p==='menu') glow('#nav button');
-  return g;
+// Retângulo (na tela) que junta os elementos do passo; null = sem destaque
+function tutAlvo(p){
+  const q=s=>[...document.querySelectorAll(s)], cel=cs=>cs.map(i=>$('board').querySelector(`[data-cell="${i}"]`)).filter(Boolean);
+  const els=p==='junta'||p==='tripla'?cel(S.tutP||[]):p==='entrega'?q('.order.ready').slice(0,1):p==='cesto'?q('[data-act^="basket:"]').slice(0,1)
+    :p==='anuncio'?q('[data-act="adcharge"]'):p==='dica1'?q('[data-act="magnet"],[data-act="recharge"]'):p==='dica2'?q('#stripbox .strip,#stripbox .encb'):p==='dica3'?q('#nav button'):[];
+  const rs=els.map(e=>e.getBoundingClientRect()).filter(r=>r.width>0); if(!rs.length) return null;
+  const pad=6, x0=Math.min(...rs.map(r=>r.left))-pad, y0=Math.min(...rs.map(r=>r.top))-pad, x1=Math.max(...rs.map(r=>r.right))+pad, y1=Math.max(...rs.map(r=>r.bottom))+pad;
+  return {left:x0,top:y0,width:x1-x0,height:y1-y0,els:rs};
 }
+const tutImg=(n,cls,alt)=>`<img class="${cls||''}" src="tutorial/${n}.webp" alt="${alt||''}" draggable="false">`;
+const tutIt=(l,n)=>item(l,n)[0];
+function tutDots(a,b){ return `<div class="tdots" aria-label="${a}/${b}">${[...Array(b)].map((_,i)=>`<i class="${i===a-1?'on':''}"></i>`).join('')}</div>`; }
+function tutConteudo(p){   // {pop, bal} em HTML
+  const ls=lines(), a=ls[1]||ls[0], b=ls[0];
+  if(p==='ola') return {pop:`<div class="tcard ze">${tutImg('ze-acena','tzeg','Seu Zé')}<span class="ttag">${tt('escola')}</span><h1>${tt('bemvindo')(feira(S.stop).n)}</h1><p>${tt('ola')}</p>
+    <div class="tchips">${tt('chips').map(c=>`<span>${c}</span>`).join('')}</div><button class="tbt grande pulsa" data-tut="vamos">${tt('vamos')}</button><button class="tlink" data-tut="pular">${tt('jasei')}</button></div>`};
+  if(p==='junta'&&!tutFase) return {pop:`<div class="tcard">${tutDots(1,5)}<span class="tlab">${tt('licao')(1,5)}</span><h1>${tt('l1t')}</h1>
+    <div class="tdemo" aria-hidden="true"><div class="c c1">${tutIt(a,1)}</div><div class="c c2"><span class="vb">${tutIt(a,1)}</span><span class="nb">${tutIt(a,2)}</span></div><i class="br"></i>
+    <div class="g"><span class="gi">${tutIt(a,1)}</span>${tutImg('mao-arrasta','gm')}</div></div>
+    <div class="teq">${tutIt(a,1)}+${tutIt(a,1)}=${tutIt(a,2)}<span class="tniv v">${tt('nivel1')}</span></div><p>${tt('l1')}</p><button class="tbt grande" data-tut="tentar">${tt('tentar')}</button></div>`};
+  if(p==='junta') return {bal:`<div class="tlab"><span>${tt('suavez')} · ${tt('licao')(1,5)}</span></div><div class="ttit">${tt('l1b')(`<mark>${item(a,1)[1].toLowerCase()}</mark>`)}</div>`};
+  if(p==='tripla') return {bal:`<div class="tlab"><span>${tt('licao')(2,5)}</span><span class="tm">${tt('mestre')}</span></div><div class="ttit">${tt('l2t')}</div>
+    <div class="teq">${tutIt(b,1)}+${tutIt(b,1)}+${tutIt(b,1)}=${tutIt(b,3)}<span class="tniv">${tt('nivel2')}</span></div><p class="ttx">${tt('l2')}</p>`};
+  if(p==='entrega') return {bal:`<div class="tlab"><span>${tt('licao')(3,5)}</span></div><div class="ttit">${tt('l3t')}</div><div class="tchips">${tt('l3c').map(c=>`<span>${c}</span>`).join('')}</div>`};
+  if(p==='cesto') return {bal:`<div class="tlab"><span>${tt('licao')(4,5)}</span></div><div class="ttit">${tt('l4t')}</div><p class="ttx">${tt('l4')}</p>`};
+  if(p==='anuncio') return {pop:`<div class="tcard">${tutDots(5,5)}<span class="tlab">${tt('licao')(5,5)} · ${tt('premios')}</span><h1>${tt('l5t')}</h1>
+    <div class="tad">${tutImg('anuncio','','')}${tutImg('cesto-cheio','','')}</div>
+    <div style="font-family:var(--display);font-size:30px;font-weight:800;color:#2A8F63;line-height:1">${tt('l5g')(Math.round(AD_CHARGE*bonus()))}</div><p>${tt('l5')(AD_MAX)}</p>
+    <button class="tbt grande" data-tut="verad">${tt('verad')}</button><button class="tlink" data-tut="agoranao">${tt('agoranao')}</button></div>`};
+  if(p==='dica1') return {semze:1,bal:`<div class="tlab"><span>${tt('dica')(1,3)}</span>${tutDots(1,3)}</div><div class="ttit">${tt('d1t')}</div><div class="tgrid"><div>${tt('d1a')}</div><div>${tt('d1b')}</div></div>
+    <div class="tpe"><span>${tt('d1p')}</span><button class="tbt" data-tut="prox">${tt('proxima')}</button></div>`};
+  if(p==='dica2') return {semze:1,bal:`<div class="tlab"><span>${tt('dica')(2,3)}</span>${tutDots(2,3)}</div><div class="ttit">${tt('d2t')}</div><p class="ttx">${tt('d2')(goal(S.stop))}</p>
+    <div class="tpe"><span></span><button class="tbt" data-tut="prox">${tt('proxima')}</button></div>`};
+  if(p==='dica3') return {semze:1,bal:`<div class="tlab"><span>${tt('dica')(3,3)}</span>${tutDots(3,3)}</div><div class="ttit">${tt('d3t')}</div><p class="ttx">${tt('d3')}</p>
+    <div class="tpe"><span></span><button class="tbt" data-tut="prox">${tt('entendi')}</button></div>`};
+  if(p==='fim') return {pop:`<div class="tcard ze" style="border:5px double #B87A00">${tutImg('ze-diploma','tzeg','Seu Zé')}<span class="tlab" style="color:#8A5C00;letter-spacing:.12em">${tt('diplomaTag')}</span>
+    <h1>${tt('fimT')}</h1><p>${tt('fim')}</p><div class="tpremios"><div>+30<small>XP</small></div><div>+50<small>${tt('moedas')}</small></div><div>+1<small>${tt('junta')}</small></div></div>
+    <button class="tbt grande pulsa" data-tut="fim">${tt('abrir')}</button><span style="font-size:12px;color:#557A6E">${tt('rever')}</span></div>`};
+  return {};
+}
+const TUT_CF=['#F2B33D','#E4573D','#9FD5B4','#A9C8EC'];
+function tutDesenha(){
+  const el=$('tut'); if(!el) return;
+  const on=S.tut<4&&!homeOn&&!sheetName&&$('over').hidden&&!introState;
+  if(!on){ if(!el.hidden){ el.hidden=true; tutMao.forEach(a=>a.cancel()); tutMao=[]; tutChave=''; } tutBuraco=null; return; }
+  el.hidden=false;
+  const p=TUT[S.tutG|0], festa=tutFase==='festa', c=festa?{}:tutConteudo(p), r=festa?null:tutAlvo(p);
+  tutBuraco=c.pop?null:r;
+  const dim=el.querySelector('.tdim');
+  dim.className='tdim'+(festa?' leve':c.pop||!r?' cheio':'');
+  if(r&&!c.pop&&!festa) Object.assign(dim.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+  else if(r&&c.pop) { dim.className='tdim'; Object.assign(dim.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'}); }
+  const chave=[p,tutFase,c.pop?1:0,r?[r.left,r.top,r.width,r.height].map(Math.round).join(','):'',LANG].join('|');
+  if(chave===tutChave) return; const mudouPasso=tutChave.split('|').slice(0,2).join()!==[p,tutFase].join(); tutChave=chave;
+  const pop=el.querySelector('.tpop'), bal=el.querySelector('.tbal'), fe=el.querySelector('.tfesta');
+  // pop-up
+  pop.hidden=!c.pop; if(c.pop&&mudouPasso) pop.innerHTML=c.pop;
+  // festa
+  fe.hidden=!festa;
+  if(festa&&mudouPasso) fe.innerHTML=TUT_CF.concat(TUT_CF).map((k,i)=>`<i class="tcf" style="left:${6+i*12}%;background:${k};animation-delay:-${(i*.37)%2.4}s"></i>`).join('')
+    +`<div class="ts">${tutImg('ze-comemora','tzc','Seu Zé')}<div class="tcarimbo"><b>${tt('muitobem')}</b><span>${tt('festa')[p]||''}</span></div><small>${tt('continuar')}</small></div>`;
+  // balão
+  bal.hidden=!c.bal||!r;
+  if(c.bal&&r){ if(mudouPasso){ bal.innerHTML=(c.semze?'':tutImg('ze-explica','tze','Seu Zé'))+c.bal+'<i class="tseta"></i>'+`<button class="tpular" data-tut="pular">${tt('pular')}</button>`; bal.className='tbal'+(c.semze?' semze':''); Sfx.tocar('balao',.5); }
+    const cy=r.top+r.height/2, cima=cy>innerHeight*.5, h=bal.offsetHeight||110, gap=16;
+    bal.classList.toggle('cima',cima); bal.classList.toggle('baixo',!cima);
+    bal.style.top=(cima?Math.max(8,r.top-gap-h):Math.min(innerHeight-h-8,r.top+r.height+gap))+'px';
+    const br=bal.getBoundingClientRect(), seta=bal.querySelector('.tseta'); if(seta) seta.style.left=Math.max(18,Math.min(br.width-42,r.left+r.width/2-br.left-12))+'px'; }
+  else if(c.pop&&mudouPasso) Sfx.tocar('balao',.5);
+  if(festa&&mudouPasso){ /* som tocado em tutFez */ }
+  if(r&&!c.pop&&mudouPasso) Sfx.tocar('brilho',.45);
+  // mão
+  tutMao.forEach(a=>a.cancel()); tutMao=[];
+  const mao=el.querySelector('.tmao'), fant=el.querySelector('.tfant'); mao.style.opacity=0; fant.style.opacity=0;
+  if(!r||c.pop||festa) return;
+  const ctr=e=>[e.left+e.width/2,e.top+e.height/2];
+  if((p==='junta'||p==='tripla')&&r.els.length>=2){
+    const pts=r.els.map(ctr); const it=S.board[S.tutP[0]];
+    mao.src='tutorial/mao-arrasta.webp'; fant.innerHTML=it?tutIt(it.l,it.n):'';
+    const W=66, ox=-W*.62, oy=-W*.28, kf=(dx,dy,o)=>pts.map((q,i)=>({transform:`translate(${q[0]+dx}px,${q[1]+dy}px)`,opacity:o,offset:.15+.6*i/(pts.length-1)}));
+    const fr=(dx,dy)=>[{transform:`translate(${pts[0][0]+dx}px,${pts[0][1]+dy}px)`,opacity:0,offset:0},...kf(dx,dy,1),{transform:`translate(${pts[pts.length-1][0]+dx}px,${pts[pts.length-1][1]+dy}px)`,opacity:0,offset:1}];
+    tutMao.push(mao.animate(fr(ox,oy),{duration:2400+600*(pts.length-2),iterations:Infinity,easing:'ease-in-out'}));
+    tutMao.push(fant.animate(fr(-23,-23).map(f=>({...f,opacity:f.opacity*.85})),{duration:2400+600*(pts.length-2),iterations:Infinity,easing:'ease-in-out'}));
+  } else {
+    const alvo=p==='dica3'?null:r.els[0]; if(!alvo) return; const q=ctr(alvo), W=66;
+    mao.src='tutorial/mao-aponta.webp';
+    const t0=`translate(${q[0]-W*.3}px,${q[1]-W*.05}px)`, t1=`translate(${q[0]-W*.3}px,${q[1]-W*.05}px) scale(.85)`;
+    tutMao.push(mao.animate([{transform:t0,opacity:1},{transform:t1,opacity:1,offset:.35},{transform:t0,opacity:1,offset:.6},{transform:t0,opacity:1}],{duration:1500,iterations:Infinity}));
+  }
+}
+// Durante o destaque, só a área iluminada responde. Pop-ups e festa cobrem a tela (os botões deles são liberados).
+function tutBarra(e){
+  const el=$('tut'); if(!el||el.hidden) return false;
+  if(!$('over').hidden||sheetName||homeOn||introState){ el.hidden=true; tutBuraco=null; tutChave=''; return false; }   // aviso, folha ou tela inicial por cima: o tutorial espera
+  if(e.target.closest&&e.target.closest('#tut [data-tut],#tut .tfesta')) return false;
+  if(!tutBuraco) return e.target.closest&&e.target.closest('#tut .tpop')?false:true;
+  const b=tutBuraco, x=e.clientX, y=e.clientY;
+  if(x>=b.left-8&&x<=b.left+b.width+8&&y>=b.top-8&&y<=b.top+b.height+8) return false;
+  return true;
+}
+['pointerdown','click'].forEach(tipo=>window.addEventListener(tipo,e=>{
+  if(drag&&tipo==='click') return;
+  if(tutBarra(e)){ e.preventDefault(); e.stopImmediatePropagation(); if(tipo==='pointerdown'){ Sfx.tocar('bonk',.6); const b=$('tut').querySelector('.tbal'); if(b&&!b.hidden) b.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:260}); } }
+},true));
+// botões do tutorial (fase de captura: chegam antes do resto do jogo)
+window.addEventListener('click',e=>{
+  const fe=e.target.closest&&e.target.closest('#tut .tfesta'); if(fe){ e.stopImmediatePropagation(); tutAvanca(); return; }
+  const b=e.target.closest&&e.target.closest('#tut [data-tut]'); if(!b) return; e.stopImmediatePropagation(); Sfx.tocar('toque',.5); const k=b.dataset.tut;
+  if(k==='vamos') tutAvanca();
+  else if(k==='pular'){ tutIr('fim'); }
+  else if(k==='tentar'){ tutFase='mao'; render(); }
+  else if(k==='prox') tutAvanca();
+  else if(k==='agoranao') tutAvanca();
+  else if(k==='verad'){ tutAvanca(); if(S.daily.adCharge<AD_MAX) showAd('rew',()=>{ S.daily.adCharge++; const g=Math.round(AD_CHARGE*bonus()); refill(g); toast(t('adCharge',g)); setTimeout(()=>fxCharge('+'+g),80); }); }
+  else if(k==='fim'){ tutFim(); }
+},true);
+addEventListener('resize',()=>{ tutChave=''; if(S) tutDesenha(); });
 function left(b){ if(b.c>=cap()) return t('bFull'); const s=Math.max(0,Math.ceil((period()-(Date.now()-b.t))/1000)); return mmss(s); }
 function renderBaskets(){
   $('baskets').innerHTML=lines().map(k=>{ const b=S.baskets[k];
@@ -1862,8 +2084,7 @@ document.addEventListener('click',e=>{
     else if(k==='enc'){ if(sel!=null) deliverEnc(sel); }
     else if(k==='sell'){ if(sel!=null) sell(sel); }
     else if(k==='sort') sortBoard();
-    else if(k==='tutok') tutAvanca();
-    else if(k==='tutagain'){ S.tut=0; S.tutG=0; S.tutP=null; sheetName=null; sheetPilha=[]; $('sheet').hidden=true; homeOn=false; sel=null; selOrder=null; render(); }
+    else if(k==='tutagain'){ tutRecomeca(); Musica.ligar(); sheetName=null; sheetPilha=[]; $('sheet').hidden=true; homeOn=false; sel=null; selOrder=null; render(); }
     else if(k==='swap') swapOrder(+v);
     else if(k==='double'){ const o=offer; if(o&&S.daily.adDouble<DOUBLE_MAX){ offer=null; showAd('rew',()=>{ S.daily.adDouble++; const x=gain(o.xp*bonus(),Math.round(o.co*bonus())); toast(t('doubled',x)); }); } }
     else if(k==='nav'){ $('toast').hidden=true; empilha(v==='shop'&&!PUB.loja?'up':v); sheetName=v==='shop'&&!PUB.loja?'up':v; if(v==='rec'&&Object.values(S.seen).includes(1)) recTab='ing'; $('sheet').hidden=false; renderSheet(); $('sheet').scrollTop=0; }
@@ -2117,6 +2338,7 @@ function completa(){
   if(!S.seen){ S.seen={}; S.board.forEach(x=>{ if(x) S.seen[x.l+x.n]=2; }); }   // Álbum de ingredientes: 1 = novo, 2 = já visto
   S.albumDone=S.albumDone||[]; S.ev=S.ev||EV_NEW(); S.ev.got=S.ev.got||[]; S.ev.prog=S.ev.prog||{}; S.ev.seen=S.ev.seen||{};
   if(!PUB.dev){ S.opts.dev=false; S.opts.test=false; }
+  if(S.tut<4&&S.tutV!==2){ S.tutG=0; S.tutP=null; } S.tutV=2;   // tutorial animado: quem estava no antigo recomeça do início
 }
 function start(d){
   LANG=detectLang(); S=(d&&d.v===2&&Array.isArray(d.board))?d:load();
