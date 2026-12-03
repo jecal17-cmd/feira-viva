@@ -28,6 +28,10 @@ Como funciona o motor de compras dos dois jogos e o que falta fazer na Play Cons
 
 ## O que fazer na Play Console (Quitanda)
 
+**Situação em 03/12/2026:** passos 1 a 5 feitos; a chave de licença está gravada no `app-android/android/app/build.gradle` (a variável `PLAY_LICENSE_KEY` continua valendo por cima, se for criada) e o workflow do AAB liga as compras por padrão. Falta só o passo 7 com o app baixado pela Play Store.
+
+A Play hoje chama os produtos de **produtos de aquisição única** (*one-time products*): Monetizar com o Play → Produtos → Produtos de aquisição única. Cada um tem uma **opção de compra** (usamos o ID `comprar`, tipo Comprar); ela precisa ser a compatível com versões anteriores, porque o plugin lê o preço por `getOneTimePurchaseOfferDetails()`.
+
 1. **Perfil de pagamentos:** Play Console → Configuração → Perfil de pagamentos. Sem ele não dá para criar produtos pagos.
 2. **Enviar um AAB com o plugin:** a Play Console só libera a criação de produtos depois de receber um app que tenha a biblioteca de pagamentos. Rode **Actions → Quitanda · AAB para a Play Store → Run workflow** (pode ser com "compras" desmarcado) e envie ao teste interno.
 3. **Criar os produtos:** Monetizar → Produtos → Produtos no app → Criar produto. O ID tem que ser **exatamente** o da tabela abaixo (não dá para mudar depois). Preencha nome, descrição e o preço em US$ (a Play converte para as outras moedas) e **ative** o produto.
