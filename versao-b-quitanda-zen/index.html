@@ -682,7 +682,8 @@ const TIPS=[['Arraste um item sobre dois iguais lado a lado: os três sobem 2 n�
 /* ===================== TEXTOS DA INTERFACE ===================== */
 const UI={
  pt:{
-  tut:['Junte dois itens iguais: arraste um até o outro (os dois que piscam).','Agora entregue: toque no pedido com borda verde.','Junte até formar o que um cliente pede; aí o pedido fica com borda verde.','Acabaram os iguais? Toque num cesto para colher mais itens.','Pronto, a banca é sua! O ❓ lá em cima explica o resto.'],
+  tut:['Junte dois itens iguais: arraste um até o outro (os dois que piscam). Cada fusão dá XP.','Fusão de 3: arraste o item da ponta por cima dos outros dois, sem soltar o dedo. Os três viram um, 2 níveis acima!','Borda verde quer dizer que você já tem o item. Toque no pedido para entregar e ganhar moedas e XP.','Para ter mais itens, toque num cesto. Cada toque gasta 1 carga, e as cargas voltam com o tempo.','Toque num item para ver o nome e o nível. Sobrou algum? Dá para vender por moedas.','Cestos vazios? Toque no ▶ e veja um anúncio curto: +{g} cargas em cada cesto.','O 🧲 Junta-tudo faz todas as fusões de uma vez, e o ⚡ enche os cestos. Você ganha mais ao subir de nível.','Atenda {n} clientes para concluir a feira e viajar ao próximo mercado. Itens grandes também valem na 📦 Encomenda.','No menu: 🗺️ mapa, 🎯 missões com prêmio, 📖 receitas e 🛠️ melhorias. O ❓ explica tudo.'],
+  tutOk:'Entendi', tutGo:'Começar!', tutSkip:'Agora não', tutEnd:(x,c)=>`Tutorial concluído: +${x} XP e +${c} moedas`, tutAgain:'Rever o tutorial', tutAgainD:'O Seu Zé mostra de novo, no tabuleiro, como jogar.',
   encTip:'Novidade: itens de nível alto podem ir para a 📦 Encomenda. Entregue 5 e ganhe um prêmio grande!', asks:'Pede', tapSkip:'toque para pular',
   travelBonus:'itens de nível 5 ou mais valem o dobro', oMusic:['Música','Trilha calma de cada mercado, com um toque da música local. Arraste a barra para ajustar o volume.'], version:'Quitanda Zen · '+(PUB.ver||'versão de teste'), devOn:'Ferramentas de teste visíveis.', devOff:'Ferramentas de teste escondidas.',
   shopNote:'Compras simuladas neste teste: nada é cobrado. No app publicado, o pagamento é feito pela loja do celular, que converte o preço para a sua moeda.',
@@ -782,7 +783,8 @@ const UI={
   pickFirst:'Escolha um item no tabuleiro primeiro.'
  },
  en:{
-  tut:['Merge two matching items: drag one onto the other (the two that are blinking).','Now deliver: tap the green-bordered order.','Keep merging until you make what a customer wants; the order then turns green.','Out of matches? Tap a basket to pick more items.','All set, the stall is yours! The ❓ at the top explains the rest.'],
+  tut:['Merge two matching items: drag one onto the other (the two that are blinking). Every merge earns XP.','Triple merge: drag the end item across the other two without lifting your finger. All three become one, 2 levels up!','A green border means you already have the item. Tap the order to deliver it and earn coins and XP.','To get more items, tap a basket. Each tap uses 1 charge, and charges come back over time.','Tap an item to see its name and level. Got extras? You can sell them for coins.','Baskets empty? Tap ▶ and watch a short ad: +{g} charges in every basket.','🧲 Merge-all makes every merge at once, and ⚡ refills the baskets. You get more as you level up.','Serve {n} customers to finish the market and travel to the next one. Big items also count in the 📦 Bulk order.','In the menu: 🗺️ map, 🎯 missions with prizes, 📖 recipes and 🛠️ upgrades. The ❓ explains everything.'],
+  tutOk:'Got it', tutGo:'Let’s go!', tutSkip:'Not now', tutEnd:(x,c)=>`Tutorial complete: +${x} XP and +${c} coins`, tutAgain:'Replay the tutorial', tutAgainD:'Seu Zé shows you again, on the board, how to play.',
   encTip:'New: high-level items can go to the 📦 Bulk order. Deliver 5 for a big reward!', asks:'Wants', tapSkip:'tap to skip',
   travelBonus:'items of level 5 or higher are worth double', oMusic:['Music','A calm tune for each market, with a hint of local music. Drag the bar to set the volume.'], version:'Quitanda · '+(PUB.ver||'test build'), devOn:'Test tools visible.', devOff:'Test tools hidden.',
   shopNote:'Purchases are simulated in this test: nothing is charged. In the published app, payment goes through your phone’s store, which converts prices to your currency.',
@@ -1053,7 +1055,8 @@ function transferModal(){ modal(`<div class="big">📲</div><h2>${t('xfer')[0]}<
    <button class="btn ghosty" data-act="mclose">${t('close')}</button>`);
   saveCode().then(c=>{ const el=$('xcode'); if(el) el.value=c; }).catch(()=>{}); }
 function gain(xp,co){
-  xp=Math.round(xp*(1+(S.decor.length+S.ev.got.length)/100)*lapBonus());   // cada decoração e cada prêmio de evento dá +1% XP co=Math.round(co*lapBonus()); S.xp+=xp; S.coins+=co; S.stats.xp+=xp;
+  xp=Math.round(xp*(1+(S.decor.length+S.ev.got.length)/100)*lapBonus());   // cada decoração e cada prêmio de evento dá +1% XP
+  co=Math.round(co*lapBonus()); S.xp+=xp; S.coins+=co; S.stats.xp+=xp;
   const ups=[]; while(S.xp>=need(S.level)){ S.xp-=need(S.level); S.level++; ups.push(S.level); }
   if(ups.length) levelUp(ups); return xp;
 }
@@ -1194,7 +1197,7 @@ function spawn(k){
   const empty=[]; S.board.forEach((x,i)=>{ if(!x)empty.push(i); });
   if(!empty.length){ toast(t('boardFull')); return; }
   if(b.c>=cap())b.t=Date.now(); b.c--; const f=S.up.far, r=Math.random(), n=r<Math.min(.2,.03*f)?3:r<Math.min(.6,.1+.06*f)?2:1;
-  tutMarca(4);
+  tutFez('cesto');
   const i=pick(empty); S.board[i]={l:k,n}; popAt=i; S.stats.items++; bump('spawn',1); beep(520); render();
 }
 function merge(from,to,quiet,via){
@@ -1202,7 +1205,7 @@ function merge(from,to,quiet,via){
   const now=Date.now(); combo=now-lastMerge<3500?combo+1:1; lastMerge=now;
   S.stats.merges++; bump('merges',1); if(r.third>=0) bump('triple',1); if(r.n>=5) bump('big',1);
   if(!S.encHint&&r.n>=encLvl()&&S.tut>=4){ S.encHint=1; setTimeout(()=>toast(t('encTip')),600); }
-  tutMarca(1);
+  tutFez(r.third>=0?'tripla':'junta');
   const x=gain(Math.ceil(r.n/2)+(r.third>=0?2:0)+Math.min(5,Math.floor(combo/4)),0);
   popAt=to; fx(to,`+${x} XP${combo>=3?' · combo ×'+combo:''}${r.third>=0?(LANG==='en'?' · triple!':' · tripla!'):''}`);
   if(!quiet) beep(r.third>=0?780:600+Math.min(combo,10)*20); return true;
@@ -1220,6 +1223,7 @@ function magnet(){
   if(S.boost.mag<=0){ toast(t('noMag')); return; }
   fxHold=true; let n=0,p; const moves=[]; while(n<300&&(p=findPair())){ moves.push([p[0],p[1],item(S.board[p[0]].l,S.board[p[0]].n)[0]]); merge(p[0],p[1],true); n++; }
   if(!n){ fxHold=false; toast(t('noPair')); return; }
+  tutFez('ima');
   S.boost.mag--; sel=null; beep(700); beep(900,.1); fxQ=[]; render(); fxMagnet(moves); setTimeout(()=>toast(t('magDone',n)),400);
   setTimeout(()=>{ fxHold=false; if($('over').hidden&&modalQ.length) modal(modalQ.shift()); },RM()?0:1100+Math.min(40,moves.length)*Math.min(60,900/Math.min(40,moves.length)));
 }
@@ -1239,9 +1243,8 @@ function deliver(i,id){
   const it=S.board[i]; if(!it) return; const o=id?S.orders.find(x=>x.id===id):orderFor(it);
   const nd=o&&matches(o,it);
   if(!nd){ toast(t('notOrdered')); return; }
-  tutMarca(2); nd.done=true; S.board[i]=null; sel=null; selOrder=null; o.xp=(o.xp||0)+XPV[it.n]; o.co=(o.co||0)+COV[it.n]; gain(XPV[it.n],COV[it.n]); beep(700);
+  tutFez('entrega'); nd.done=true; S.board[i]=null; sel=null; selOrder=null; o.xp=(o.xp||0)+XPV[it.n]; o.co=(o.co||0)+COV[it.n]; gain(XPV[it.n],COV[it.n]); beep(700);
   if(o.items.every(x=>x.done)){
-    tutMarca(2);
     const c=CAST.find(x=>x.id===o.who); S.stats.orders++; S.served++; bump('orders',1); befriend(c); Sfx.tocar('pedido');
     if(o.rush&&Date.now()<o.rush){ gain(o.xp,o.co); o.xp*=2; o.co*=2; toast(t('rushDone')); }
     if(o.rec!=null&&!S.recipes.includes(o.rec)){ S.recipes.push(o.rec); (S.recFeira=S.recFeira||[]).push(o.rec); gain(30,30); toast(t('recipeFound',tx(RECIPES[o.rec].name))); }
@@ -1514,6 +1517,7 @@ function fit(){
 function render(){ if(S&&S.ev) evFab();
   checkDay(); tickBaskets();
   while(S.orders.length<4) S.orders.push(newOrder());
+  tutPrep();
   $('lvl').textContent=t('lvlShort',S.level);
   $('xpbar').style.width=Math.min(100,S.xp/need(S.level)*100)+'%';
   $('xptxt').textContent=`XP ${fmt(S.xp)} / ${fmt(need(S.level))}`;
@@ -1549,28 +1553,60 @@ function renderOrders(){
 function renderInfo(){
   const el=$('info'), it=sel!=null?S.board[sel]:null, o=selOrder!=null&&S.orders.find(x=>x.id===selOrder); let passo=0;
   if(it||o||S.tut>=4) el.classList.remove('coach');
+  if(it&&S.tut<4&&TUT[S.tutG|0]==='item') tutAvanca(true);
   if(it){ const d=item(it.l,it.n), gl=gloss(it.l,it.n);
     el.innerHTML=`<p><b>${d[0]} ${d[1]}</b> · ${t('itemInfo',lname(it.l),it.n,it.n>=MAX)}${gl?`<br><i>${gl}</i>`:''}</p>${orderFor(it)?`<button class="btn sm" data-act="deliver">${t('deliver')}</button>`:''}${it.n>=encLvl()?`<button class="btn sm" data-act="enc">${t('enc')}</button>`:''}<button class="btn sm ghosty" data-act="sell">${t('sellB',COV[it.n])}</button>`;
   } else if(o){ const c=CAST.find(x=>x.id===o.who), f=S.friends[c.id]||{h:0,lv:0};
     el.innerHTML=`<p><b>${pf(c)} ${c.n}</b>, ${tx(c.role)} · ❤️ ${f.lv}<br>${t('asks')}: ${o.items.filter(x=>!x.done).map(x=>`<b>${item(x.l,x.n)[1]}</b> (${t('lvN',x.n)})`).join(' + ')}<br>“${tx(c.q)}”</p><button class="btn sm ghosty" data-act="swap:${o.id}">${t('swap')}</button>`;
-  } else if(S.tut<4&&(passo=tutPasso(),S.tut<4)){ el.classList.add('coach'); el.innerHTML=`<span class="zs">👨‍🌾</span><p>${t('tut')[passo]}</p>`; return; }
+  } else if(S.tut<4){ passo=tutPasso(); const bt=TUT_BT[TUT[passo]];
+    el.classList.add('coach'); el.innerHTML=`<span class="zs">👨‍🌾</span><p><b>${passo+1}/${TUT.length}</b> · ${t('tut')[passo].replace('{g}',Math.round(AD_CHARGE*bonus())).replace('{n}',goal(S.stop))}</p>${bt?`<button class="btn sm${bt==='tutSkip'?' ghosty':''}" data-act="tutok">${t(bt)}</button>`:''}`; return; }
   else if(offer&&Date.now()<offer.until){
     el.innerHTML=`<p>${t('thanks',offer.who.f+' '+offer.who.n,fmt(offer.xp),fmt(offer.co))}</p>${S.stop>=1&&S.daily.adDouble<DOUBLE_MAX?`<button class="btn sm" data-act="double">${t('double')}</button>`:''}`;
   }
   else { offer=null; el.innerHTML=`<p>${t('help')}</p><button class="btn sm ghosty" data-act="sort">${t('sort')}</button>`; }
   el.classList.remove('coach');
 }
-// Tutorial no próprio tabuleiro. S.tutF guarda o que o jogador já fez: 1 juntar · 2 entregar · 4 colher.
-// Feitos os três, aparece a mensagem final por alguns segundos e o tutorial acaba (S.tut = 4).
-function tutMarca(bit){ if(S.tut>=4) return; S.tutF=(S.tutF||0)|bit; if(S.tutF===7&&!S.tutFim) S.tutFim=Date.now(); }
+// Tutorial guiado no próprio tabuleiro (Seu Zé na barra de informação). S.tutG = passo atual; S.tut = 4 quando acaba.
+// Passos de ação avançam quando o jogador faz a coisa (tutFez); os de explicação têm botão. tutPrep arruma o
+// tabuleiro antes de desenhar, para o passo sempre ser possível: põe um par, um trio em linha ou um pedido pronto.
+const TUT=['junta','tripla','entrega','cesto','item','anuncio','ima','meta','menu'];
+const TUT_BT={anuncio:'tutSkip',ima:'tutOk',meta:'tutOk',menu:'tutGo'};   // passos com botão (o resto só avança fazendo)
+function tutFez(k){ if(S.tut>=4) return; const p=TUT[S.tutG|0]; if(k===p||(p==='junta'&&k==='tripla')) tutAvanca(true); }
+function tutAvanca(quieto){ if(S.tut>=4) return; S.tutG=(S.tutG|0)+1; S.tutP=null;
+  if(TUT[S.tutG]==='anuncio'&&S.daily.adCharge>=AD_MAX) S.tutG++;   // sem anúncio disponível hoje: pula
+  if(S.tutG>=TUT.length){ S.tut=4; const x=gain(30,50); setTimeout(()=>toast(t('tutEnd',x,Math.round(50*lapBonus()))),300); Sfx.tocar('premio'); }
+  else if(!quieto) beep(760);
+  if(!quieto) render(); }
+// Escolhe k casas vizinhas em linha estragando o mínimo: casa vazia não custa nada, item custa mais quanto maior o nível.
+function tutLugar(k){ let best=null, bc=1e9; const meio=(S.rows-1)/2;
+  for(let r=0;r<S.rows;r++) for(let c=0;c+k<=S.cols;c++){ let cost=Math.abs(r-meio)*.5;
+    for(let j=0;j<k;j++){ const x=S.board[r*S.cols+c+j]; if(x) cost+=Math.pow(10,x.n); }
+    if(cost<bc){ bc=cost; best=[...Array(k)].map((_,j)=>r*S.cols+c+j); } }
+  return best; }
+const tutPor=(cs,l,n)=>cs.forEach(i=>{ S.board[i]={l,n}; if(S.seen&&!S.seen[l+n]) S.seen[l+n]=n===1?2:1; });
+function tutPrep(){
+  if(S.tut>=4||homeOn||drag) return; const p=TUT[S.tutG|0], ls=lines();
+  if(p==='junta'&&!findPair()) tutPor(tutLugar(2),ls[1]||ls[0],1);
+  if(p==='tripla'){ const P=S.tutP, x=P&&S.board[P[0]], ok=x&&P.every(i=>S.board[i]&&S.board[i].l===x.l&&S.board[i].n===x.n);
+    if(!ok){ S.tutP=tutLugar(3); tutPor(S.tutP,ls[0],1); } }
+  if(p==='entrega'){ const have=new Set(S.board.filter(Boolean).map(x=>x.l+x.n));
+    if(!S.orders.some(o=>o.items.some(y=>!y.done&&have.has(y.l+y.n)))){
+      const it=S.board.filter(Boolean).sort((a,b)=>b.n-a.n)[0];
+      if(it){ const loc=castAt(S.stop).filter(c=>c.at>=0), c=loc[0]||castAt(S.stop)[0]; S.orders[0]={id:S.nextId++,who:c.id,items:[{l:it.l,n:it.n,done:false}]}; } } }
+}
 function tutPasso(){
-  const glow=q=>document.querySelectorAll(q).forEach(e=>e.classList.add('tutglow')), F=S.tutF||0, pr=findPair();
-  const par=()=>pr.slice(0,2).forEach(i=>glow(`#board [data-cell="${i}"]`)), cestos=()=>glow('[data-act^="basket:"]');
-  if(F===7){ if(Date.now()-S.tutFim>6000) S.tut=4; return 4; }
-  if(!(F&1)&&pr){ par(); return 0; }
-  if(!(F&2)){ if(document.querySelector('.order.ready')){ glow('.order.ready'); return 1; } if(pr){ par(); return 2; } cestos(); return 3; }
-  if(!(F&4)){ cestos(); return 3; }
-  if(pr){ par(); return 0; } cestos(); return 3;
+  const glow=q=>document.querySelectorAll(q).forEach(e=>e.classList.add('tutglow')), cel=cs=>cs.forEach(i=>glow(`#board [data-cell="${i}"]`));
+  const g=S.tutG|0, p=TUT[g];
+  if(p==='junta'){ const pr=findPair(); if(pr) cel(pr.slice(0,2)); }
+  else if(p==='tripla'&&S.tutP) cel(S.tutP);
+  else if(p==='entrega') glow('.order.ready');
+  else if(p==='cesto') glow('[data-act^="basket:"]');
+  else if(p==='item'){ const i=S.board.findIndex(Boolean); if(i>=0) cel([i]); }
+  else if(p==='anuncio') glow('[data-act="adcharge"]');
+  else if(p==='ima') glow('[data-act="magnet"],[data-act="recharge"]');
+  else if(p==='meta') glow('#stripbox .strip,#stripbox .encb');
+  else if(p==='menu') glow('#nav button');
+  return g;
 }
 function left(b){ if(b.c>=cap()) return t('bFull'); const s=Math.max(0,Math.ceil((period()-(Date.now()-b.t))/1000)); return mmss(s); }
 function renderBaskets(){
@@ -1648,8 +1684,7 @@ function tick(){
   for(const k of lines()){ const b=S.baskets[k], c=$('bc-'+k), e=$('bt-'+k); if(c)c.textContent=b.c+'/'+cap(); if(e)e.textContent=left(b); }
   if(S.orders.some(o=>o.rush&&now<o.rush+1500)) renderOrders();
   if(offer&&now>=offer.until&&sel==null&&selOrder==null){ offer=null; renderInfo(); }
-  if(S.tut<4&&S.tutFim&&now-S.tutFim>6000&&sel==null&&selOrder==null) renderInfo();   // encerra o tutorial
-  if(!homeOn&&!sheetName&&$('over').hidden&&!drag&&now-lastAct>7000){ const p=findPair(); if(p) p.slice(0,2).forEach(i=>{ const c=$('board').querySelector(`[data-cell="${i}"]`); if(c)c.classList.add('hint'); }); }
+  if(S.tut>=4&&!homeOn&&!sheetName&&$('over').hidden&&!drag&&now-lastAct>7000){ const p=findPair(); if(p) p.slice(0,2).forEach(i=>{ const c=$('board').querySelector(`[data-cell="${i}"]`); if(c)c.classList.add('hint'); }); }
   if(sheetName==='cfg'&&$('stats')) $('stats').innerHTML=statsHtml();
   if(S.stats.playMs%10000===0) save();
 }
@@ -1745,7 +1780,8 @@ function renderSheet(){
   } else if(sheetName==='shop'){
     h=shopHtml();
   } else if(sheetName==='help'){
-    h=`<p class="note">${t('helpNote')}</p><div class="help">`+t('HELP').map(([i,a,b])=>`<div class="row"><span class="thumb" aria-hidden="true">${i}</span><div><b>${a}</b><p>${b}</p></div></div>`).join('')+'</div>';
+    h=`<p class="note">${t('helpNote')}</p><div class="help">`+t('HELP').map(([i,a,b])=>`<div class="row"><span class="thumb" aria-hidden="true">${i}</span><div><b>${a}</b><p>${b}</p></div></div>`).join('')+'</div>'
+      +`<div class="row"><div><b>👨‍🌾 ${t('tutAgain')}</b><p>${t('tutAgainD')}</p></div><button class="btn" data-act="tutagain">${t('tutAgain')}</button></div>`;
   } else {
     const tg=(k,[a,b])=>`<div class="row"><div><b>${a}</b><p>${b}</p></div><button class="btn${S.opts[k]?'':' ghosty'}" data-act="opt:${k}" aria-pressed="${S.opts[k]}">${S.opts[k]?t('on'):t('off')}</button></div>`;
     const vol=(k,v,[a,b])=>{ const p=Math.round((S.opts[v]==null?1:S.opts[v])*100);
@@ -1811,7 +1847,7 @@ document.addEventListener('click',e=>{
     else if(k==='dayok'){ closeModal(); if(v==='1') claimGift(); else render(); pedirAvisos(); }
     else if(k==='magnet') magnet();
     else if(k==='recharge') recharge();
-    else if(k==='adcharge'){ if(S.daily.adCharge<AD_MAX) showAd('rew',()=>{ S.daily.adCharge++; const g=Math.round(AD_CHARGE*bonus()); refill(g); toast(t('adCharge',g)); setTimeout(()=>fxCharge('+'+g),80); }); else toast(t('adLimit')); }
+    else if(k==='adcharge'){ tutFez('anuncio'); if(S.daily.adCharge<AD_MAX) showAd('rew',()=>{ S.daily.adCharge++; const g=Math.round(AD_CHARGE*bonus()); refill(g); toast(t('adCharge',g)); setTimeout(()=>fxCharge('+'+g),80); }); else toast(t('adLimit')); }
     else if(k==='userec'){ closeModal(); recharge(); }
     else if(k==='shop'&&!PUB.loja){ $('toast').hidden=true; closeModal(); empilha('up'); sheetName='up'; $('sheet').hidden=false; renderSheet(); }
     else if(k==='shop'){ $('toast').hidden=true; closeModal(); empilha('shop'); sheetName='shop'; $('sheet').hidden=false; renderSheet(); $('sheet').scrollTop=0; }
@@ -1826,6 +1862,8 @@ document.addEventListener('click',e=>{
     else if(k==='enc'){ if(sel!=null) deliverEnc(sel); }
     else if(k==='sell'){ if(sel!=null) sell(sel); }
     else if(k==='sort') sortBoard();
+    else if(k==='tutok') tutAvanca();
+    else if(k==='tutagain'){ S.tut=0; S.tutG=0; S.tutP=null; sheetName=null; sheetPilha=[]; $('sheet').hidden=true; homeOn=false; sel=null; selOrder=null; render(); }
     else if(k==='swap') swapOrder(+v);
     else if(k==='double'){ const o=offer; if(o&&S.daily.adDouble<DOUBLE_MAX){ offer=null; showAd('rew',()=>{ S.daily.adDouble++; const x=gain(o.xp*bonus(),Math.round(o.co*bonus())); toast(t('doubled',x)); }); } }
     else if(k==='nav'){ $('toast').hidden=true; empilha(v==='shop'&&!PUB.loja?'up':v); sheetName=v==='shop'&&!PUB.loja?'up':v; if(v==='rec'&&Object.values(S.seen).includes(1)) recTab='ing'; $('sheet').hidden=false; renderSheet(); $('sheet').scrollTop=0; }

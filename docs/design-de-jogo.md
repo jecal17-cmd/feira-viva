@@ -544,6 +544,20 @@ Mesma avaliação com robô da seção 3.17 (telas de 320 a 390 dp, pt e en, cla
 - **Mapa:** o painel se chamava "Rota das Feiras", o nome do outro jogo da Bentevi. Agora é "Mapa das Feiras" (em inglês segue "Market Trail").
 - **Ajustes:** fora da versão de publicação, o rodapé mostra "versão de teste" no lugar de "protótipo v0.5".
 
+### 4.16 Tutorial guiado e correção do XP (03/12/2026, Quitanda)
+
+Substitui o tutorial de três passos da seção 4.10. Onde houver conflito, vale esta.
+
+- **Nove passos, um de cada vez**, com o Seu Zé na barra de informação, o número do passo ("3/9") e o que tocar piscando:
+  1. **Fusão simples** (o par que pisca); 2. **Fusão de 3** (um trio em linha: arrastar o da ponta por cima dos outros dois); 3. **Entregar** (pedido com borda verde); 4. **Cesto** (colher um item); 5. **Ver um item** (nome, nível e Vender); 6. **Anúncio com prêmio** (▶, +cargas em cada cesto; botão "Agora não"; pulado se o limite do dia acabou); 7. **🧲 Junta-tudo e ⚡ Recarga** (explicação, botão "Entendi" ou usar o 🧲); 8. **Meta da feira e 📦 Encomenda** ("Entendi"); 9. **Menu e ❓** ("Começar!").
+- Os passos de ação só avançam quando o jogador faz a coisa; uma fusão de 3 também vale para o passo 1.
+- **O tabuleiro se ajeita para o passo ser possível** (`tutPrep`): põe um par se não houver, um trio da primeira linha do mercado na fileira que estraga menos (casas vazias e itens de nível baixo) e, se nenhum pedido estiver pronto, troca o primeiro pedido pelo maior item do tabuleiro. Se o jogador desfizer o trio com uma fusão simples, o trio volta.
+- A dica de 7 s (par piscando quando o jogador fica parado) não aparece durante o tutorial, para não confundir com o que o Seu Zé mostra.
+- **Prêmio no fim:** +30 XP e +50 moedas (com o bônus da volta).
+- **Rever o tutorial:** botão no fim da Ajuda (❓). Saves antigos que já terminaram o tutorial antigo (`S.tut = 4`) não o veem de novo.
+- Código: `TUT`, `TUT_BT`, `tutFez`, `tutAvanca`, `tutPrep`, `tutPasso`; estado em `S.tutG` (passo) e `S.tutP` (casas do trio). Textos em `tut`, `tutOk`, `tutGo`, `tutSkip`, `tutEnd`, `tutAgain` (pt e en).
+- **Correção do XP:** desde a mecânica de eventos (19/11/2026), um comentário na função `gain()` escondia o resto da linha, e nenhuma recompensa creditava XP nem moedas; o nível ficava parado em todas as voltas. Corrigido; o perdido nesse período não volta.
+
 ## 5. Localização e idiomas
 
 **Ordem de lançamento.** Português (BR) + inglês no início; espanhol em seguida (público latino-americano); outros idiomas (alemão, francês etc.) só depois que os dados mostrarem de onde vêm jogadores e receita. O inglês é quase obrigatório porque o dinheiro do gênero está concentrado em mercados ocidentais, em especial os EUA.
