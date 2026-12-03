@@ -96,6 +96,8 @@ Os itens do tabuleiro com arte ficam em `versao-b-quitanda-zen/itens/<código>.w
 
 **Tutorial guiado (03/12/2026, Quitanda):** nove passos com o Seu Zé no tabuleiro: fusão simples, fusão de 3, entregar, cesto, ver/vender item, anúncio com prêmio, 🧲/⚡, meta da feira e menu. O tabuleiro se ajeita para cada passo ser possível; "Rever o tutorial" fica no fim da Ajuda. Detalhes no `design-de-jogo.md`, seção 4.16.
 
+**Recomeçar do zero (corrigido em 03/12/2026, Quitanda):** o `fresh()` não cria o álbum (`S.seen`) e outros campos que só o `start()` completava; ao recomeçar, o render quebrava e a tela ficava no progresso antigo (o tutorial também não voltava). Agora `completa()` roda no início e no recomeçar, e o recomeçar guarda ajustes, "Remover anúncios" e as compras com dinheiro (`S.iap`).
+
 **Valor dos pedidos:** cada pedido mostra quantas moedas paga (`orderPay(o)`, a mesma conta que `deliver()` credita). Na Quitanda: itens (`COV`) com o bônus da volta, em dobro no relâmpago dentro do prazo e com +30 da receita ainda não descoberta. Na Rota: `ORDER_COIN` (2) × nível de cada item.
 
 ## Rota das Feiras: mercados, arte, álbum e troca de aparelho

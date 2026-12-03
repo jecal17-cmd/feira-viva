@@ -1892,7 +1892,10 @@ document.addEventListener('click',e=>{
         .catch(()=>toast(t('xferBad'))); }
     else if(k==='xyes'){ if(!xferNew) return; try{ localStorage.setItem(KEY,JSON.stringify(xferNew)); }catch(e){ toast(t('xferBad')); return; } location.reload(); }
     else if(k==='reset') modal(`<h2>${t('resetQ')}</h2><p>${t('resetQP')}</p><button class="btn" data-act="resetyes">${t('resetYes')}</button><button class="btn ghosty" data-act="mclose">${t('cancel')}</button>`);
-    else if(k==='resetyes'){ try{ localStorage.removeItem('quitanda-zen-v1'); }catch(e){} const ev0=S.ev; S=fresh(); S.ev=ev0; sel=null; selOrder=null; offer=null; modalQ=[]; closeModal(); sheetName=null; $('sheet').hidden=true; homeOn=true; render(); }
+    else if(k==='resetyes'){ try{ localStorage.removeItem('quitanda-zen-v1'); }catch(e){}
+      // Recomeçar zera o jogo, mas guarda os ajustes e as compras com dinheiro (Remover anúncios, kits de uma vez só e tokens já entregues)
+      const ev0=S.ev, o=S.opts, iap=S.iap; S=fresh(); S.ev=ev0; S.iap=iap;
+      ['sound','music','notif','lang','noAds'].forEach(c=>{ if(o[c]!=null) S.opts[c]=o[c]; }); completa(); save(); sel=null; selOrder=null; offer=null; modalQ=[]; closeModal(); sheetName=null; $('sheet').hidden=true; homeOn=true; render(); }
     else if(k==='lvlok'){ closeModal(); render(); }
     return;
   }
@@ -2107,14 +2110,19 @@ function voltar(){
 document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[role="button"][data-act]')){ e.preventDefault(); e.target.click(); } });   // toque pelo teclado nos itens do álbum
 (()=>{ const C=window.Capacitor, P=C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.App;
   if(P&&P.addListener) P.addListener('backButton',voltar); })();
-function start(d){
-  LANG=detectLang(); S=(d&&d.v===2&&Array.isArray(d.board))?d:load();
-  let q=null; try{ q=new URLSearchParams(location.search).get('lang'); }catch(e){}
-  if(q==='en'||q==='pt') S.opts.lang=q; LANG=S.opts.lang||LANG; S.opts.lang=LANG;
+// Campos que o fresh() não cria (vieram depois). Roda ao abrir o jogo e ao recomeçar do zero: sem o álbum (S.seen),
+// o render quebra logo no começo e a tela fica parada no progresso antigo.
+function completa(){
   S.iap=S.iap||{n:0,usd:0,once:[]}; if(S.tut==null) S.tut=(S.stats.merges||S.stats.orders)?4:0; if(S.opts.music==null) S.opts.music=true; if(S.opts.notif==null) S.opts.notif=true;
   if(!S.seen){ S.seen={}; S.board.forEach(x=>{ if(x) S.seen[x.l+x.n]=2; }); }   // Álbum de ingredientes: 1 = novo, 2 = já visto
   S.albumDone=S.albumDone||[]; S.ev=S.ev||EV_NEW(); S.ev.got=S.ev.got||[]; S.ev.prog=S.ev.prog||{}; S.ev.seen=S.ev.seen||{};
   if(!PUB.dev){ S.opts.dev=false; S.opts.test=false; }
+}
+function start(d){
+  LANG=detectLang(); S=(d&&d.v===2&&Array.isArray(d.board))?d:load();
+  let q=null; try{ q=new URLSearchParams(location.search).get('lang'); }catch(e){}
+  if(q==='en'||q==='pt') S.opts.lang=q; LANG=S.opts.lang||LANG; S.opts.lang=LANG;
+  completa();
   Compras.init({prefixo:'qz', dar:iapDar, salvar:save, aviso:toast, pronto:iapFesta, mudou:()=>{ if(sheetName==='shop') renderSheet(); },
     produtos:[...SHOP.packs.map(p=>({key:'pack-'+p.id,tipo:p.once?'permanente':'consumivel'})),...SHOP.coins.map(c=>({key:'coins-'+c[0],tipo:'consumivel'})),
               ...SHOP.items.map(c=>({key:'item-'+c[0],tipo:'consumivel'})),{key:'noads-0',tipo:'permanente'}]});
