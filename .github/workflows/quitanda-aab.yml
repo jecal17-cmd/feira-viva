@@ -20,7 +20,7 @@ on:
       versao:
         description: 'Versão que o jogador vê (versionName), ex.: 1.0.0'
         required: true
-        default: '1.2.0'
+        default: '1.2.1'
       codigo:
         description: 'Código da versão (versionCode). Vazio = número desta execução. Precisa ser maior que o do último envio.'
         required: false
@@ -40,7 +40,7 @@ jobs:
       run:
         working-directory: app-android
     env:
-      VERSION_NAME: ${{ inputs.versao || '1.2.0' }}
+      VERSION_NAME: ${{ inputs.versao || '1.2.1' }}
       VERSION_CODE: ${{ inputs.codigo || github.run_number }}
       # IDs reais do AdMob (app "Quitanda Zen: Feira do Brasil", com.feiraviva.quitanda). Não são secretos:
       # vão dentro do app de qualquer jeito. As variáveis do repositório, se existirem, têm prioridade.

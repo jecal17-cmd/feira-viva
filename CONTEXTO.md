@@ -96,6 +96,10 @@ Os itens do tabuleiro com arte ficam em `versao-b-quitanda-zen/itens/<código>.w
 
 **Tutorial guiado (03/12/2026, Quitanda):** nove passos com o Seu Zé no tabuleiro: fusão simples, fusão de 3, entregar, cesto, ver/vender item, anúncio com prêmio, 🧲/⚡, meta da feira e menu. O tabuleiro se ajeita para cada passo ser possível; "Rever o tutorial" fica no fim da Ajuda. Detalhes no `design-de-jogo.md`, seção 4.16.
 
+**Recomeçar do zero (corrigido em 03/12/2026, Quitanda):** o `fresh()` não cria o álbum (`S.seen`) e outros campos que só o `start()` completava; ao recomeçar, o render quebrava e a tela ficava no progresso antigo (o tutorial também não voltava). Agora `completa()` roda no início e no recomeçar, e o recomeçar guarda ajustes, "Remover anúncios" e as compras com dinheiro (`S.iap`).
+
+**Tutorial animado e sons do Gemini (03/12/2026, Quitanda 1.2.1):** a Escola da Feira do Seu Zé substitui o tutorial de 9 passos: pop-ups, destaque com mão animada, "Muito bem!" e diploma (+30 XP, +50 moedas, +1 Junta-tudo). Efeitos novos em `sons/`, trilhas dos 12 mercados e tema do tutorial do Gemini em `musica/`. Detalhes em `design-de-jogo.md` 4.17 e 4.18.
+
 **Valor dos pedidos:** cada pedido mostra quantas moedas paga (`orderPay(o)`, a mesma conta que `deliver()` credita). Na Quitanda: itens (`COV`) com o bônus da volta, em dobro no relâmpago dentro do prazo e com +30 da receita ainda não descoberta. Na Rota: `ORDER_COIN` (2) × nível de cada item.
 
 ## Rota das Feiras: mercados, arte, álbum e troca de aparelho

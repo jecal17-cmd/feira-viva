@@ -558,7 +558,25 @@ Substitui o tutorial de três passos da seção 4.10. Onde houver conflito, vale
 - Código: `TUT`, `TUT_BT`, `tutFez`, `tutAvanca`, `tutPrep`, `tutPasso`; estado em `S.tutG` (passo) e `S.tutP` (casas do trio). Textos em `tut`, `tutOk`, `tutGo`, `tutSkip`, `tutEnd`, `tutAgain` (pt e en).
 - **Correção do XP:** desde a mecânica de eventos (19/11/2026), um comentário na função `gain()` escondia o resto da linha, e nenhuma recompensa creditava XP nem moedas; o nível ficava parado em todas as voltas. Corrigido; o perdido nesse período não volta.
 
-## 5. Localização e idiomas
+### 4.17 Tutorial animado: a Escola da Feira do Seu Zé (03/12/2026, Quitanda, versão 1.2.1)
+
+Substitui o tutorial de 9 passos da seção 4.16 (o motor que arruma o tabuleiro continua o mesmo). Mockups aprovados no canvas "Quitanda Zen · Tutorial animado".
+
+- **Camada própria** (`#tut`) por cima do jogo: pop-ups, balão do Seu Zé, tela escurecida com um **destaque** em volta do que tocar e uma **mão animada** que faz o gesto (arrasta o item nas fusões, toca no pedido e no cesto). Fora do destaque o toque é barrado com um "bonk" e o balão balança (`tutBarra`); avisos, folhas e a tela inicial passam por cima e o tutorial espera.
+- **Sequência:** Boas-vindas (Vamos lá / Já sei jogar, pular) → Lição 1 Juntar (pop-up com demonstração animada, depois "sua vez" no tabuleiro) → Lição 2 Fusão de 3 → Lição 3 Entregar → Lição 4 Colher no cesto → Lição 5 Anúncio com prêmio (Ver anúncio / Agora não; pulada se o limite do dia acabou) → 3 dicas (ferramentas, meta da feira, menu) → **Diploma** "Feirante de primeira!".
+- Cada lição de ação termina com **"Muito bem!"** (carimbo, confete e vinheta); passa sozinho em 2,6 s ou com um toque.
+- **Prêmio do diploma:** +30 XP, +50 moedas (com o bônus da volta) e +1 Junta-tudo. "Já sei jogar, pular" e "Pular tutorial" levam direto ao diploma.
+- **Lição 1:** o par fica sempre lado a lado (`tutLugar(2)`), da segunda linha do mercado; a lição 2 usa um trio da primeira. Se o jogador desfizer o par ou o trio, ele volta.
+- **Música:** o tema do tutorial (`musica/tutorial.ogg`) toca até o diploma; depois volta a trilha do mercado.
+- **Saves:** `S.tutV = 2` marca esta versão. Quem estava no meio do tutorial antigo recomeça do início; quem já tinha terminado (`S.tut = 4`) não vê de novo. "Rever o tutorial" na Ajuda recomeça.
+- Arte em `versao-b-quitanda-zen/tutorial/` (mão, Seu Zé e prêmios do Nano Banana, recortados por `docs/arte/tutorial/recortar_tutorial.py`). Código: `TUT`, `TT` (textos pt/en), `tutFez`, `tutAvanca`, `tutPrep`, `tutDesenha`, `tutBarra`.
+
+### 4.18 Sons e trilhas do Gemini (03/12/2026, Quitanda)
+
+- **Efeitos novos** em `versao-b-quitanda-zen/sons/` (OGG Opus), carregados por `Sfx` quando não estão embutidos: `fusao` (fusão simples), `fusao2` (fusão de nível 4+), `tripla`, `cesto` (colher), `nivel` (subir de nível) e, no tutorial, `balao`, `brilho`, `toque`, `passo`, `bonk`, `muitobem`, `diploma`. Os sons de moedas (`pedido`, `premio`, `feira`) continuam os sintetizados.
+- **Trilhas dos 12 mercados** trocadas pelas do Gemini, em laço de ~1 minuto sem emenda (corte em múltiplo de 48 batidas e emenda cruzada de 1,5 s), no mesmo volume das antigas (-24 LUFS). Qual música é de qual mercado foi palpite pelo nome e pelo andamento; a tabela está em `docs/arte/musica/preparar_audios_gemini.py`.
+- Falta o apito de "próxima lição" (3b-5): o arquivo do Gemini veio com música por cima.
+
 
 **Ordem de lançamento.** Português (BR) + inglês no início; espanhol em seguida (público latino-americano); outros idiomas (alemão, francês etc.) só depois que os dados mostrarem de onde vêm jogadores e receita. O inglês é quase obrigatório porque o dinheiro do gênero está concentrado em mercados ocidentais, em especial os EUA.
 
