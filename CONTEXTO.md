@@ -138,7 +138,7 @@ Bloco `EVENTOS` no `index.html` de cada jogo (mesmo código): lista de eventos c
 
 **Regras comuns**
 - Português e inglês no mesmo arquivo (idioma do aparelho, botões na tela inicial e em Ajustes). Nomes de mercados, cidades, personagens e pratos típicos ficam em português, com explicação curta em inglês.
-- Compras: os dois jogos têm o motor de compras pela Google Play (bloco `COMPRAS` no `index.html` e plugin nativo `ComprasPlugin.java`). Ele só liga com `COMPRAS=play` (no AAB da Quitanda, marcando "compras" no workflow); no navegador e nos APKs de teste as compras continuam **simuladas** (confirmação do jogo, nada é cobrado). Passo a passo e IDs dos produtos em `docs/loja-play/compras-google-play.md`. Na Quitanda, os anúncios usam os IDs de **teste** do AdMob.
+- Compras: os dois jogos têm o motor de compras pela Google Play (bloco `COMPRAS` no `index.html` e plugin nativo `ComprasPlugin.java`). Ele só liga com `COMPRAS=play` (no AAB da Quitanda, marcando "compras" no workflow); no navegador e nos APKs de teste as compras continuam **simuladas** (confirmação do jogo, nada é cobrado). Passo a passo e IDs dos produtos em `docs/loja-play/compras-google-play.md`. Na Quitanda, os APKs de teste usam os IDs de **teste** do AdMob; o AAB da Play Store usa os blocos **reais** (app `~1554297699`, premiado `/2484235980`, intersticial `/1810494744`, gravados em `quitanda-aab.yml`; desde 03/12/2026).
 
 ## Pendências e riscos
 
@@ -146,7 +146,7 @@ Bloco `EVENTOS` no `index.html` de cada jogo (mesmo código): lista de eventos c
 2. **Publicação da Quitanda** (passo a passo em `docs/loja-play/quitanda-zen/LEIAME.md`):
    - Feito: build de publicação (`PUBLICACAO=1` no `copy-web.js`: sem Loja paga e sem ferramentas de teste), workflow do AAB, política de privacidade, textos, capturas e respostas da Play Console.
    - Feito também: app criado na Play Console com o pacote `com.feiraviva.quitanda` (um app antigo da conta ficou preso a `feiraviva.myapp` e foi deixado de lado), teste interno e teste fechado, ID de publicidade declarado (publicidade e prevenção de fraudes).
-   - Falta: concluir os 14 dias do teste fechado com 12 testadores e pedir a produção; conferir os blocos reais do AdMob (`ADMOB_*`).
+   - Falta: concluir os 14 dias do teste fechado com 12 testadores e pedir a produção; enviar à Play um AAB gerado depois de 03/12/2026 (o primeiro com anúncios reais). No AdMob: app-ads.txt verificado; falta publicar a mensagem de consentimento (GDPR) em Privacidade e mensagens. Há um segundo app "Zen" duplicado no AdMob (`~5606804957`, sem loja), que não é usado.
    - Compras: o motor está pronto (Play Billing 8). Falta na Play Console: perfil de pagamentos, criar e ativar os 14 produtos `qz_*`, gravar a variável `PLAY_LICENSE_KEY` no GitHub, testadores de licença e gerar o AAB com "compras" marcado. Nunca testado com a Google Play de verdade (só com uma simulada no navegador).
 3. **Rota das Feiras:**
    - 28 fases (4 mercados), todas com arte própria.
