@@ -7,7 +7,8 @@
 #   QUITANDA_KEY_ALIAS         apelido da chave (ex.: upload)
 #   QUITANDA_KEY_PASSWORD      senha da chave
 # Variáveis (mesma tela, aba Variables; não são secretas):
-#   ADMOB_APP_ID, ADMOB_REWARDED_ID, ADMOB_INTERSTITIAL_ID  (opcionais: sem elas, usa os IDs reais gravados abaixo)
+#   (os IDs do AdMob ficam gravados abaixo; as antigas variáveis ADMOB_* são ignoradas desde 04/12/2026,
+#    porque guardavam os IDs do app antigo ~5606804957, com veiculação limitada)
 #   PLAY_LICENSE_KEY  chave de licença do app; opcional: sem ela, vale a chave gravada em app-android/android/app/build.gradle
 #
 # Desde 03/12/2026 a Loja com compras pela Google Play vem ligada: no envio para a main (mudança neste arquivo) e,
@@ -20,7 +21,7 @@ on:
       versao:
         description: 'Versão que o jogador vê (versionName), ex.: 1.0.0'
         required: true
-        default: '1.2.1'
+        default: '1.2.2'
       codigo:
         description: 'Código da versão (versionCode). Vazio = número desta execução. Precisa ser maior que o do último envio.'
         required: false
@@ -40,13 +41,13 @@ jobs:
       run:
         working-directory: app-android
     env:
-      VERSION_NAME: ${{ inputs.versao || '1.2.1' }}
+      VERSION_NAME: ${{ inputs.versao || '1.2.2' }}
       VERSION_CODE: ${{ inputs.codigo || github.run_number }}
       # IDs reais do AdMob (app "Quitanda Zen: Feira do Brasil", com.feiraviva.quitanda). Não são secretos:
-      # vão dentro do app de qualquer jeito. As variáveis do repositório, se existirem, têm prioridade.
-      ADMOB_APP_ID: ${{ vars.ADMOB_APP_ID || 'ca-app-pub-2704936083968260~1554297699' }}
-      ADMOB_REWARDED_ID: ${{ vars.ADMOB_REWARDED_ID || 'ca-app-pub-2704936083968260/2484235980' }}
-      ADMOB_INTERSTITIAL_ID: ${{ vars.ADMOB_INTERSTITIAL_ID || 'ca-app-pub-2704936083968260/1810494744' }}
+      # vão dentro do app de qualquer jeito. Fixos de propósito: não usar vars.ADMOB_* (tinham os IDs do app antigo).
+      ADMOB_APP_ID: 'ca-app-pub-2704936083968260~1554297699'
+      ADMOB_REWARDED_ID: 'ca-app-pub-2704936083968260/2484235980'
+      ADMOB_INTERSTITIAL_ID: 'ca-app-pub-2704936083968260/1810494744'
       PLAY_LICENSE_KEY: ${{ vars.PLAY_LICENSE_KEY }}
       COMPRAS: ${{ (github.event_name == 'push' || inputs.compras) && 'play' || '' }}
       TEM_CHAVE: ${{ secrets.QUITANDA_KEYSTORE_BASE64 != '' }}
