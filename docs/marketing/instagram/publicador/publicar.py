@@ -21,7 +21,7 @@ TOKEN = os.environ.get('IG_TOKEN', '').strip()
 # Token do Instagram (começa com IG) usa graph.instagram.com; o de usuário do sistema usa graph.facebook.com.
 API = os.environ.get('IG_API') or ('https://graph.instagram.com/v25.0' if TOKEN.startswith('IG') else 'https://graph.facebook.com/v25.0')
 AQUI = os.path.dirname(os.path.abspath(__file__))
-RAIZ_FV = os.path.abspath(os.path.join(AQUI, '..', '..', '..'))  # raiz do feira-viva
+RAIZ_FV = os.path.abspath(os.path.join(AQUI, '..', '..', '..', '..'))  # raiz do feira-viva
 REPOS = {'feira-viva': 'jecal17-cmd/feira-viva', 'lerbrincando': 'jecal17-cmd/lerbrincando'}
 PAGES = {'feira-viva': 'https://jecal17-cmd.github.io/feira-viva/'}
 JANELA = timedelta(hours=6)
