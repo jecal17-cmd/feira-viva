@@ -60,6 +60,8 @@ A Play Console não separa consumível de permanente: todos são "produtos no ap
 | `qz_item_r10` | 10 Recargas / 10 Refills | Consumível | 2.49 |
 | `qz_item_m10` | 10 Junta-tudo / 10 Magnets | Consumível | 2.49 |
 | `qz_noads_0` | Remover anúncios / Remove ads | Permanente | 2.99 |
+| `qz_pack_natal26` | Kit de Natal / Christmas kit | Permanente (só 1 vez; só aparece durante o evento) | 1.99 |
+| `qz_pack_natal26arv` | Segunda chance: Enfeites de Natal / Second chance: Christmas decorations | Permanente (só 1 vez; 7 dias depois do evento) | 2.99 |
 
 ### Produtos da Rota das Feiras (`com.feiraviva.rota`)
 
