@@ -13,7 +13,8 @@ name: Instagram · publicador
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    # minutos fora do :00 (o GitHub atrasa ou pula agendamentos na virada da hora)
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
     inputs:
       modo:
