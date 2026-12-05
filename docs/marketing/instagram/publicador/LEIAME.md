@@ -6,14 +6,14 @@ O workflow `.github/workflows/instagram.yml` roda a cada 15 minutos e publica os
 
 | Automático | Com você |
 |---|---|
-| Os 21 posts do feed de 07/12 a 02/01: fotos, carrosséis e o Reel "Os 12 mercados" (16/12) | Stories: os adesivos (link, quiz, enquete, contagem) não entram pela API |
+| Os 21 posts do feed de 07/12 a 02/01: fotos, carrosséis e os 5 Reels | Stories: os adesivos (link, quiz, enquete, contagem) não entram pela API |
 | Legendas e hashtags do calendário | Gravar os 4 Reels novos e enviá-los para `docs/marketing/instagram/dez-2026/videos/` |
 | | Marcar a localização (Ver-o-Peso, São Joaquim): edite o post depois que sair |
 | | Fixar os posts no perfil |
 
-## Reels gravados na tela
+## Reels
 
-Envie cada vídeo (1080 × 1920, MP4) **antes do horário** para `docs/marketing/instagram/dez-2026/videos/`, com o nome abaixo. Pelo site do GitHub: abra a pasta, **Add file → Upload files**.
+Os 4 Reels novos já estão em `docs/marketing/instagram/dez-2026/videos/`, montados com a jogabilidade real dos apps (scripts em `fonte/reels-dez/`). Para trocar um, envie outro MP4 (1080 × 1920) com o mesmo nome antes do horário. Pelo site do GitHub: abra a pasta, **Add file → Upload files**.
 
 | Data | Arquivo |
 |---|---|
