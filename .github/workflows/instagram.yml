@@ -1,0 +1,54 @@
+# Publica no Instagram (@benteviapps) os posts de docs/marketing/instagram/publicador/calendario.json.
+# Roda sozinho a cada 15 minutos e posta o que estiver na hora (até 6 h de atraso).
+#
+# Segredos (Settings → Secrets and variables → Actions → Secrets):
+#   IG_TOKEN    token da conta, gerado no app "Bentevi Publicador" (developers.facebook.com)
+#   IG_USER_ID  ID numérico da conta do Instagram
+#
+# Manual (Actions → Instagram · publicador → Run workflow):
+#   modo "teste"   confere token, conta, arquivos e legendas, sem publicar
+#   modo "agora"   publica já o post do id informado (AAAA-MM-DD), por exemplo depois de enviar um Reel atrasado
+# Se faltar um arquivo ou a Meta recusar uma mídia, a execução falha e o GitHub manda e-mail.
+name: Instagram · publicador
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'teste = só conferir; agora = publicar o id abaixo já'
+        type: choice
+        options: [teste, agora]
+        default: teste
+      id:
+        description: 'Id do post (AAAA-MM-DD), só para o modo "agora"'
+        required: false
+        default: ''
+
+concurrency:
+  group: instagram-publicador
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: docs/marketing/instagram
+      - name: Publicar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          MODO: ${{ github.event.inputs.modo }}
+          POST_ID: ${{ github.event.inputs.id }}
+        run: |
+          cd docs/marketing/instagram/publicador
+          if [ "$MODO" = "teste" ]; then python3 publicar.py --teste
+          elif [ "$MODO" = "agora" ]; then python3 publicar.py --id "$POST_ID"
+          else python3 publicar.py; fi
