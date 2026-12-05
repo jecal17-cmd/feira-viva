@@ -1,6 +1,6 @@
 # Instagram da Bentevi Apps · guia do perfil
 
-Material para o perfil da marca-mãe, cobrindo os quatro apps. Complementa os kits que já existem: `../GUIA.md` (Quitanda Zen) e `../ler-brincando/` (Ler Brincando). Este guia **substitui** a seção 2 do `GUIA.md`: o nome agora é **Bentevi Apps**, e o Teto entra no mesmo perfil (decisão revista: um perfil só concentra seguidores enquanto a marca é pequena; o Teto ganha perfil próprio quando passar de uns 5 mil seguidores ou tiver verba de anúncio).
+Material para o perfil da marca-mãe, cobrindo os quatro apps. Complementa os kits que já existem: `../GUIA.md` (Quitanda Zen) e repositório LerBrincando, `marca/instagram/` (Ler Brincando). Este guia **substitui** a seção 2 do `GUIA.md`: o nome agora é **Bentevi Apps**, e o Teto entra no mesmo perfil (decisão revista: um perfil só concentra seguidores enquanto a marca é pequena; o Teto ganha perfil próprio quando passar de uns 5 mil seguidores ou tiver verba de anúncio).
 
 ## 1. Perfil
 
@@ -71,16 +71,16 @@ Publique 3 posts no dia 1 para fechar a primeira linha da grade (o mais novo fic
 | 1 | 02 Nossos apps (carrossel) + story s1 | `bentevi-apps` |
 | 3 | Reel Bentevi Apps | `bentevi-apps/reels` |
 | 5 | Quitanda: 01 Lançamento + stories 1 e 3 | `../pt-BR` |
-| 7 | Ler Brincando: 01 Conheça | `../ler-brincando/feed` |
+| 7 | Ler Brincando: 01 Conheça | LerBrincando `marca/instagram/feed` |
 | 9 | Teto: 03 Quanto posso gastar hoje? + story s2 (enquete) | `bentevi-apps` |
 | 11 | Quitanda: Reel do jogo | `../pt-BR/reels` |
-| 13 | Ler Brincando: 02 Como ensina (carrossel) | `../ler-brincando/feed` |
+| 13 | Ler Brincando: 02 Como ensina (carrossel) | LerBrincando `marca/instagram/feed` |
 | 15 | Teto: 04 Como funciona (carrossel) | `bentevi-apps/feed` |
 | 17 | Quitanda: 02 Como jogar (carrossel) | `../pt-BR/feed` |
 | 19 | Rota: 05 Em breve + story s3 | `bentevi-apps` |
-| 21 | Ler Brincando: 04 Oi, eu sou a Lili + story quiz | `../ler-brincando` |
+| 21 | Ler Brincando: 04 Oi, eu sou a Lili + story quiz | LerBrincando `marca/instagram` |
 | 23 | Quitanda: 03 Os 12 mercados (carrossel) | `../pt-BR/feed` |
-| 25 | Ler Brincando: 03 Feito para a criança | `../ler-brincando/feed` |
+| 25 | Ler Brincando: 03 Feito para a criança | LerBrincando `marca/instagram/feed` |
 | 27 | Quitanda: Reel dos mercados | `../pt-BR/reels` |
 
 Ritmo: um post a cada 2 dias, alternando os apps; stories quase todo dia (bastidores, enquetes, repost). **Fixe no topo:** 02 Nossos apps, Reel Bentevi Apps e o lançamento do app do momento.

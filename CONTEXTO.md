@@ -24,12 +24,12 @@ A desenvolvedora se chama **Bentevi Apps** (antes, Bentevi Games). Desde 25/11/2
 | `app-android-rota/` | App Android da Rota (Capacitor 8, `com.feiraviva.rota`, sem anúncios) |
 | `.github/workflows/android.yml` | Compila os dois APKs a cada push que mexa nos jogos ou nos apps; também por **Actions → Apps Android (APKs de teste) → Run workflow** |
 | `docs/design-de-jogo.md` | Documento de design das duas versões, com as revisões numeradas (seções 3.9 a 3.17, 4.8 a 4.15) |
-| `docs/avaliacoes/` | Relatórios de avaliação como usuário novo (um .docx por jogo, inclusive o Ler Brincando) |
+| `docs/avaliacoes/` | Relatórios de avaliação como usuário novo (um .docx por jogo; o do Ler Brincando fica no repositório LerBrincando, em `docs/`) |
 | `docs/arte/` | Lista de arte (`lista-de-arte.md/.csv`: 104 itens, 60 itens da Rota, 12 mercados, 28 personagens, 12 decorações, tudo pronto), prompts do Nano Banana, scripts de recorte, ícones e o canto do bem-te-vi |
 | `versao-*/personagens/`, `versao-b-quitanda-zen/decoracao/` | Arte dos personagens (WebP 192 px) e da decoração da banca (WebP 128 px) usada nos jogos |
 | `docs/expansao/quitanda-sugestao-de-expansao.pdf` | Proposta de 10 mercados novos, com linhas regionais, receitas, personagens e trilhas |
 | `docs/marketing/instagram/` | Material do Instagram da Bentevi (guia em `GUIA.md`) |
-| `docs/arte/icones/` | Artes dos ícones (`quitanda-arte.png`, `rota-arte.png`, `ler-brincando/arte-icone.png`), ícones 512 px da loja e o gerador `gerar_icones_arte.py` |
+| `docs/arte/icones/` | Artes dos ícones (`quitanda-arte.png`, `rota-arte.png`), ícones 512 px da loja e o gerador `gerar_icones_arte.py` |
 | `docs/mockups/` | Telas de sugestão em SVG do início do projeto |
 | `docs/loja-play/quitanda-zen/` | Página da Play Store da Quitanda: textos pt-BR e en-US, capturas, gráfico de destaque, ícone, respostas da Play Console e passo a passo (`LEIAME.md`) |
 | `versao-b-quitanda-zen/privacidade.html` | Política de privacidade da Quitanda (pt e en), publicada pelo GitHub Pages |
@@ -56,7 +56,7 @@ python docs/arte/icones/gerar_icones_arte.py docs/arte/icones/quitanda-arte.png 
 python docs/arte/icones/gerar_icones_arte.py docs/arte/icones/rota-arte.png app-android-rota/android/app/src/main/res --cor '#139C8C' --web versao-a-rota-das-feiras/icone-192.png --loja docs/arte/icones/rota-512.png
 ```
 
-No Ler Brincando, a arte nova (coruja) e os ícones já gerados estão em `docs/arte/icones/ler-brincando/` (pasta `res/` para copiar em `android/app/src/main/res`, `icone-192.png`, `icone-512.png` e `loja-512.png`); copie também o `gerar_icones_arte.py` novo para `ferramentas/`. Comando lá: `python ferramentas/gerar_icones_arte.py icones/arte-icone.png android/app/src/main/res --cor '#7FD6F5' --web icones/icone-192.png icones/icone-512.png --loja loja/icone-512.png`.
+No Ler Brincando, a arte do ícone (`icones/arte-icone.png`), os ícones gerados e o `gerar_icones_arte.py` ficam no próprio repositório LerBrincando.
 
 O antigo `docs/arte/icones/gerar-icones.js` (ícones desenhados em SVG) sobrescreve os novos; não rodar.
 
@@ -84,7 +84,7 @@ Os itens do tabuleiro com arte ficam em `versao-b-quitanda-zen/itens/<código>.w
 
 **Volume** (Quitanda e Rota): em Ajustes, Som e Música têm cada um uma barra de 0 a 100% (`S.opts.vSom`, `S.opts.vMus`, de 0 a 1), além do botão Ligado/Desligado. Os toques, as moedas e o canto do bem-te-vi usam `vSom()`; a música usa `vMus()` e muda na hora (`Musica.volume()`). A música não depende mais do botão Som.
 
-**Instagram:** o material de lançamento da Bentevi (Quitanda Zen em PT/EN e Ler Brincando em PT) está em `docs/marketing/instagram/`, com o guia em `GUIA.md`.
+**Instagram:** o material de lançamento da Quitanda Zen (PT/EN) está em `docs/marketing/instagram/`; o do Ler Brincando, no repositório LerBrincando (`marca/instagram/`), com o guia em `GUIA.md`.
 
 **Sons de dinheiro** (Quitanda e Rota, `Sfx.tocar`): moedinhas (A3) a cada pedido entregue, punhado de moedas (B4) no baú e no bônus do álbum, caixa registradora (C4) ao concluir a feira (Quitanda) ou a fase (Rota). Embutidos em base64 no `index.html`; respeitam a opção Som. Gerados por `docs/arte/musica/sons_dinheiro.py`; os MP3 finais estão em `docs/arte/musica/sons/`. O Teto usa o carimbo (F) ao registrar gasto e as moedinhas ao registrar entrada.
 
@@ -169,7 +169,7 @@ Bloco `EVENTOS` no `index.html` de cada jogo (mesmo código): lista de eventos c
 - APK: **Actions → App Android → Run workflow** (não roda sozinho a cada push).
 - As etiquetas de instrução e a tela "Conheça o mapa" são só visuais: para a Lili falar esses textos, é preciso incluí-los no Banco de Áudio e rodar `gerar_audios`.
 - O manual completo é o `LEIAME.md` do próprio repositório.
-- **Identidade visual própria (prompts prontos, 21/11/2026):** `docs/arte/ler-brincando/prompt-nano-banana-ler-brincando.md` traz 29 grades para o Nano Banana 2 Lite (Lili em 9 poses, 12 avatares, 8 emblemas dos mundos, enfeites e lojinha, 12 medalhas, 16 ícones da interface e as 363 palavras em 23 grades, na ordem de ensino), todas com a arte do ícone (`referencia-lili.png`) como referência de estilo, para trocar o OpenMoji. `grades.json` diz o destino de cada casa; `gerar_prompts.py <data.json do LerBrincando>` refaz tudo quando entrarem palavras novas. Falta gerar as imagens e ligá-las no jogo (repositório LerBrincando).
+- **Identidade visual própria (prompts prontos, 21/11/2026):** `docs/arte/prompt-nano-banana-ler-brincando.md` (repositório LerBrincando) traz 29 grades para o Nano Banana 2 Lite (Lili em 9 poses, 12 avatares, 8 emblemas dos mundos, enfeites e lojinha, 12 medalhas, 16 ícones da interface e as 363 palavras em 23 grades, na ordem de ensino), todas com a arte do ícone (`referencia-lili.png`) como referência de estilo, para trocar o OpenMoji. `grades.json` diz o destino de cada casa; `gerar_prompts.py <data.json do LerBrincando>` refaz tudo quando entrarem palavras novas. Falta gerar as imagens e ligá-las no jogo (repositório LerBrincando).
 
 ## Como o trabalho foi conduzido
 
