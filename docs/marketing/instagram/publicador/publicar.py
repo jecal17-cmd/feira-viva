@@ -2,7 +2,7 @@
 """Publica no Instagram (@benteviapps) os posts de calendario.json na hora marcada.
 
 Roda pelo GitHub Actions (.github/workflows/instagram.yml) a cada 15 minutos.
-Usa a API oficial da Meta (Instagram API com login do Instagram), sem bibliotecas externas.
+Usa a API oficial da Meta (Instagram API com login unificado, graph.facebook.com), sem bibliotecas externas.
 
 Segredos: IG_TOKEN (token da conta) e IG_USER_ID (ID numérico da conta).
 
@@ -17,14 +17,15 @@ Modos:
 import json, os, sys, time, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timedelta, timezone
 
-API = 'https://graph.instagram.com/v25.0'
+TOKEN = os.environ.get('IG_TOKEN', '').strip()
+# Token do Instagram (começa com IG) usa graph.instagram.com; o de usuário do sistema usa graph.facebook.com.
+API = os.environ.get('IG_API') or ('https://graph.instagram.com/v25.0' if TOKEN.startswith('IG') else 'https://graph.facebook.com/v25.0')
 AQUI = os.path.dirname(os.path.abspath(__file__))
-RAIZ_FV = os.path.abspath(os.path.join(AQUI, '..', '..', '..'))  # raiz do feira-viva
+RAIZ_FV = os.path.abspath(os.path.join(AQUI, '..', '..', '..', '..'))  # raiz do feira-viva
 REPOS = {'feira-viva': 'jecal17-cmd/feira-viva', 'lerbrincando': 'jecal17-cmd/lerbrincando'}
 PAGES = {'feira-viva': 'https://jecal17-cmd.github.io/feira-viva/'}
 JANELA = timedelta(hours=6)
 
-TOKEN = os.environ.get('IG_TOKEN', '').strip()
 USER = os.environ.get('IG_USER_ID', '').strip()
 erros = []
 
@@ -191,11 +192,8 @@ def main():
 
     if not TOKEN or not USER:
         raise SystemExit('Faltam os segredos IG_TOKEN e IG_USER_ID (Settings → Secrets and variables → Actions).')
-    conta = chamar('GET', 'me', {'fields': 'user_id,username,account_type'})
-    log(f"Conta: @{conta.get('username')} ({conta.get('account_type')})")
-    if str(conta.get('user_id')) != USER:
-        log(f"Aviso: IG_USER_ID ({USER}) difere do ID da conta do token ({conta.get('user_id')}); usando o do token.")
-        globals()['USER'] = str(conta.get('user_id'))
+    conta = chamar('GET', USER, {'fields': 'username,media_count'})
+    log(f"Conta: @{conta.get('username')} ({conta.get('media_count')} posts)")
 
     if teste:
         resumo(f"## Teste do publicador · @{conta.get('username')}\n")
