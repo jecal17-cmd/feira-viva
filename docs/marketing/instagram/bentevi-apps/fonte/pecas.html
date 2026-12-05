@@ -57,7 +57,7 @@ const LISTA=(itens,cor)=>`<div class="lista">${itens.map((t,i)=>`<div><b style="
 const APPS={
  qz:{nome:'Quitanda Zen',cor:'#2A8F63',fundo:'#DCEFE4',tela:'1-tabuleiro.png',tela2:'3-map.png',status:'Grátis no Google Play',
    frase:'Junte, entregue e viaje pelos mercados do Brasil.',itens:['Junte itens iguais e crie coisas melhores','Atenda a turma da feira','12 mercados de verdade, sem pressa e sem derrota']},
- lb:{nome:'Ler Brincando',cor:'#3A6DF0',fundo:'#E5F4FB',tela:'celular-3-mapa.png',tela2:'celular-5-trem-das-silabas.png',status:'Em breve',
+ lb:{nome:'Ler Brincando',cor:'#3A6DF0',fundo:'#E5F4FB',tela:'celular-3-mapa.png',tela2:'celular-5-trem-das-silabas.png',status:'Em testes',
    frase:'Aprender a ler pelo som das letras, com a corujinha Lili.',itens:['Para crianças de 5 a 7 anos','93 fases e 11 historinhas','Sem anúncios e funciona sem internet']},
  tt:{nome:'Teto',cor:'#1B6E4F',fundo:'#E9F2EC',tela:'teto-1-hoje.png',tela2:'teto-2-explica.png',status:'Em breve',
    frase:'Quanto posso gastar hoje sem faltar dinheiro até a próxima entrada?',itens:['Um número por dia: o teto de hoje','Feito para quem tem renda que varia','Mostra a conta, passo a passo']},
@@ -80,25 +80,25 @@ const F={
  <div class="abs" style="left:86px;top:430px;font:800 40px Baloo;letter-spacing:16px;color:var(--musgo)">APPS</div>
  <div class="abs cartao" style="left:70px;right:70px;top:560px;padding:50px 56px">
   <div style="font:700 40px/1.25 Baloo">Somos um estúdio independente brasileiro. Fazemos jogos e apps calmos, bonitos e com cara de Brasil, que resolvem coisas de verdade.</div>
-  <div style="display:flex;gap:34px;margin-top:44px;justify-content:center">${['qz','lb','tt','rt'].map(k=>`<div class="centro" style="gap:14px;width:190px">${IC[k](160)}<div style="font:800 26px/1.05 Baloo">${APPS[k].nome}</div></div>`).join('')}</div>
+  <div style="display:flex;gap:56px;margin-top:44px;justify-content:center">${['qz','lb','rt'].map(k=>`<div class="centro" style="gap:12px;width:230px">${IC[k](170)}<div style="font:800 28px/1.05 Baloo">${APPS[k].nome}</div><div style="font:700 22px/1.1 Baloo;color:${k=='qz'?APPS.qz.cor:'var(--musgo)'}">${k=='qz'?'Grátis no Google Play':APPS[k].status}</div></div>`).join('')}</div>
  </div>
  <div class="abs" style="left:0;right:0;bottom:60px;text-align:center;font:700 30px Baloo;color:var(--musgo)">O nome vem do bem-te-vi, o passarinho que canta o próprio nome. 🐦</div>`,
 
 '02-nossos-apps-1':()=>`
  <div class="abs centro" style="left:0;right:0;top:120px">
-  <div class="d" style="font-size:120px">4 apps,<br><span style="color:var(--ouro)">1 passarinho</span></div>
+  <div class="d" style="font-size:120px">3 apps,<br><span style="color:var(--ouro)">1 passarinho</span></div>
   <div style="font:700 42px Baloo;color:var(--musgo);margin-top:30px">Conheça tudo o que sai do nosso ninho 👉</div></div>
- <div class="abs" style="left:80px;right:80px;top:620px;display:grid;grid-template-columns:1fr 1fr;gap:40px;justify-items:center">
-  ${['qz','lb','tt','rt'].map((k,i)=>`<div class="centro" style="gap:16px;transform:rotate(${[-4,3,-2,4][i]}deg)">${IC[k](230)}<span class="chip" style="background:${APPS[k].cor};font-size:26px;padding:8px 24px">${APPS[k].nome}</span></div>`).join('')}</div>
- ${DOTS(5,0)}`,
+ <div class="abs" style="left:60px;right:60px;top:520px;display:flex;flex-wrap:wrap;gap:20px 70px;justify-content:center">
+  ${['qz','lb','rt'].map((k,i)=>`<div class="centro" style="gap:16px;width:400px;transform:rotate(${[-4,3,-2][i]}deg)">${IC[k](210)}<span class="chip" style="background:${APPS[k].cor};font-size:26px;padding:8px 24px">${APPS[k].nome}</span><span style="font:800 24px Baloo;color:var(--musgo)">${APPS[k].status}</span></div>`).join('')}</div>
+ ${DOTS(4,0)}`,
 
-...Object.fromEntries(['qz','lb','tt','rt'].map((k,i)=>['02-nossos-apps-'+(i+2),()=>{const a=APPS[k];el.style.background=a.fundo;return `
+...Object.fromEntries(['qz','lb','rt'].map((k,i)=>['02-nossos-apps-'+(i+2),()=>{const a=APPS[k];el.style.background=a.fundo;return `
  <div class="abs" style="left:70px;top:90px;display:flex;align-items:center;gap:30px">${IC[k](150)}<div><div class="d" style="font-size:86px;color:${a.cor}">${a.nome}</div>
-  <span class="chip" style="background:${a.status=='Em breve'?'var(--amarelo)':a.cor};color:${a.status=='Em breve'?'var(--verde)':'#fff'};font-size:26px;padding:6px 22px;margin-top:10px">${a.status}</span></div></div>
+  <span class="chip" style="background:${a.status!='Grátis no Google Play'?'var(--amarelo)':a.cor};color:${a.status!='Grátis no Google Play'?'var(--verde)':'#fff'};font-size:26px;padding:6px 22px;margin-top:10px">${a.status}</span></div></div>
  <div class="abs" style="left:70px;top:300px;width:460px;font:800 46px/1.1 Baloo">${a.frase}</div>
  <div class="abs" style="left:70px;top:${k=='tt'?660:620}px;width:440px">${LISTA(a.itens,a.cor)}</div>
  ${CEL(a.tela,440,580,290,3)}
- ${ASSIN(70,1170)}${DOTS(5,i+1)}`}])),
+ ${ASSIN(70,1170)}${DOTS(4,i+1)}`}])),
 
 '03-teto-quanto-posso-gastar':()=>{el.style.background='#1B6E4F';el.classList.add('b-claro');return `
  <div class="abs" style="left:70px;top:90px;display:flex;align-items:center;gap:18px">${MARCA('#fff',90)}<span style="font:700 70px SG;color:#fff;letter-spacing:-2px">teto</span></div>
@@ -138,9 +138,9 @@ const F={
 
 '06-qual-app-e-pra-voce':()=>`
  <div class="abs centro" style="left:0;right:0;top:90px"><div class="d" style="font-size:96px">Qual app Bentevi<br>é a sua cara?</div></div>
- <div class="abs" style="left:70px;right:70px;top:380px;display:flex;flex-direction:column;gap:30px">
- ${[['qz','Quer relaxar depois de um dia puxado'],['lb','Tem criança de 5 a 7 anos aprendendo a ler'],['tt','Tem renda que varia e quer saber quanto pode gastar'],['rt','Gosta de quebra-cabeça com desafio']].map(([k,t])=>`
-  <div class="cartao" style="display:flex;align-items:center;gap:34px;padding:26px 34px">${IC[k](130)}<div><div style="font:700 34px/1.15 Baloo">${t}</div><div style="font:800 40px Baloo;color:${APPS[k].cor};margin-top:6px">→ ${APPS[k].nome}</div></div></div>`).join('')}</div>
+ <div class="abs" style="left:70px;right:70px;top:420px;display:flex;flex-direction:column;gap:44px">
+ ${[['qz','Quer relaxar depois de um dia puxado'],['lb','Tem criança de 5 a 7 anos aprendendo a ler'],['rt','Gosta de quebra-cabeça com desafio']].map(([k,t])=>`
+  <div class="cartao" style="display:flex;align-items:center;gap:34px;padding:34px 34px">${IC[k](150)}<div><div style="font:700 34px/1.15 Baloo">${t}</div><div style="font:800 40px Baloo;color:${APPS[k].cor};margin-top:6px">→ ${APPS[k].nome} <span style="font:800 24px Baloo;color:var(--musgo)">· ${k=='qz'?'grátis no Google Play':APPS[k].status.toLowerCase()}</span></div></div></div>`).join('')}</div>
  <div class="abs" style="left:0;right:0;bottom:56px;text-align:center;font:800 32px Baloo;color:var(--musgo)">Marque quem precisa conhecer 👇</div>`,
 
 // ---------- STORIES ----------
