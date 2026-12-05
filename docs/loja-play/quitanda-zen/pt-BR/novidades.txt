@@ -1,7 +1,6 @@
-Novidades da versão 1.1:
-• Os 12 mercados ganharam ilustrações próprias, do Ver-o-Peso ao Mercado Municipal de Curitiba.
-• Mais de 50 itens com arte nova no tabuleiro.
-• Álbum de ingredientes no Caderno de Receitas: complete uma linha e ganhe um bônus.
-• Troque de celular sem perder nada: Ajustes › Trocar de aparelho.
-• O botão voltar do celular agora volta para a tela anterior.
-• A abertura tem o canto de um bem-te-vi de verdade.
+Novidades da versão 1.2:
+• Natal na Feira (10/12 a 06/01): calendário com uma janela por dia, metas de Natal e prêmios que ficam para sempre.
+• Escola da Feira do Seu Zé: um tutorial animado, com diploma e presentes.
+• Cada um dos 12 mercados ganhou a sua música.
+• Loja com kits e a opção de remover os anúncios.
+• Aviso no celular quando os cestos encherem e um resumo das novidades do dia.

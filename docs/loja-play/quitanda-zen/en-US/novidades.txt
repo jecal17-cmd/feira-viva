@@ -1,7 +1,6 @@
-What's new in 1.1:
-• All 12 markets now have their own illustrations, from Ver-o-Peso to Curitiba's Mercado Municipal.
-• 50+ board items with brand-new art.
-• Ingredient album in the Recipe Book: complete a line for a bonus.
-• Switch phones without losing progress: Settings › Switch devices.
-• Your phone's back button now returns to the previous screen.
-• The opening now features the song of a real bem-te-vi bird.
+What's new in version 1.2:
+• Christmas at the Market (Dec 10 to Jan 6): a daily advent calendar, Christmas goals and prizes you keep forever.
+• Seu Zé's Market School: an animated tutorial with a diploma and gifts.
+• Each of the 12 markets now has its own music.
+• Shop with bundles and an ad-free option.
+• Phone reminder when your baskets are full, plus a daily news summary.
