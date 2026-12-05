@@ -326,5 +326,23 @@
   "rota/fr-4",
   "rota/fr-5",
   "rota/frevo"
+ ],
+ "natal": [
+  "nt-1+rota/nt-1",
+  "nt-2+rota/nt-2",
+  "nt-3+rota/nt-3",
+  "nt-4+rota/nt-4",
+  "nt-5+rota/nt-5",
+  "ev-farofa+rota/ev-farofa",
+  "ev-arvore+rota/ev-arvore",
+  "ev-pisca+rota/ev-pisca",
+  "ev-gorro+rota/ev-gorro",
+  "ev-guirlanda+rota/ev-guirlanda",
+  "ev-presente+rota/ev-presente",
+  "ev-presente-aberto+rota/ev-presente-aberto",
+  "ev-presepio+rota/ev-presepio",
+  "ev-fogos+rota/ev-fogos",
+  "ev-estrela+rota/ev-estrela",
+  "ev-sino+rota/ev-sino"
  ]
 }

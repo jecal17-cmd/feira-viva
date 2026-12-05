@@ -1,6 +1,6 @@
 # Prompts do Nano Banana · Evento Natal na Feira 2026 (Quitanda e Rota)
 
-Plano do evento em `docs/eventos/natal-2026-plano.md`. Envie as imagens geradas como arquivo (documento), não como foto, para o app não comprimir. Guardar os originais em `docs/arte/referencias/grade-natal.jpg` e `docs/arte/obstaculos/presente-original.jpg`.
+Plano do evento em `docs/eventos/natal-2026-plano.md`. **Arte gerada e aplicada em 05/12/2026** (os fogos foram recortados à parte, pelo branco, porque o rembg cortava metade). Envie as imagens geradas como arquivo (documento), não como foto, para o app não comprimir. Guardar os originais em `docs/arte/referencias/grade-natal.jpg` e `docs/arte/obstaculos/presente-original.jpg`.
 
 - **Itens:** `python docs/arte/itens/fatiar_grade.py docs/arte/referencias/grade-natal.jpg 4 4 natal` (de dentro de `docs/arte/itens/`; falta criar o lote `natal` no `grades.json` com os códigos da tabela abaixo).
 - **Presente embrulhado:** recortar como o engradado (`recortar_obstaculos.py`, acrescentando `presente`).

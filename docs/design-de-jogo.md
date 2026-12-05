@@ -384,6 +384,7 @@ Plano completo em `docs/eventos/natal-2026-plano.md`. Entrou agora o pacote que 
 - **Rota:** etapa 4 (Grande ceia de Natal) passou de 26 para 28 turnos (robô: 44% de vitória com 26; não medido de novo).
 - **Kit de Natal (Quitanda, US$ 1,99, só 1 vez, só durante o evento):** 1.500 🪙, 4 ⚡, 4 🧲 e o **Pisca-pisca da banca**, que fica aceso o ano todo. Não traz prêmio de etapa nem do calendário.
 - **Segunda chance (Quitanda, US$ 2,99, só 1 vez):** aparece por 7 dias depois do fim, só para quem fez ao menos 1 etapa e ficou sem a decoração **Enfeites de Natal**; vende só essa decoração. Gorro, fogos, presépio e os demais prêmios nunca são vendidos.
+- **Arte (05/12, à tarde):** prêmios, calendário e Seu Zé de gorro com a arte 3D (`itens/nt-*.webp` e `ev-*.webp`, nos dois jogos); cenário pintado "Feira de Natal" no topo do pop-up e do calendário (`mercados/natal.webp`); árvore de Natal sobre a banca para quem tem o prêmio Enfeites de Natal; na Rota, o caixote vira **presente embrulhado** nas 4 fases do evento (mesma regra, arte `obstaculos/presente-1..5.webp`). A linha jogável Ceia de Natal já tem arte (`nt-1` a `nt-5`), mas ainda não está no jogo.
 - **Testar:** `?evento=natal26&evdia=2026-12-24` simula o dia (o relógio do evento e do calendário passa a ser essa data, ao meio-dia de Brasília). `?evdia=2027-01-09` mostra a Segunda chance.
 
 ## 4. Versão B — Quitanda Zen (passatempo, foco em anúncios)
