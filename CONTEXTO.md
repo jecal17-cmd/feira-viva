@@ -84,7 +84,7 @@ Os itens do tabuleiro com arte ficam em `versao-b-quitanda-zen/itens/<código>.w
 
 **Volume** (Quitanda e Rota): em Ajustes, Som e Música têm cada um uma barra de 0 a 100% (`S.opts.vSom`, `S.opts.vMus`, de 0 a 1), além do botão Ligado/Desligado. Os toques, as moedas e o canto do bem-te-vi usam `vSom()`; a música usa `vMus()` e muda na hora (`Musica.volume()`). A música não depende mais do botão Som.
 
-**Instagram:** o material de lançamento da Quitanda Zen (PT/EN) está em `docs/marketing/instagram/`; o do Ler Brincando, no repositório LerBrincando (`marca/instagram/`), com o guia em `GUIA.md`.
+**Instagram:** o material de lançamento da Quitanda Zen (PT/EN) está em `docs/marketing/instagram/`; o do Ler Brincando, no repositório LerBrincando (`marca/instagram/`), com o guia em `GUIA.md`. **Campanha de 07/12/2026 a 03/01/2027:** `docs/marketing/instagram/dez-2026/` (calendário dos dois apps, legendas, roteiros de Reels, peças da Quitanda e da Bentevi e o modelo `fonte/pecas.html`, que gera também as do Ler Brincando); prompts dos visuais da Play em `docs/loja-play/quitanda-zen/prompts-visuais-play.md`.
 
 **Sons de dinheiro** (Quitanda e Rota, `Sfx.tocar`): moedinhas (A3) a cada pedido entregue, punhado de moedas (B4) no baú e no bônus do álbum, caixa registradora (C4) ao concluir a feira (Quitanda) ou a fase (Rota). Embutidos em base64 no `index.html`; respeitam a opção Som. Gerados por `docs/arte/musica/sons_dinheiro.py`; os MP3 finais estão em `docs/arte/musica/sons/`. O Teto usa o carimbo (F) ao registrar gasto e as moedinhas ao registrar entrada.
 

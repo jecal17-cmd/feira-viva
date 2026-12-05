@@ -1,0 +1,387 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Peças de Instagram dez/2026 · Bentevi Apps (Quitanda Zen e Ler Brincando). Abrir com ?p=<id>. -->
+<style>
+@font-face{font-family:Baloo;src:url(a/baloo-2-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Baloo;src:url(a/baloo-2-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Baloo;src:url(a/baloo-2-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Andika;src:url(a/andika-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Andika;src:url(a/andika-latin-700-normal.woff2);font-weight:700}
+:root{--creme:#FFF6D9;--verde:#1D4A3F;--folha:#2A8F63;--menta:#DCEFE4;--toldo:#E4573D;--sol:#F2B33D;--branco:#FFFDF6;
+ --lb:#3A6DF0;--lb2:#2147B8;--tinta:#24304F;--ceu:#7FD6F5;--areia:#FFE8A3;--brilho:#FFD54A;--acerto:#17804A;--papel:#FFFAF0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Baloo,"Noto Color Emoji",sans-serif;background:#fff}
+#peca{position:relative;overflow:hidden;width:1080px;height:1350px}
+#peca.story{height:1920px}
+.abs{position:absolute}
+/* Quitanda */
+.qz{background:var(--creme);color:var(--verde)}
+.qz.verde{background:linear-gradient(180deg,#2A8F63,#1D6B4C);color:#fff}
+.toldo{position:absolute;left:-20px;right:-20px;top:0;height:120px;background:repeating-linear-gradient(90deg,var(--toldo) 0 90px,#FFF7EA 90px 180px);
+ mask:radial-gradient(48px at 45px 120px,#0000 98%,#000) -45px 0/90px 100% repeat-x;-webkit-mask:radial-gradient(48px at 45px 120px,#0000 98%,#000) -45px 0/90px 100% repeat-x;filter:drop-shadow(0 10px 0 rgba(0,0,0,.08));z-index:2}
+.t{font-weight:800;line-height:.98;letter-spacing:-.01em}
+.c{position:absolute;left:0;right:0;text-align:center}
+.item{position:absolute;filter:drop-shadow(0 16px 14px rgba(29,74,63,.22))}
+.cartao{background:#fff;border-radius:44px;box-shadow:0 24px 50px rgba(29,74,63,.14)}
+.chip{display:inline-flex;align-items:center;gap:14px;border-radius:999px;padding:16px 40px;font:800 40px Baloo;background:var(--toldo);color:#fff;box-shadow:0 8px 0 #B53C26}
+.chip.v{background:var(--folha);box-shadow:0 8px 0 #1D6B4C}
+.chip.az{background:var(--lb);box-shadow:0 8px 0 var(--lb2)}
+.chip.am{background:var(--brilho);color:var(--tinta);box-shadow:0 8px 0 #D9A900}
+.etq{display:inline-block;border-radius:999px;padding:10px 30px;font:800 32px Baloo;background:var(--toldo);color:#fff;letter-spacing:.02em}
+.assin{position:absolute;display:flex;align-items:center;gap:12px;font:800 28px Baloo;left:0;right:0;justify-content:center;bottom:44px}
+.assin img{height:56px}
+.dots{position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:center;gap:12px}
+.dots i{width:14px;height:14px;border-radius:50%;background:rgba(29,74,63,.22)}.dots i.on{background:var(--verde)}
+.lb .dots i{background:rgba(36,48,79,.22)}.lb .dots i.on{background:var(--tinta)}
+.passos{display:flex;flex-direction:column;gap:34px;text-align:left}
+.passos div{display:flex;gap:26px;align-items:flex-start;font:700 44px/1.15 Baloo}
+.passos b{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font:800 44px Baloo;color:#fff;margin-top:-6px}
+.bal{position:absolute;background:#fff;border-radius:36px;padding:26px 34px;font:700 38px/1.15 Baloo;box-shadow:0 16px 34px rgba(0,0,0,.12)}
+.bal::after{content:"";position:absolute;width:40px;height:40px;background:#fff;transform:rotate(45deg);bottom:-16px;right:90px;border-radius:6px}
+.bal.esq::after{right:auto;left:90px}
+.slot{position:absolute;border:5px dashed rgba(29,74,63,.38);border-radius:40px;display:grid;place-items:center;font:700 34px/1.2 Baloo;color:rgba(29,74,63,.6);text-align:center;padding:20px}
+.lb .slot{border-color:rgba(36,48,79,.38);color:rgba(36,48,79,.6)}
+.p{font:700 44px/1.22 Baloo}
+.n{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--folha);color:#fff;font:800 32px Baloo}
+/* Ler Brincando */
+.lb{background:linear-gradient(180deg,var(--ceu) 0%,#BDEBFB 64%,var(--areia) 64.1%,#FFDF86 100%);color:var(--tinta)}
+.lb.alto{background:linear-gradient(180deg,var(--ceu) 0%,#BDEBFB 78%,var(--areia) 78.1%,#FFDF86 100%)}
+.lb.papel{background:var(--papel)}
+.sol{position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#FFE680 0 55%,rgba(255,230,128,.35) 56% 70%,transparent 71%)}
+.nuvem{position:absolute;background:#fff;border-radius:999px;opacity:.92}
+.nuvem::before,.nuvem::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.nuvem::before{width:55%;height:150%;left:15%;bottom:20%}.nuvem::after{width:40%;height:120%;right:12%;bottom:25%}
+.vidro{background:rgba(255,255,255,.9);border-radius:44px;box-shadow:0 20px 44px rgba(36,48,79,.14)}
+.lbt{font:800 96px/.98 Baloo;color:var(--lb)}
+.logo{font:800 120px/.9 Baloo;color:#fff;text-shadow:0 7px 0 var(--lb2),0 14px 26px rgba(31,42,68,.25)}.logo span{color:var(--brilho);text-shadow:0 7px 0 #D9A900,0 14px 26px rgba(31,42,68,.25)}
+.and{font-family:Andika}
+.lili{position:absolute;filter:drop-shadow(0 18px 18px rgba(36,48,79,.25))}
+.ok{color:var(--acerto)}
+.cel{position:absolute;border-radius:58px;background:#111;padding:16px;box-shadow:0 40px 70px rgba(0,0,0,.28)}
+.cel img{display:block;width:100%;border-radius:44px}
+</style></head>
+<body><div id="peca"></div>
+<script>
+const P=new URLSearchParams(location.search).get('p');
+const el=document.getElementById('peca');
+const A=n=>'a/'+n;
+const IT=(n,x,y,w,r=0)=>`<img class="item" src="${A('itens/'+n+'.webp')}" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)">`;
+const PE=(n,x,y,w,extra='')=>`<img class="item" src="${A('personagens/'+n+'.webp')}" style="left:${x}px;top:${y}px;width:${w}px;${extra}">`;
+const LI=(pose,x,y,w,r=0)=>`<img class="lili" src="${A('lili/'+pose+'.webp')}" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)">`;
+const ASQ=(c='var(--verde)')=>`<div class="assin" style="color:${c}"><img src="${A('pousado-limpo.png')}">um jogo Bentevi</div>`;
+const ASL=()=>`<div class="assin" style="color:var(--tinta);font-family:Andika;font-weight:700"><img src="${A('pousado-limpo.png')}">um app Bentevi</div>`;
+const DOTS=(n,i)=>`<div class="dots">${Array.from({length:n},(_,k)=>`<i class="${k==i?'on':''}"></i>`).join('')}</div>`;
+const CEU=()=>`<div class="sol"></div><div class="nuvem" style="left:60px;top:70px;width:200px;height:54px"></div><div class="nuvem" style="left:560px;top:60px;width:150px;height:42px"></div>`;
+const PASSOS=(l,cor)=>`<div class="passos">${l.map((t,i)=>`<div><b style="background:${cor}">${i+1}</b><span>${t}</span></div>`).join('')}</div>`;
+const QZ=(html,cls='')=>({c:'qz '+cls,h:`<div class="toldo"></div>`+html});
+const LB=(html,cls='')=>({c:'lb '+cls,h:CEU()+html});
+
+/* ---------- Quitanda Zen ---------- */
+const TURMA=[
+ {id:'ze',n:'Seu Zé',r:'feirante e seu guia',q:'Freguês bem atendido sempre volta.',fav:'Frutas',it:['fr-2','fr-4','fr-5']},
+ {id:'bia',n:'Bia',r:'aprendiz da banca',q:'Posso ajudar a arrumar as caixas?',fav:'Doces',it:['do-2','do-4','do-5']},
+ {id:'mingau',n:'Mingau',r:'gato da quitanda',q:'Miau. (Ele quer peixe.)',fav:'Peixes',it:['pe-2','pe-3','pe-8']},
+ {id:'tonho',n:'Tonho',r:'caminhoneiro',q:'Tô com pressa, a estrada é longa!',fav:'Carnes',it:['ca-2','ca-6','ca-8']}];
+const turmaSlide=(t,i)=>QZ(`
+ <div class="c" style="top:170px"><span class="etq" style="background:var(--folha)">Turma da Feira</span></div>
+ <div class="abs" style="left:190px;top:270px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,#FFFFFF 0 50%,var(--menta) 51%)"></div>
+ ${PE(t.id,250,300,580)}
+ <div class="bal" style="left:110px;top:830px;width:860px;text-align:center">“${t.q}”</div>
+ <div class="c t" style="top:1000px;font-size:96px">${t.n}</div>
+ <div class="c" style="top:1100px;font:700 40px Baloo;color:var(--folha)">${t.r} · gosta de ${t.fav.toLowerCase()}</div>
+ ${IT(t.it[0],70,560,150,-10)}${IT(t.it[1],860,470,150,8)}${IT(t.it[2],880,700,130,-6)}
+ ${DOTS(6,i)}`);
+const MERCADO=(o)=>QZ(`
+ <div class="c" style="top:160px"><span class="etq">Mercado da semana · ${o.num} de 12</span></div>
+ <div class="c t" style="top:250px;font-size:${o.tam||112}px">${o.nome}</div>
+ <div class="c" style="top:${o.tam?360:370}px;font:700 42px Baloo;color:var(--folha)">${o.cidade}</div>
+ <div class="abs cartao" style="left:60px;top:440px;width:960px;padding:14px;"><img src="${A('mercados/'+o.img+'.webp')}" style="display:block;width:100%;border-radius:34px"></div>
+ <div class="abs" style="left:70px;top:1005px;width:700px"><div class="p" style="font-size:34px">${o.txt}</div><div style="font:800 38px/1.2 Baloo;color:var(--toldo);margin-top:10px">“${o.fala}”</div><div style="font:700 30px Baloo;color:var(--folha)">${o.quem}</div></div>
+ ${PE(o.pers,790,1000,230)}
+ ${false&&o.linhas?`<div class="abs" style="left:70px;top:1150px;display:flex;gap:18px;align-items:center;font:700 30px Baloo">${o.linhas.map(n=>`<img src="${A('itens/'+n+'.webp')}" style="width:92px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.18))">`).join('')}</div>`:''}
+ ${ASQ()}`);
+
+const SELO=w=>`<img src="${A('selo.png')}" style="width:${w}px;display:inline-block">`;
+const F0={
+'qz01-chegou-1':()=>QZ(`
+ <div class="c" style="top:180px;font:800 76px Baloo;color:var(--toldo)">Chegou a</div>
+ <div class="c t" style="top:260px;font-size:150px">Quitanda Zen</div>
+ <div class="c p" style="top:440px;font-size:46px">Junte · Entregue · Viaje pelo Brasil</div>
+ <img class="abs" src="${A('qz-icone.png')}" style="left:340px;top:560px;width:400px;border-radius:22%;box-shadow:0 26px 44px rgba(0,0,0,.25)">
+ ${IT('fr-4',90,580,170,-12)}${IT('do-4',830,560,160,10)}${IT('pe-8',70,840,170,6)}${IT('fr-8',840,820,170,-8)}
+ <div class="c" style="top:1010px;font:800 54px Baloo;color:var(--folha)">Grátis</div>
+ <div class="c" style="top:1090px">${SELO(380)}</div>
+ ${DOTS(4,0)}`),
+'qz01-chegou-2':()=>QZ(`
+ <div class="c t" style="top:190px;font-size:110px">Como jogar</div>
+ <div class="abs cartao" style="left:70px;top:360px;width:940px;padding:56px 54px">${PASSOS(['Junte 2 itens iguais e eles viram um melhor.','Entregue os pedidos da freguesia e ganhe moedas.','Viaje pelos 12 mercados do Brasil, do Ver-o-Peso a Curitiba.'],'var(--toldo)')}</div>
+ <div class="bal" style="left:150px;top:1010px;width:540px">Freguês bem atendido sempre volta.</div>
+ ${PE('ze',700,930,330)}
+ ${DOTS(4,1)}`),
+'qz01-chegou-3':()=>QZ(`
+ <div class="c t" style="top:190px;font-size:104px">Sem pressa,</div>
+ <div class="c t" style="top:300px;font-size:104px;color:var(--toldo)">sem derrota</div>
+ <div class="abs cartao p" style="left:70px;top:460px;width:940px;padding:54px;font-size:46px">Não tem relógio nem fase perdida. Jogue 5 minutos no ônibus ou uma hora no sofá, no seu ritmo.</div>
+ <div class="abs p" style="left:90px;top:860px;width:540px;font-size:42px">Cada mercado tem a sua música e a sua turma.</div>
+ ${PE('mingau',640,820,380)}
+ ${DOTS(4,2)}`),
+'qz01-chegou-4':()=>QZ(`
+ <div class="c t" style="top:200px;font-size:120px">Baixe grátis</div>
+ <img class="abs" src="${A('qz-icone.png')}" style="left:390px;top:380px;width:300px;border-radius:22%;box-shadow:0 22px 40px rgba(0,0,0,.25)">
+ <div class="c" style="top:730px">${SELO(440)}</div>
+ <div class="c" style="top:900px;font:800 54px Baloo;color:var(--folha)">Link na bio 🔗</div>
+ <div class="c p" style="top:1020px;font-size:42px">Jogou? Conte o que achou na avaliação<br>da Google Play. Ajuda demais quem está começando.</div>
+ ${ASQ()}${DOTS(4,3)}`),
+'qz-s1-baixe':()=>({c:'qz story',h:`<div class="toldo"></div>
+ <div class="c" style="top:260px;font:800 80px Baloo;color:var(--toldo)">Chegou a</div>
+ <div class="c t" style="top:350px;font-size:150px">Quitanda Zen</div>
+ <div class="c p" style="top:540px;font-size:52px">Grátis no Google Play</div>
+ <img class="abs" src="${A('qz-icone.png')}" style="left:360px;top:700px;width:360px;border-radius:22%;box-shadow:0 26px 44px rgba(0,0,0,.25)">
+ ${IT('fr-4',110,720,170,-12)}${IT('do-4',810,720,170,10)}
+ <div class="slot" style="left:190px;top:1180px;width:700px;height:200px">cole aqui o adesivo de link<br>(página da Quitanda na Play)</div>
+ <div class="c" style="top:1460px">${SELO(380)}</div>`}),
+'qz-s3-avalie':()=>({c:'qz story',h:`<div class="toldo"></div>
+ <div class="c" style="top:280px;font:800 70px Baloo;color:var(--toldo)">Já jogou?</div>
+ <div class="c t" style="top:370px;font-size:120px">Conta pra gente!</div>
+ <div class="abs cartao p" style="left:120px;top:580px;width:840px;padding:50px;text-align:center;font-size:48px">Uma avaliação na Google Play ajuda outras pessoas a encontrar a Quitanda Zen.</div>
+ ${PE('ze',370,900,340)}
+ <div class="slot" style="left:190px;top:1300px;width:700px;height:200px">cole aqui o adesivo de link<br>(página da Quitanda na Play)</div>
+ <div class="c" style="top:1580px;font:800 44px Baloo;color:var(--folha)">Obrigado! 🧺</div>`}),
+};
+const F1x=0;
+const PREMIOS=[['nt-4','Panetone','item novo'],['nt-3','Rabanada','receita'],['ev-farofa','Farofa natalina','receita'],['ev-arvore','Enfeites de Natal','decoração da banca']];
+const NATALBG=(esc)=>`<img class="abs" src="${A('mercados/natal.webp')}" style="left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:center 30%"><div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(20,30,40,${esc}) 0%,rgba(20,30,40,.15) 45%,rgba(20,30,40,0) 60%)"></div>`;
+const F1={'qz04-natal-na-feira':()=>({c:'qz',h:NATALBG(.7)+`
+ <div class="c" style="top:90px"><span class="etq">10/12 a 06/01</span></div>
+ <div class="c t" style="top:180px;font-size:150px;color:#fff;text-shadow:0 6px 18px rgba(0,0,0,.45)">Natal na Feira</div>
+ <div class="c" style="top:350px;font:700 44px/1.2 Baloo;color:#FFF6D9;text-shadow:0 3px 10px rgba(0,0,0,.5)">4 etapas, 4 prêmios que ficam<br>com você para sempre</div>
+ <div class="abs cartao" style="left:50px;top:780px;width:980px;padding:30px 20px 26px;display:grid;grid-template-columns:repeat(4,1fr);text-align:center">${PREMIOS.map(p=>`<div><img src="${A('itens/'+p[0]+'.webp')}" style="width:170px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.2))"><div style="font:800 32px/1.05 Baloo">${p[1]}</div><div style="font:700 26px Baloo;color:var(--folha)">${p[2]}</div></div>`).join('')}</div>
+ <div class="abs" style="left:50px;top:1130px;width:980px;display:flex;align-items:center;gap:20px;background:var(--creme);border-radius:36px;padding:16px 26px"><img src="${A('itens/ev-presente.webp')}" style="width:90px"><div style="font:800 36px/1.15 Baloo;color:var(--verde)">E um presente por dia no Calendário de Natal.<br><span style="font:700 30px Baloo;color:var(--folha)">Grátis no Google Play · link na bio</span></div></div>`}),
+'qz-s4-natal':()=>({c:'qz story',h:NATALBG(.75)+`
+ <div class="c" style="top:150px"><span class="etq">10/12 a 06/01</span></div>
+ <div class="c t" style="top:250px;font-size:150px;color:#fff;text-shadow:0 6px 18px rgba(0,0,0,.45)">Natal<br>na Feira</div>
+ <div class="c" style="top:560px;font:700 48px/1.2 Baloo;color:#FFF6D9;text-shadow:0 3px 10px rgba(0,0,0,.5)">Um presente por dia<br>e 4 prêmios para sempre</div>
+ <div class="abs cartao" style="left:90px;top:1180px;width:900px;padding:24px;display:flex;justify-content:space-around">${PREMIOS.map(p=>`<img src="${A('itens/'+p[0]+'.webp')}" style="width:170px">`).join('')}</div>
+ <div class="slot" style="left:190px;top:1460px;width:700px;height:200px;background:rgba(255,246,217,.85)">cole aqui o adesivo de link<br>(página da Quitanda na Play)</div>`}),
+'qz-s5-dias-especiais':()=>({c:'qz story',h:`<div class="toldo"></div>
+ <div class="c" style="top:230px;font:800 64px Baloo;color:var(--toldo)">Calendário de Natal</div>
+ <div class="c t" style="top:320px;font-size:120px">Dias especiais</div>
+ <div class="abs" style="left:70px;top:520px;width:940px;display:flex;flex-direction:column;gap:26px">${[['ev-gorro','24/12','Gorro de Natal para o Seu Zé'],['ev-presente','25/12','Moedas em dobro o dia todo'],['ev-fogos','31/12','Fogos na banca'],['ev-presepio','06/01','Presépio, para quem abriu 20 janelas']].map(d=>`<div class="cartao" style="display:flex;align-items:center;gap:26px;padding:20px 30px"><img src="${A('itens/'+d[0]+'.webp')}" style="width:170px"><div><div style="font:800 54px Baloo;color:var(--toldo)">${d[1]}</div><div style="font:700 42px/1.1 Baloo">${d[2]}</div></div></div>`).join('')}</div>
+ <div class="c p" style="top:1560px;font-size:42px">Abra uma janela por dia. Perdeu um dia?<br>O presente grande só demora um pouco mais.</div>
+ <div class="c" style="top:1720px;font:800 44px Baloo;color:var(--folha)">Quitanda Zen</div>`}),
+};
+const F={...F0,...F1,
+'qz02-ver-o-peso':()=>MERCADO({num:1,nome:'Ver-o-Peso',cidade:'Belém (PA) · Norte',img:'01-ver-o-peso-belem',txt:'Feira à beira da baía do Guajará. No jogo, é a primeira parada da viagem pelo Brasil.',fala:'Égua, que fruta bonita!',quem:'Dona Nazaré, tacacazeira',pers:'naza'}),
+'qz06-sao-joaquim':()=>MERCADO({num:3,nome:'Feira de São Joaquim',tam:92,cidade:'Salvador (BA) · Nordeste',img:'03-feira-de-sao-joaquim-salvador',txt:'Feira popular junto à Baía de Todos-os-Santos. Na banca: temperos, peixes, armazém e doces.',fala:'Tempero é o segredo, meu bem.',quem:'Dona Dadá, baiana de tabuleiro',pers:'dada',linhas:['te-6','pe-8','gr-8','do-4']}),
+'qz03-turma-1':()=>QZ(`
+ <div class="c" style="top:190px;font:800 64px Baloo;color:var(--toldo)">Conheça a</div>
+ <div class="c t" style="top:260px;font-size:140px">Turma da Feira</div>
+ <div class="c p" style="top:430px;font-size:44px">Quem passa pela sua banca na Quitanda Zen</div>
+ ${PE('dandara',60,560,300)}${PE('ze',300,520,360)}${PE('bia',620,580,300)}${PE('cicero',820,560,250)}
+ ${PE('mingau',140,850,260)}${PE('tonho',400,860,300)}${PE('rosinha',700,850,260)}
+ <div class="c" style="top:1170px;font:700 38px Baloo;color:var(--folha)">Arraste para conhecer 👉</div>
+ ${DOTS(6,0)}`),
+'qz03-turma-2':()=>turmaSlide(TURMA[0],1),'qz03-turma-3':()=>turmaSlide(TURMA[1],2),'qz03-turma-4':()=>turmaSlide(TURMA[2],3),'qz03-turma-5':()=>turmaSlide(TURMA[3],4),
+'qz03-turma-6':()=>{const nomes=['naza','iara','dada','jorginho','biu','flor','geralda','giuseppe','halina','keiko','livia','zulma'];
+ return QZ(`<div class="c" style="top:180px;font:800 64px Baloo;color:var(--toldo)">E mais</div>
+ <div class="c t" style="top:250px;font-size:130px">24 na viagem</div>
+ <div class="abs" style="left:90px;top:440px;width:900px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px">${nomes.map(n=>`<div style="background:#fff;border-radius:34px;box-shadow:0 10px 24px rgba(29,74,63,.12);padding:8px"><img src="${A('personagens/'+n+'.webp')}" style="width:100%;display:block"></div>`).join('')}</div>
+ <div class="c p" style="top:1180px;font-size:42px">Cada pedido atendido vira amizade.</div>${DOTS(6,5)}`);},
+'qz05-do-trigo-ao-bolo':()=>{const n=['Trigo','Pão de forma','Pão francês','Pão de queijo','Rosca','Bolo de fubá','Empadão','Bolo de festa'];
+ return QZ(`<div class="c t" style="top:180px;font-size:120px">Do trigo</div><div class="c t" style="top:300px;font-size:120px;color:var(--toldo)">ao bolo de festa</div>
+ <div class="c p" style="top:450px;font-size:42px">Junte 2 iguais e suba de nível. A linha da padaria tem 8.</div>
+ <div class="abs" style="left:50px;top:540px;width:980px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:26px">${n.map((t,i)=>`<div style="text-align:center"><img src="${A('itens/pa-'+(i+1)+'.webp')}" style="width:170px;filter:drop-shadow(0 14px 12px rgba(29,74,63,.22))"><div><span class="n" style="width:46px;height:46px;font-size:26px">${i+1}</span></div><div style="font:800 32px/1.05 Baloo;margin-top:6px">${t}</div></div>`).join('')}</div>
+ <div class="c" style="top:1185px;font:700 36px Baloo;color:var(--folha)">Qual linha você quer ver na próxima?</div>${ASQ()}`);},
+'qz07-2027-com-calma':()=>QZ(`
+ <div class="c t" style="top:200px;font-size:170px;color:var(--toldo)">2027</div>
+ <div class="c t" style="top:380px;font-size:110px">com mais calma</div>
+ <div class="c p" style="top:530px;font-size:46px">Uma promessa fácil de cumprir:<br>5 minutos de feira por dia.</div>
+ <img class="abs" src="${A('qz-icone.png')}" style="left:390px;top:700px;width:300px;border-radius:22%;box-shadow:0 22px 40px rgba(0,0,0,.25)">
+ ${IT('fr-1',150,720,150,-10)}${IT('be-2',800,700,150,8)}${IT('fl-4',140,930,150,6)}${IT('do-6',800,930,150,-8)}
+ <div class="c" style="top:1070px;font:800 52px Baloo;color:var(--folha)">Sem pressa, sem derrota.</div><div class="c" style="top:1150px">${SELO(300)}</div>`),
+'qz-r1-capa':()=>({c:'qz story',h:`<div class="toldo"></div>
+ <div class="c t" style="top:320px;font-size:140px">30 segundos</div><div class="c t" style="top:460px;font-size:140px;color:var(--toldo)">de calma</div>
+ <div class="cel" style="left:290px;top:650px;width:500px"><img src="${A('cap/1-tabuleiro.png')}"></div>
+ ${IT('fr-8',90,760,180,-10)}${IT('do-4',820,1020,180,10)}${IT('pe-8',100,1250,170,6)}
+ <div class="c" style="top:1700px;font:800 52px Baloo">Quitanda Zen</div>`}),
+'qz-r2-capa':()=>({c:'qz story',h:`<div class="toldo"></div>
+ <div class="c t" style="top:320px;font-size:140px">Do limão</div><div class="c t" style="top:460px;font-size:140px;color:var(--toldo)">ao açaí</div>
+ <div class="c" style="top:630px;font:800 66px Baloo;color:var(--folha)">em 15 segundos</div>
+ <div class="abs" style="left:60px;top:780px;width:960px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:40px;align-items:end;text-align:center">${[1,2,3,4,5,6,7,8].map(i=>`<div><img src="${A('itens/fr-'+i+'.webp')}" style="width:${150+i*10}px;filter:drop-shadow(0 14px 12px rgba(29,74,63,.22))"><div><span class="n">${i}</span></div></div>`).join('')}</div>
+ <div class="c" style="top:1700px;font:800 52px Baloo">Quitanda Zen</div>`}),
+'qz-s2-quiz':()=>({c:'qz story',h:`<div class="toldo"></div>
+ <div class="c" style="top:250px"><span class="etq">Quiz da feira</span></div>
+ <div class="c t" style="top:360px;font-size:104px">Na linha das frutas,<br>o que vem depois<br>do limão?</div>
+ ${IT('fr-1',380,760,320)}
+ <div class="slot" style="left:140px;top:1180px;width:800px;height:330px">cole aqui o adesivo de quiz:<br>Laranja ✔ · Banana · Manga</div>
+ <div class="c" style="top:1640px;font:800 44px Baloo;color:var(--folha)">Quitanda Zen</div>`}),
+/* ---------- Ler Brincando ---------- */
+'lb01-testadores-1':()=>LB(`
+ <div class="c lbt" style="top:170px;font-size:84px">Procuramos</div>
+ <div class="c lbt" style="top:260px;font-size:120px">12 famílias</div>
+ <div class="c" style="top:400px;font:700 46px Baloo">para testar o <b style="color:var(--lb)">Ler Brincando</b></div>
+ ${LI('acena',290,480,500)}
+ <div class="abs vidro p" style="left:110px;top:980px;width:860px;padding:30px;text-align:center;font-size:40px">Criança de 5 a 7 anos + celular Android</div>
+ <div class="c" style="top:1130px"><span class="chip az">Comente LER 👇</span></div>
+ ${DOTS(4,0)}`),
+'lb01-testadores-2':()=>LB(`
+ <div class="c lbt" style="top:170px">Como participar</div>
+ <div class="abs vidro" style="left:70px;top:330px;width:940px;padding:52px">${PASSOS(['Comente <span style="color:var(--lb)">LER</span> aqui no post.','Um adulto recebe o link no direct e entra com a conta Google dele.','Instale pela Google Play e mantenha o app por 14 dias.'],'var(--lb)')}</div>
+ ${LI('aponta',640,880,360)}
+ <div class="abs p" style="left:90px;top:1000px;width:540px;font-size:38px">A criança joga; o adulto cuida do celular e da conta.</div>
+ ${DOTS(4,1)}`),
+'lb01-testadores-3':()=>LB(`
+ <div class="c lbt" style="top:170px">Por que 14 dias?</div>
+ <div class="abs vidro p" style="left:70px;top:330px;width:940px;padding:52px;font-size:46px">Para liberar um app novo para todo mundo, o Google pede que <span style="color:var(--lb)">12 pessoas</span> testem por <span style="color:var(--lb)">14 dias seguidos</span>.</div>
+ <div class="abs p" style="left:90px;top:900px;width:560px;font-size:40px">A criança não precisa jogar todo dia. 10 minutos, algumas vezes por semana, já ajudam muito.</div>
+ ${LI('pensa',640,840,380)}
+ ${DOTS(4,2)}`),
+'lb01-testadores-4':()=>LB(`
+ <div class="c lbt" style="top:170px;font-size:88px">O que a família leva</div>
+ <div class="abs vidro" style="left:70px;top:320px;width:940px;padding:52px">${PASSOS(['Usa o app antes de todo mundo, sem anúncios.','Acompanha cada som aprendido na Área dos Pais.','Fala direto com quem fez o app e ajuda a melhorar.'],'var(--acerto)')}</div>
+ ${LI('comemora',90,870,340)}
+ <div class="abs" style="left:470px;top:1030px"><span class="chip az">Comente LER 👇</span></div>
+ ${DOTS(4,3)}`),
+'lb02-metodo-fonico-1':()=>LB(`
+ <div class="c lbt" style="top:170px;font-size:92px">Por que aprender</div>
+ <div class="c lbt" style="top:270px;font-size:92px">pelo som das letras?</div>
+ ${LI('le',270,430,540)}
+ <div class="abs vidro p" style="left:110px;top:1010px;width:860px;padding:30px;text-align:center;font-size:40px">O passo mais importante da alfabetização,<br>explicado em 4 imagens 👉</div>
+ ${DOTS(5,0)}`),
+'lb02-metodo-fonico-2':()=>LB(`
+ <div class="c lbt" style="top:170px;font-size:88px">Ler é transformar<br>letras em sons</div>
+ <div class="abs vidro and" style="left:90px;top:420px;width:900px;padding:50px;text-align:center"><div style="font:700 120px/1 Andika">M + A = MA</div><div style="font:400 60px Andika;margin-top:30px;color:var(--lb)">/mmm/ + /a/ → MA</div></div>
+ <div class="abs p" style="left:90px;top:840px;width:560px;font-size:40px">Quando a criança liga cada letra ao seu som, ela consegue ler palavras que nunca viu.</div>
+ ${LI('fala',650,820,350)}
+ ${DOTS(5,1)}`),
+'lb02-metodo-fonico-3':()=>LB(`
+ <div class="c lbt" style="top:170px;font-size:84px">O nome da letra<br>não ajuda a ler</div>
+ <div class="abs vidro" style="left:90px;top:410px;width:900px;padding:40px;text-align:center"><div class="and" style="font:700 84px Andika;color:#9AA3B8">“eme” + A = ?</div><div style="font:700 36px Baloo;color:#7A8299;margin-top:6px">soa como “emea”</div></div>
+ <div class="abs vidro" style="left:90px;top:700px;width:900px;padding:40px;text-align:center;border:6px solid var(--acerto)"><div class="and ok" style="font:700 84px Andika">/mmm/ + A = MA ✔</div><div style="font:700 36px Baloo;color:var(--acerto);margin-top:6px">o som da letra forma a sílaba</div></div>
+ <div class="abs p" style="left:90px;top:1060px;width:900px;font-size:40px;text-align:center">Por isso a Lili ensina o som, não só o nome.</div>
+ ${DOTS(5,2)}`),
+'lb02-metodo-fonico-4':()=>LB(`
+ <div class="c lbt" style="top:170px;font-size:88px">Cada som novo<br>em 3 passos</div>
+ <div class="abs" style="left:40px;top:440px;width:1000px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px">${[['fala','Eu mostro','a Lili fala e mostra'],['aponta','Fazemos juntos','a criança repete com ajuda'],['comemora','Agora é você','a criança faz sozinha']].map(x=>`<div class="vidro" style="padding:26px 14px;text-align:center"><img src="${A('lili/'+x[0]+'.webp')}" style="width:270px"><div style="font:800 44px Baloo;color:var(--lb)">${x[1]}</div><div style="font:700 34px/1.15 Baloo">${x[2]}</div></div>`).join('')}</div>
+ <div class="abs p" style="left:90px;top:1030px;width:900px;font-size:42px;text-align:center">A fase seguinte só abre quando a criança acerta 85%.</div>
+ ${DOTS(5,3)}`),
+'lb02-metodo-fonico-5':()=>LB(`
+ <div class="c lbt" style="top:170px;font-size:80px">Em casa, comece pelos<br>sons que dá para esticar</div>
+ <div class="abs vidro and" style="left:90px;top:420px;width:900px;padding:44px;text-align:center"><div style="font:700 100px/1.1 Andika;color:var(--lb)">M · F · S · V · L</div><div style="font:400 60px/1.3 Andika;margin-top:20px">mmmala · fffaca · sssapo</div></div>
+ <div class="abs p" style="left:90px;top:840px;width:600px;font-size:40px">Estique o primeiro som e peça para a criança adivinhar a palavra.</div>
+ ${LI('ideia',690,820,320)}
+ <div class="c" style="top:1150px;font:800 40px Baloo;color:var(--tinta)">Salve para usar em casa 🔖</div>
+ ${DOTS(5,4)}`),
+'lb03-errar-faz-parte':()=>LB(`
+ <div class="c lbt" style="top:170px;font-size:120px">Errar faz parte.</div>
+ <div class="c lbt" style="top:290px;font-size:120px;color:var(--acerto)">Ler também.</div>
+ ${LI('pensa',300,430,480)}
+ <div class="abs vidro p" style="left:90px;top:900px;width:900px;padding:44px;font-size:42px;text-align:center">No Ler Brincando não tem X vermelho nem vidas. Quando a criança erra, a Lili repete mais devagar e dá uma dica.</div>
+ ${ASL()}`,'alto'),
+'lb04-mundos-1':()=>LB(`
+ <div class="c lbt" style="top:170px;font-size:110px">Os 8 mundos</div>
+ <div class="c lbt" style="top:280px;font-size:110px">da Lili</div>
+ <div class="c" style="top:410px;font:700 44px Baloo">93 fases, do primeiro som à primeira história</div>
+ <div class="abs" style="left:60px;top:500px;width:960px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px">${[1,2,3,4,5,6,7,8].map(i=>`<img src="${A('mundos/mundo'+i+'.webp')}" style="width:100%;filter:drop-shadow(0 10px 10px rgba(36,48,79,.2))">`).join('')}</div>
+ <div class="c" style="top:1120px;font:800 40px Baloo">Arraste para ver o que a criança aprende 👉</div>
+ ${DOTS(5,0)}`),
+...(()=>{const M=[['Ilha dos Sons','rimas, sílabas e sons, ainda sem letras'],['Vale das Vogais','A, E, I, O, U e o som Ã'],['Floresta Sussurrante','F, V, M, N, L, S, Z, J, X e as primeiras sílabas'],['Montanha dos Gêmeos','P, B, T, D, C, G e os pares que confundem'],['Rio das Palavras','palavras com sílabas simples'],['Caverna dos Cristais','sílabas mais difíceis, como BRA e PAS, e sons nasais'],['Castelo das Regras','CH, LH, NH, RR, QU, GU e outras regras'],['Biblioteca Encantada','historinhas, fluência e compreensão']];
+ const o={};for(let s=0;s<4;s++){o['lb04-mundos-'+(s+2)]=()=>LB([0,1].map(k=>{const i=s*2+k;return `<div class="abs vidro" style="left:70px;top:${190+k*560}px;width:940px;height:520px;display:flex;align-items:center;gap:30px;padding:30px"><img src="${A('mundos/mundo'+(i+1)+'.webp')}" style="width:400px;flex:none"><div><div style="font:800 34px Baloo;color:var(--lb)">MUNDO ${i+1}${i<2?' · grátis':''}</div><div style="font:800 64px/1 Baloo;margin:6px 0 16px">${M[i][0]}</div><div style="font:700 38px/1.2 Baloo">${M[i][1]}</div></div></div>`}).join('')+DOTS(5,s+1),'alto');}return o;})(),
+'lb05-ferias-1':()=>LB(`
+ <div class="c lbt" style="top:170px;font-size:104px">5 brincadeiras de som</div>
+ <div class="c lbt" style="top:280px;font-size:104px;color:var(--acerto)">para as férias</div>
+ <div class="c" style="top:410px;font:700 46px Baloo">sem tela, no carro, na praia ou na fila</div>
+ ${LI('ideia',300,480,480)}
+ <div class="c" style="top:1100px;font:800 40px Baloo">Salve e use na viagem 🔖</div>
+ ${DOTS(6,0)}`),
+...(()=>{const B=[['Eu vejo uma coisa que começa com…','Diga só o primeiro som, sem o nome da letra.','“Começa com /mmm/.”<br>mesa? mala? mamão?'],['Palmas nas sílabas','Uma palma para cada pedaço da palavra.','pa · ne · to · ne<br>4 palmas!'],['Caça-rima','Diga uma palavra e procurem outras que terminem igual.','pão · mão · chão · feijão'],['Troca o primeiro som','Mude só o começo e veja a palavra nova.','bala → mala → sala → fala'],['Robô que fala devagar','Fale a palavra em sons separados. A criança junta.','/s/ … /o/ … /l/<br>SOL!']];
+ const o={};B.forEach((b,i)=>{o['lb05-ferias-'+(i+2)]=()=>LB(`<div class="c" style="top:170px"><span class="chip am" style="font-size:44px">${i+1} de 5</span></div>
+ <div class="c lbt" style="top:290px;font-size:84px;padding:0 60px">${b[0]}</div>
+ <div class="abs p" style="left:90px;top:${b[0].length>24?560:470}px;width:900px;text-align:center;font-size:42px">${b[1]}</div>
+ <div class="abs vidro and" style="left:90px;top:680px;width:900px;padding:44px;text-align:center;font:700 72px/1.3 Andika;color:var(--lb)">${b[2]}</div>
+ ${LI(['fala','aponta','pensa','ideia','feliz'][i],680,1000,300)}
+ ${DOTS(6,i+1)}`,'alto');});return o;})(),
+'lb06-p-ou-b':()=>LB(`
+ <div class="c and" style="top:140px;font:700 260px/1 Andika;color:var(--lb)">P <span style="color:var(--tinta);font-size:120px">ou</span> B?</div>
+ <div class="c lbt" style="top:430px;font-size:72px">A dica da Lili: mão no pescoço</div>
+ <div class="abs" style="left:70px;top:560px;width:940px;display:grid;grid-template-columns:1fr 1fr;gap:24px">
+  <div class="vidro" style="padding:36px;text-align:center"><div class="and" style="font:700 110px Andika;color:var(--lb)">B</div><div class="and" style="font:700 52px Andika">bbbola</div><div style="font:700 36px/1.2 Baloo;margin-top:12px">a garganta treme</div></div>
+  <div class="vidro" style="padding:36px;text-align:center"><div class="and" style="font:700 110px Andika;color:var(--lb)">P</div><div class="and" style="font:700 52px Andika">pato</div><div style="font:700 36px/1.2 Baloo;margin-top:12px">a garganta fica quietinha</div></div></div>
+ ${LI('aponta',60,970,250)}
+ <div class="abs p" style="left:340px;top:1020px;width:660px;font-size:36px">Os pares que mais confundem (P/B, T/D, F/V) têm atividades próprias no app.</div>
+ ${ASL()}`,'alto'),
+'lb07-area-dos-pais-1':()=>LB(`
+ <div class="abs lbt" style="left:70px;top:200px;font-size:110px;width:520px">Área dos Pais</div>
+ <div class="abs p" style="left:70px;top:460px;width:480px;font-size:46px">Acompanhe o aprendizado sem adivinhar.</div>
+ <div class="cel" style="left:560px;top:180px;width:450px"><img src="${A('cap/celular-7-area-dos-pais.png')}"></div>
+ ${LI('le',90,700,380)}
+ ${DOTS(3,0)}`),
+'lb07-area-dos-pais-2':()=>LB(`
+ <div class="c lbt" style="top:170px;font-size:92px">O que você vê</div>
+ <div class="abs vidro" style="left:70px;top:320px;width:940px;padding:50px">${PASSOS(['Progresso em cada mundo e fase.','Mapa de calor dos sons: o que já está firme e o que precisa de reforço.','Os pares de sons que mais confundem.','Minutos por dia nos últimos 14 dias.','Medidor de fluência leitora.'],'var(--lb)')}</div>
+ ${DOTS(3,1)}`,'alto'),
+'lb07-area-dos-pais-3':()=>LB(`
+ <div class="c lbt" style="top:170px;font-size:92px">Feita para adultos</div>
+ <div class="abs vidro" style="left:70px;top:320px;width:940px;padding:50px">${PASSOS(['Entrada protegida por uma pergunta que só adulto responde.','Limite de tempo por dia e pausa sugerida.','Até 4 crianças no mesmo aparelho, cada uma com seu progresso.'],'var(--acerto)')}</div>
+ ${LI('feliz',380,880,320)}
+ ${DOTS(3,2)}`),
+'lb08-meta-2027':()=>LB(`
+ <div class="c" style="top:170px"><span class="chip am" style="font-size:48px">Meta de 2027</span></div>
+ <div class="c lbt" style="top:300px;font-size:150px">10 minutos</div>
+ <div class="c lbt" style="top:440px;font-size:110px">por dia</div>
+ <div class="c" style="top:570px;font:700 50px Baloo">valem mais que 1 hora no sábado.</div>
+ ${LI('comemora',310,650,460)}
+ <div class="abs vidro p" style="left:110px;top:1090px;width:860px;padding:24px;text-align:center;font-size:36px">Pouco e sempre: é assim que o som vira leitura.</div>`,'alto'),
+'lb-r1-capa':()=>({c:'lb story',h:CEU()+`
+ <div class="c lbt" style="top:320px;font-size:110px">Como a Lili ensina</div>
+ <div class="c lbt" style="top:450px;font-size:110px">o som do</div>
+ <div class="c and" style="top:560px;font:700 360px/1 Andika;color:var(--lb)">M</div>
+ ${LI('fala',310,960,460)}
+ <div class="c" style="top:1500px;font:800 52px Baloo">Ler Brincando</div>`}),
+'lb-r2-capa':()=>({c:'lb story',h:CEU()+`
+ <div class="c lbt" style="top:320px;font-size:120px">A primeira</div>
+ <div class="c lbt" style="top:450px;font-size:120px">historinha</div>
+ <div class="cel" style="left:300px;top:640px;width:480px"><img src="${A('cap/celular-6-historia.png')}"></div>
+ ${LI('le',50,1180,300)}
+ <div class="c" style="top:1680px;font:800 52px Baloo">Ler Brincando</div>`}),
+'lb-s1-testadores':()=>({c:'lb story',h:CEU()+`
+ <div class="c lbt" style="top:240px;font-size:90px">Procuramos</div>
+ <div class="c lbt" style="top:340px;font-size:130px">12 famílias</div>
+ <div class="c p" style="top:500px;font-size:50px">para testar o Ler Brincando<br>por 14 dias</div>
+ ${LI('acena',300,640,480)}
+ <div class="slot" style="left:190px;top:1220px;width:700px;height:200px">cole aqui o adesivo de link<br>(Grupo do Google)</div>
+ <div class="c p" style="top:1500px;font-size:44px">ou comente LER no post fixado</div>`}),
+'lb-s2-quiz-rima':()=>({c:'lb story',h:CEU()+`
+ <div class="c" style="top:240px"><span class="chip am" style="font-size:44px">Quiz da Lili</span></div>
+ <div class="c lbt" style="top:380px;font-size:96px">O que rima com</div>
+ <div class="c and" style="top:500px;font:700 220px/1 Andika;color:var(--lb)">PÃO?</div>
+ ${LI('pensa',340,760,400)}
+ <div class="slot" style="left:140px;top:1250px;width:800px;height:300px">cole aqui o adesivo de quiz:<br>MÃO ✔ · BOLA · SOL</div>`}),
+'lb-s3-placar':()=>({c:'lb story',h:CEU()+`
+ <div class="c lbt" style="top:260px;font-size:90px">Placar das famílias</div>
+ <div class="abs vidro" style="left:190px;top:440px;width:700px;height:380px;display:grid;place-items:center;text-align:center"><div><div style="font:800 200px/1 Baloo;color:rgba(36,48,79,.18)">__</div><div style="font:800 60px Baloo">de 12 famílias</div></div></div>
+ <div class="c p" style="top:870px;font-size:38px">escreva o número com a ferramenta de texto</div>
+ ${LI('comemora',380,950,320)}
+ <div class="slot" style="left:190px;top:1330px;width:700px;height:230px">cole aqui o adesivo de<br>contagem regressiva</div>
+ <div class="c p" style="top:1640px;font-size:42px">Comente LER no post fixado</div>`}),
+'lb-s4-p-ou-b':()=>({c:'lb story',h:CEU()+`
+ <div class="c" style="top:240px"><span class="chip am" style="font-size:44px">Isto ou aquilo</span></div>
+ <div class="c lbt" style="top:380px;font-size:100px">PATO começa com</div>
+ <div class="c and" style="top:500px;font:700 230px/1 Andika;color:var(--lb)">P ou B?</div>
+ ${LI('aponta',330,780,420)}
+ <div class="slot" style="left:140px;top:1280px;width:800px;height:280px">cole aqui o adesivo de enquete:<br>P · B</div>`}),
+
+/* ---------- Bentevi ---------- */
+'bv-boas-festas':()=>({c:'qz',h:`<div class="toldo"></div>
+ <div class="c t" style="top:200px;font-size:150px">Boas festas!</div>
+ <div class="c p" style="top:380px;font-size:44px">Obrigado a cada pessoa que testou e ajudou<br>a Quitanda Zen e o Ler Brincando a crescer.</div>
+ ${PE('ze',80,560,380)}<img class="lili" src="${A('lili/acena.webp')}" style="left:620px;top:560px;width:380px">
+ <img class="abs" src="${A('pousado-limpo.png')}" style="left:420px;top:600px;width:240px">
+ <div class="c" style="top:960px;font-size:110px">🎄 🍞 🍮 📚</div>
+ <div class="c" style="top:1110px;font:800 48px Baloo;color:var(--folha)">Que 2027 venha com calma e boas leituras.</div>
+ <div class="assin" style="color:var(--verde)"><img src="${A('pousado-limpo.png')}">Bentevi Apps</div>`}),
+};
+const r=F[P]();el.className=r.c;el.innerHTML=r.h;if(r.c.includes('story'))el.classList.add('story');
+Promise.all([document.fonts.ready,...[...el.querySelectorAll('img')].map(i=>i.complete?1:new Promise(o=>{i.onload=i.onerror=o}))]).then(()=>document.body.dataset.pronto='1');
+window.IDS=Object.keys(F);
+</script></body></html>

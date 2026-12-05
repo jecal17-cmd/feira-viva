@@ -1,5 +1,7 @@
 # Bentevi no Instagram · guia de lançamento
 
+> **Campanha atual (07/12/2026 a 03/01/2027):** calendário, legendas, Reels e peças novas em `dez-2026/LEIAME.md`. A Quitanda está na Play desde 01/12, então as peças de lançamento abaixo já podem ser usadas.
+
 > **Atualização (25/11/2026):** a marca agora é **Bentevi Apps** e o perfil cobre os quatro apps. O guia do perfil, a bio nova, as peças da marca, do Teto e da Rota das Feiras e o calendário conjunto estão em `bentevi-apps/GUIA.md`; ele substitui a seção 2 abaixo. Guias de identidade visual: `docs/marca/`.
 
 Material para abrir o perfil da Bentevi com foco no **Quitanda Zen** (nome internacional: *Quitanda: Merge Across Brazil*). Tudo está em português (`pt-BR/`) e inglês (`en-US/`).
