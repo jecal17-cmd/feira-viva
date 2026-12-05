@@ -10,7 +10,7 @@ Três jogos mobile em português, todos feitos em HTML5 de arquivo único e empa
 |---|---|---|---|---|
 | **Quitanda Zen** (Versão B da Feira Viva; nome internacional *Quitanda: Merge Across Brazil*) | `feira-viva` · `versao-b-quitanda-zen/` | Passatempo de juntar itens, sem derrota, viajando por 12 mercados do Brasil em voltas infinitas | Anúncios (AdMob) + compras (simuladas) | v1.1.0 (código 5) em teste fechado na Play Store |
 | **Rota das Feiras** (Versão A da Feira Viva) | `feira-viva` · `versao-a-rota-das-feiras/` | Puzzle de fusão com turnos contados, fases, estrelas e chefe | Compras (simuladas), sem anúncios | Protótipo de teste v0.4 (Ver-o-Peso, Manaus, Salvador e Recife), APK de teste |
-| **Ler Brincando** | `LerBrincando` (raiz) | Alfabetização pelo método fônico, 5 a 7 anos | Nenhuma (sem anúncios, compras ou rastreadores) | v1.3.1 |
+| **Ler Brincando** | `LerBrincando` (raiz) | Alfabetização pelo método fônico, 5 a 7 anos | Mundos 1 e 2 grátis; versão completa por compra na Play ou licença da escola (sem anúncios nem rastreadores) | v1.4.10 |
 
 A desenvolvedora se chama **Bentevi Apps** (antes, Bentevi Games). Desde 25/11/2026 a vinheta de abertura é a mesma em todos os apps (Quitanda, Rota, Ler Brincando e Teto): o bem-te-vi chega voando e batendo as asas, freia, pousa no galho e canta; embaixo do nome aparece "apps". A arte veio do Nano Banana e o código fica em `vinheta.montar`/`vinheta.quadro` (bloco `VINHETA_IMG` + motor, antes de `let introState`); fontes, recortes, prompts e o vídeo em `docs/arte/vinheta/`. O canto é uma gravação real (0,84 s), isolada de um vídeo com filtro de ruído espectral e embutida em base64 nos dois `index.html` (`CANTO`); se o aparelho não decodificar, volta o canto sintetizado (`birdSynth`). O bico e as letras "bem · te · vi" seguem o tempo das notas da gravação (`CALL`). Arquivos em `docs/arte/bentevi-canto.wav` e `.mp3`.
 
@@ -164,7 +164,7 @@ Bloco `EVENTOS` no `index.html` de cada jogo (mesmo código): lista de eventos c
 
 ## Ler Brincando (repositório LerBrincando)
 
-- Versão 1.3.1, com as 11 melhorias da avaliação (instruções na tela, bolinhas de progresso, ajuda 🛟, adiantar ⏩, revisão no fim da fase, Área técnica separada, resumo para os pais, portão com perguntas sorteadas) e o ícone novo.
+- Hoje na v1.4.10 (versão completa paga, medidor de fluência, figuras próprias); o histórico fica no `CONTEXTO.md` do LerBrincando. A v1.3.1 trouxe as 11 melhorias da avaliação (instruções na tela, bolinhas de progresso, ajuda 🛟, adiantar ⏩, revisão no fim da fase, Área técnica separada, resumo para os pais, portão com perguntas sorteadas) e o ícone novo.
 - Testes: `node ferramentas/testar.js` (V1–V12) e `node ferramentas/testes_funcionais.js`.
 - APK: **Actions → App Android → Run workflow** (não roda sozinho a cada push).
 - As etiquetas de instrução e a tela "Conheça o mapa" são só visuais: para a Lili falar esses textos, é preciso incluí-los no Banco de Áudio e rodar `gerar_audios`.
