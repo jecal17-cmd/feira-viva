@@ -9,14 +9,15 @@ Material da página da loja e respostas da Play Console para a **Quitanda Zen** 
 | `icone-512.png` | Página principal da loja → Ícone do app | 512 × 512 PNG, até 1 MB |
 | `pt-BR/grafico-destaque-1024x500.png` | Gráfico de recursos (pt-BR) | 1024 × 500, obrigatório |
 | `en-US/grafico-destaque-1024x500.png` | Gráfico de recursos (inglês) | idem |
-| `pt-BR/capturas/1…6.png` | Capturas de tela do telefone (pt-BR) | 2 a 8, 1080 × 1920 |
-| `en-US/capturas/1…6.png` | Capturas de tela do telefone (inglês) | idem |
+| `*/grafico-destaque-natal-1024x500.png` | Gráfico de recursos durante o Natal na Feira (10/12 a 06/01); volte ao normal em 07/01 | 1024 × 500 |
+| `pt-BR/capturas/1…8.png` | Capturas de tela do telefone (pt-BR), na ordem do número | 2 a 8, 1080 × 1920 |
+| `en-US/capturas/1…8.png` | Capturas de tela do telefone (inglês) | idem |
 | `*/titulo.txt` | Nome do app | até 30 caracteres |
 | `*/descricao-curta.txt` | Descrição curta | até 80 caracteres |
 | `*/descricao-completa.txt` | Descrição completa | até 4.000 caracteres |
 | `*/novidades.txt` | Notas da versão (na hora de lançar) | até 500 caracteres |
 
-As capturas mostram o jogo real, no modo de publicação (sem a Loja paga). Foram geradas com Playwright, num estado de jogo avançado (nível 14, Mercado Central de Fortaleza), pelo script `gerar-imagens.js` desta pasta: `node docs/loja-play/quitanda-zen/gerar-imagens.js`.
+As capturas mostram o jogo real, no modo de publicação (sem a Loja paga). Foram refeitas em 05/12/2026 com a arte atual (itens em 3D, mercados pintados, Natal na Feira), com Playwright, num estado de jogo avançado (nível 14, Mercado Central de Fortaleza), pelo script `gerar-imagens.js` desta pasta: `node docs/loja-play/quitanda-zen/gerar-imagens.js`. O mesmo script refaz os gráficos de destaque (normal e de Natal) e copia o ícone de `docs/arte/icones/quitanda-512.png`.
 
 A política de privacidade fica em `versao-b-quitanda-zen/privacidade.html`. Depois do merge na `main`, o endereço público é:
 
@@ -58,7 +59,7 @@ A descrição completa está nos arquivos `descricao-completa.txt`.
 - Jogos de azar ou apostas simuladas: **Não**.
 - Os usuários interagem ou trocam conteúdo entre si: **Não**.
 - Compartilha a localização do usuário com outros usuários: **Não**.
-- Compras de produtos digitais: **Não** (nesta versão não há compras).
+- Compras de produtos digitais: **Sim** (desde a versão 1.2, a Loja vende kits e a remoção de anúncios pela Google Play).
 - Resultado esperado: **Livre** (ClassInd), **Everyone/E** (ESRB), **PEGI 3**.
 
 **Público-alvo e conteúdo:**
