@@ -2,6 +2,8 @@
 
 Quitanda Zen e Rota das Feiras · escrito em 05/12/2026 · objetivo: deixar o evento de Natal com cara de Natal, prêmios que valem a pena, fases exclusivas e motivo para voltar todo dia.
 
+> **Situação em 05/12/2026:** o pacote do dia 10 foi implementado (seção 3.18 do `design-de-jogo.md`), menos a arte, que aguarda as imagens. Decisões tomadas depois do plano: o presente diário da Quitanda continua e o calendário soma (não substitui); a "Segunda chance" vende só a decoração Enfeites de Natal, 7 dias depois do evento, para quem fez ao menos 1 etapa; os prêmios do evento nunca são vendidos durante o evento.
+
 > Prazo real: o evento começa em **10/12**. As datas ficam dentro do app, então a Quitanda precisa de um AAB novo enviado à Play **até 08/12** (margem para a revisão). A Rota só sai em APK de teste, sem esse aperto.
 
 ## 1. Resumo

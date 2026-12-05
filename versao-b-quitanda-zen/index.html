@@ -230,6 +230,24 @@ h1{font-size:26px;line-height:1.1} h2{font-size:18px;margin-top:6px}
 .evbar{height:6px;border-radius:9px;background:#0002;margin-top:4px;overflow:hidden}.evbar i{display:block;height:100%;background:var(--accent)}
 .evprize{flex:none;font-size:26px;line-height:1}.evh{margin:10px 0 2px;font-size:14px;text-align:left}
 .evb{position:absolute;left:0;right:0;top:16%;z-index:35;display:flex;justify-content:center;gap:8px;font-size:clamp(16px,6vw,26px);pointer-events:none;filter:drop-shadow(0 1px 1px #0005)}
+/* Natal: calendário, pisca-pisca e estrelinhas (seção 3.18 do design) */
+.evfab .evdot{width:9px;height:9px;border-radius:50%;background:#FFD54A;box-shadow:0 0 0 2px #fff;margin-left:2px}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0}
+.calj{aspect-ratio:1;border:0;border-radius:9px;padding:2px;font:inherit;display:grid;place-items:center;align-content:center;gap:0;background:var(--panel);color:inherit;position:relative;min-height:38px}
+.calj small{font-size:10px;font-weight:800;opacity:.75;line-height:1}.calj span{font-size:16px;line-height:1.1;min-height:17px}
+.calj.ab{background:#2E9E5B;color:#fff}.calj.ab small{opacity:.9}.calj.fut{opacity:.55}.calj.perd{opacity:.5}
+.calj.hj{background:#C8372D;color:#fff;box-shadow:0 0 0 2px #FFD54A;animation:evpulse 1.6s ease-in-out infinite}
+.calj.rec{opacity:1;outline:2px dashed var(--accent);outline-offset:-2px}
+.calj.esp::after{content:'';position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:#FFD54A}
+.calleg{font-size:12px;text-align:left;opacity:.85;margin:4px 0 8px}
+.pisca{position:absolute;left:calc(50% - 50cqw);right:calc(50% - 50cqw);top:13%;height:12px;z-index:31;display:flex;justify-content:space-around;align-items:flex-start;pointer-events:none;
+  background:radial-gradient(ellipse 60% 100% at 50% 0,transparent 55%,#2b3a2a 56%,#2b3a2a 62%,transparent 63%) 0 -4px/calc(100%/12) 100% repeat-x}
+.pisca i{width:7px;height:10px;border-radius:50% 50% 45% 45%;margin-top:4px;background:var(--c);box-shadow:0 0 6px 2px var(--c);animation:pisca 1.8s steps(1) infinite;animation-delay:var(--d)}
+@keyframes pisca{50%{opacity:.25;box-shadow:none}}
+#evceu{position:fixed;inset:0;pointer-events:none;z-index:18;overflow:hidden}#evceu[hidden]{display:none}
+#evceu i{position:absolute;top:-24px;color:#FFE38A;text-shadow:0 0 6px #FFD54A;font-style:normal;animation:evcai linear infinite;opacity:.8}
+@keyframes evcai{to{transform:translateY(110vh) rotate(200deg)}}
+@media (prefers-reduced-motion:reduce){.pisca i,.calj.hj{animation:none}#evceu{display:none}}
 /* Controle de volume (Ajustes): barra deslizante de 0 a 100% abaixo da descrição */
 .vbar{display:flex;align-items:center;gap:8px;margin-top:6px}.vbar input{flex:1;min-width:0;accent-color:var(--accent);height:28px}.vbar output{font-weight:800;font-size:12px;min-width:38px;text-align:right;font-variant-numeric:tabular-nums}.vbar span{font-size:16px}
 .row>div{flex:1;min-width:0}
@@ -752,6 +770,10 @@ const SHOP={
  items:[['r3','rec',3,.99],['m3','mag',3,.99],['r10','rec',10,2.49],['m10','mag',10,2.49]],
  packs:[{id:'p1',n:['Kit Boas-vindas','Welcome kit'],once:true,coins:500,rec:3,mag:3,usd:.99},
         {id:'p2',n:['Kit Viajante','Traveler kit'],coins:2000,rec:5,mag:5,usd:3.99},
+        // eventos: ev = id do evento. Kit só aparece durante o evento; seg = dias depois do fim em que a "Segunda chance" aparece
+        // (só para quem fez ao menos 1 etapa e não ganhou o prêmio p.premio). Prêmios das etapas nunca são vendidos durante o evento.
+        {id:'natal26',n:['Kit de Natal','Christmas kit'],once:true,coins:1500,rec:4,mag:4,usd:1.99,ev:'natal26',premio:'luzes'},
+        {id:'natal26arv',n:['Segunda chance: Enfeites de Natal','Second chance: Christmas decorations'],once:true,coins:0,rec:0,mag:0,usd:2.99,ev:'natal26',seg:7,premio:'enfeites'},
         {id:'p3',n:['Kit Feirante','Vendor kit'],coins:5000,rec:12,mag:12,usd:6.99},
         {id:'p4',n:['Kit Quitanda Lendária','Legendary Quitanda kit'],coins:8000,rec:15,mag:15,noAds:true,usd:9.99}],
  up:.99, exp:1.99, noAds:2.99, decoAll:7.99
@@ -1090,7 +1112,7 @@ const Musica={ tm:null, i:2, n:0, cur:null, src:null, g:null, buf:{}, falhou:fal
   ligar(){ const on=S.opts.music!==false; if(!on){ this.parar(); return; }
     try{ audio=audio||new (window.AudioContext||window.webkitAudioContext)(); audio.resume&&audio.resume(); }catch(e){ return; }
     if(this.falhou){ this.procedural(); return; }
-    this.tocar(S.tut<4?'tutorial':String(S.stop%FEIRAS.length+1).padStart(2,'0')); },
+    this.tocar(S.tut<4?'tutorial':evNatalOn()?'natal':String(S.stop%FEIRAS.length+1).padStart(2,'0')); },
   carregar(k){ return this.buf[k]||(this.buf[k]=fetch(`musica/${k}.ogg`).then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(b=>new Promise((ok,no)=>audio.decodeAudioData(b,ok,no)))); },
   tocar(k){ if(this.cur===k&&this.src) return; this.cur=k;
     this.carregar(k).then(b=>{ if(this.cur!==k||S.opts.music===false) return;
@@ -1140,7 +1162,7 @@ function transferModal(){ modal(`<div class="big">📲</div><h2>${t('xfer')[0]}<
   saveCode().then(c=>{ const el=$('xcode'); if(el) el.value=c; }).catch(()=>{}); }
 function gain(xp,co){
   xp=Math.round(xp*(1+(S.decor.length+S.ev.got.length)/100)*lapBonus());   // cada decoração e cada prêmio de evento dá +1% XP
-  co=Math.round(co*lapBonus()); S.xp+=xp; S.coins+=co; S.stats.xp+=xp;
+  co=Math.round(co*lapBonus()*(evDiaEsp('12-25')?2:1)); S.xp+=xp; S.coins+=co; S.stats.xp+=xp;
   const ups=[]; while(S.xp>=need(S.level)){ S.xp-=need(S.level); S.level++; ups.push(S.level); }
   if(ups.length) levelUp(ups); return xp;
 }
@@ -1167,10 +1189,20 @@ PARA CRIAR UM EVENTO NOVO (ex.: Carnaval): acrescente um item a EVENTOS com id, 
 etapas (goals: 4 metas de MTYPES, na ordem das rewards). O jogo escolhe sozinho o evento que estiver no período. Teste: abra o jogo com ?evento=ID para forçar. */
 const Ev=(pt,en)=>LANG==='en'?en:pt;
 const EVENTOS=[
- {id:'natal26',from:'2026-12-10T00:00:00-03:00',to:'2026-12-26T23:59:59-03:00',ic:'🎄',col:'#C8372D',
+ {id:'natal26',from:'2026-12-10T00:00:00-03:00',to:'2027-01-06T23:59:59-03:00',ic:'🎄',col:'#C8372D',
    name:['Natal na Feira','Christmas at the Market'],
    intro:['As bancas se enfeitaram! Cumpra as 4 etapas na ordem para levar prêmios que só existem no Natal. O que você ganhar fica com você para sempre.','The stalls are decorated! Finish the 4 steps in order to win prizes that only exist at Christmas. What you win is yours forever.'],
-   goals:[{t:'orders',n:8},{t:'merges',n:40},{t:'spawn',n:50},{t:'big',n:2}],
+   goals:[{t:'orders',n:8,txt:['Atenda {n} encomendas da ceia','Fill {n} Christmas dinner orders']},{t:'merges',n:40,txt:['Prepare {n} receitas (fusões)','Cook {n} recipes (merges)']},
+          {t:'spawn',n:50,txt:['Colha {n} itens para a cesta de Natal','Pick {n} items for the Christmas hamper']},{t:'big',n:2,txt:['Monte {n} pratos da ceia (nível 5 ou mais)','Make {n} Christmas dishes (level 5+)']}],
+   clima:true, luzes:['enfeites'],
+   cal:{marco:7,esp:{'12-24':{ic:'🎅',n:['Gorro de Natal para o Seu Zé','Santa hat for Seu Zé']},'12-25':{ic:'⭐',n:['moedas em dobro o dia todo','double coins all day']},
+        '12-31':{ic:'🎆',n:['Fogos na banca','Fireworks at the stall']},'01-06':{ic:'🌟',n:['Presépio (com 20 janelas abertas)','Nativity scene (with 20 windows opened)']}}},
+   extras:[
+    {id:'gorro',k:'deco',em:'🎅',name:['Gorro de Natal','Santa hat'],note:['Decoração: o Seu Zé usa o gorro na banca. Janela de 24/12 do Calendário de Natal.','Decoration: Seu Zé wears the hat at the stall. From the Dec 24 calendar window.']},
+    {id:'fogos',k:'deco',em:'🎆',name:['Fogos de Ano-Novo','New Year fireworks'],note:['Decoração: fogos sobre a banca. Janela de 31/12 do Calendário de Natal.','Decoration: fireworks over the stall. From the Dec 31 calendar window.']},
+    {id:'presepio',k:'deco',em:'🌟',name:['Presépio da feira','Market nativity scene'],note:['Decoração: presépio na banca, para quem abriu 20 janelas do Calendário de Natal até o Dia de Reis.','Decoration: a nativity scene at the stall, for opening 20 calendar windows by Epiphany (Jan 6).']},
+    {id:'luzes',k:'deco',em:'💡',name:['Pisca-pisca da banca','Stall string lights'],note:['Decoração do Kit de Natal: o pisca-pisca fica aceso na sua banca o ano todo.','Christmas kit decoration: the string lights stay on at your stall all year.']}
+   ],
    rewards:[
     {id:'panetone',k:'item',em:'🍞',name:['Panetone','Panettone'],note:['Pão doce com frutas cristalizadas, de origem italiana e presença certa na ceia brasileira.','A sweet Italian bread with candied fruit, a fixture of Brazilian Christmas dinner.']},
     {id:'rabanada',k:'rec',em:'🍮',name:['Rabanada','Rabanada'],note:['Receita: fatias de pão molhadas em leite e ovos, fritas e passadas no açúcar com canela.','Recipe: bread slices soaked in milk and egg, fried and rolled in cinnamon sugar.']},
@@ -1181,45 +1213,105 @@ const EVENTOS=[
 ];
 const evForce=(()=>{ try{ return new URLSearchParams(location.search).get('evento'); }catch(e){ return null; } })();
 const evById=id=>EVENTOS.find(e=>e.id===id);
-function evAtivo(){ const n=Date.now(); return EVENTOS.find(e=>e.id===evForce)||EVENTOS.find(e=>n>=Date.parse(e.from)&&n<=Date.parse(e.to))||null; }
+function evAtivo(){ const n=evDiaForce?Date.parse(evDiaForce+'T12:00:00-03:00'):Date.now(); return EVENTOS.find(e=>e.id===evForce)||EVENTOS.find(e=>n>=Date.parse(e.from)&&n<=Date.parse(e.to))||null; }
 const evTem=(e,r)=>S.ev.got.includes(e.id+':'+r.id);
-function evLeft(e){ const l=Date.parse(e.to)-Date.now(); return e.id===evForce&&l<5*864e5?5*864e5:l; }
+function evLeft(e){ const l=Date.parse(e.to)-(evDiaForce?Date.parse(evDiaForce+'T12:00:00-03:00'):Date.now()); return e.id===evForce&&l<5*864e5?5*864e5:l; }
 function evCount(ms){ const s=Math.max(0,Math.floor(ms/1000)), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), x=s%60;
   return d>0?`${d}d ${h}h`:h>0?`${h}h ${String(m).padStart(2,'0')}min`:`${m}:${String(x).padStart(2,'0')}`; }
 function evDar(e,r,mudo){ if(evTem(e,r)) return false; S.ev.got.push(e.id+':'+r.id); save();
   if(!mudo&&typeof toast==='function') toast(`${e.ic} ${Ev('Prêmio do evento','Event prize')}: ${r.em} ${tx(r.name)}`); return true; }
 /* botão flutuante com o tempo que falta; some quando o evento acaba */
-function evFab(){ const e=evAtivo(); let b=document.getElementById('evfab');
+function evFab(){ evClima(); const e=evAtivo(); let b=document.getElementById('evfab');
   if(!e||evHide()){ if(b) b.hidden=true; return; }
   if(!b){ b=document.createElement('button'); b.id='evfab'; b.className='evfab'; b.dataset.act='evento'; document.body.appendChild(b); }
-  const c=evCount(evLeft(e)), h=`<span class="evi" aria-hidden="true">${e.ic}</span><small>${c}</small>`;
+  const c=evCount(evLeft(e)), h=`<span class="evi" aria-hidden="true">${e.ic}</span><small>${c}</small>${evCalPend(e)?'<b class="evdot" aria-hidden="true"></b>':''}`;
   b.style.setProperty('--evc',e.col||'#C8372D'); b.setAttribute('aria-label',`${tx(e.name)}: ${Ev('faltam','left')} ${c}`);
   if(b._h!==h){ b._h=h; b.innerHTML=h; } b.hidden=false; }
 function evTick(){ if(!S||!S.ev) return; evFab(); const e=evAtivo(), cd=document.getElementById('evcd'); if(cd&&e) cd.textContent=evCount(evLeft(e));
-  if(e&&!S.ev.seen[e.id]&&!evBusy()) evPopup(); }                       // na primeira vez que o evento está ativo, o pop-up abre sozinho
+  if(e&&!S.ev.seen[e.id]&&!evBusy()) evPopup();
+  else if(e&&e.cal&&S.ev.seen[e.id]&&evCalPend(e)&&S.ev.calVisto!==evHoje()&&!evBusy()){ S.ev.calVisto=evHoje(); save(); evCalendario(); } }                       // na primeira vez que o evento está ativo, o pop-up abre sozinho
 const evRowEtapa=(k,cls,main,sub,extra,r)=>`<div class="evst ${cls}"><span class="n">${cls==='ok'?'✓':k+1}</span><div><b>${main}</b><small>${sub}</small>${extra||''}</div><span class="evprize" title="${tx(r.name)}">${r.em}</span></div>`;
-function evColecao(){ const itens=[]; for(const e of EVENTOS) for(const r of e.rewards) if(evTem(e,r)) itens.push([e,r]);
+function evColecao(){ const itens=[]; for(const e of EVENTOS) for(const r of evTodos(e)) if(evTem(e,r)) itens.push([e,r]);
   return itens.length?`<h3 class="evh">${Ev('🎁 Seus prêmios de eventos (ficam para sempre)','🎁 Your event prizes (yours forever)')}</h3><div class="evlist">`
     +itens.map(([e,r])=>`<div class="evst ok"><span class="evprize">${r.em}</span><div><b>${tx(r.name)}</b><small>${e.ic} ${tx(e.name)} · ${tx(r.note)}</small></div></div>`).join('')+'</div>':''; }
 function evPopup(){ const e=evAtivo(), cal=new Date().getTime();
   if(!e){ const nx=EVENTOS.filter(x=>Date.parse(x.from)>cal).sort((a,b)=>Date.parse(a.from)-Date.parse(b.from))[0], f=d=>new Date(d).toLocaleDateString(LANG==='en'?'en-GB':'pt-BR',{day:'2-digit',month:'2-digit'});
     modal(`<div class="big">🎁</div><h2>${Ev('Eventos','Events')}</h2><p>${Ev('Nenhum evento ativo agora.','No event is on right now.')}${nx?' '+Ev(`O próximo é <b>${tx(nx.name)}</b>, a partir de ${f(nx.from)}.`,`Next up: <b>${tx(nx.name)}</b>, starting ${f(nx.from)}.`):''}</p>${evColecao()}<button class="btn" data-act="mclose">${Ev('Fechar','Close')}</button>`); return; }
   S.ev.seen[e.id]=1; save();
-  modal(`<div class="big">${e.ic}</div><h2>${tx(e.name)}</h2><p>⏳ <b id="evcd">${evCount(evLeft(e))}</b> ${Ev('para o evento acabar','until the event ends')}</p><p>${tx(e.intro)}</p>
+  modal(`<div class="big">${e.ic}</div><h2>${tx(e.name)}</h2><p>⏳ <b id="evcd">${evCount(evLeft(e))}</b> ${Ev('para o evento acabar','until the event ends')}</p><p>${tx(e.intro)}</p>${e.cal?`<button class="btn" data-act="calendario">🎁 ${Ev('Calendário de Natal','Christmas Calendar')} · ${evCal(e).d.length}/${evDias(e).length}${evCalPend(e)?' · '+Ev('abra a janela de hoje!','open today’s window!'):''}</button>`:''}
    <div class="evlist">${evEtapas(e)}</div>${evColecao()}<button class="btn" data-act="mclose">${Ev('Fechar','Close')}</button>`); }
 const evCfgRow=()=>{ const e=evAtivo(), n=S.ev.got.length;
-  return `<div class="row"><div><b>🎁 ${Ev('Eventos','Events')}</b><p>${e?`${e.ic} ${tx(e.name)}: ${Ev('faltam','left')} ${evCount(evLeft(e))}`:Ev('Nenhum evento ativo agora.','No event is on right now.')} · ${n} ${Ev(n===1?'prêmio guardado':'prêmios guardados',n===1?'prize kept':'prizes kept')}</p></div><button class="btn" data-act="evento">${Ev('Ver','Open')}</button></div>`; };
-const evBancaHtml=()=>{ const em=[]; for(const e of EVENTOS) for(const r of e.rewards) if(evTem(e,r)) em.push(r.em); return em.length?`<div class="evb" aria-hidden="true">${em.slice(0,5).join('')}</div>`:''; };
-const EV_NEW=()=>({got:[],prog:{},seen:{}});
+  return evEnfRow()+`<div class="row"><div><b>🎁 ${Ev('Eventos','Events')}</b><p>${e?`${e.ic} ${tx(e.name)}: ${Ev('faltam','left')} ${evCount(evLeft(e))}`:Ev('Nenhum evento ativo agora.','No event is on right now.')} · ${n} ${Ev(n===1?'prêmio guardado':'prêmios guardados',n===1?'prize kept':'prizes kept')}</p></div><button class="btn" data-act="evento">${Ev('Ver','Open')}</button></div>`; };
+const evBancaHtml=()=>{ const em=[]; for(const e of EVENTOS) for(const r of evTodos(e)) if(evTem(e,r)&&r.id!=='luzes') em.push(r.em); return evPiscaHtml()+(em.length?`<div class="evb" aria-hidden="true">${em.slice(0,6).join('')}</div>`:''); };
+const EV_NEW=()=>({got:[],prog:{},seen:{},cal:{}});
+/* ===================== NATAL: CALENDÁRIO E ENFEITES =====================
+Calendário de Natal: uma janela por dia do evento (datas de Brasília). Conta janelas abertas, não dias seguidos.
+O conteúdo de cada janela vem de calConteudo(dia,n), escrito em cada jogo. Prêmios extras (fora das 4 etapas) ficam em
+e.extras e são guardados em S.ev.got como os outros. Enfeites (pisca-pisca, estrelinhas, música) só durante o evento e
+com S.opts.enfeites ligado. Teste: ?evento=natal26&evdia=2026-12-24 simula o dia. */
+const evDiaForce=(()=>{ try{ const d=new URLSearchParams(location.search).get('evdia'); return /^\d{4}-\d\d-\d\d$/.test(d||'')?d:null; }catch(e){ return null; } })();
+const evAgora=()=>evDiaForce?Date.parse(evDiaForce+'T12:00:00-03:00'):Date.now();
+const evHoje=()=>new Date(evAgora()-3*36e5).toISOString().slice(0,10);            // data de hoje em Brasília (UTC-3)
+const evDiaEsp=md=>{ const e=evAtivo(); return !!(e&&e.cal&&evHoje().slice(5)===md); };
+const evDias=e=>{ const r=[]; for(let t=Date.parse(e.from.slice(0,10)+'T12:00:00Z');t<=Date.parse(e.to.slice(0,10)+'T12:00:00Z');t+=864e5) r.push(new Date(t).toISOString().slice(0,10)); return r; };
+const evTodos=e=>e.rewards.concat(e.extras||[]);
+const evPremio=(e,id)=>evTodos(e).find(r=>r.id===id);
+const evCal=e=>(S.ev.cal||(S.ev.cal={}))[e.id]||(S.ev.cal[e.id]={d:[],rec:0});
+const evCalPend=e=>!!(e&&e.cal&&!evCal(e).d.includes(evHoje()));
+const evDM=d=>new Date(d+'T12:00:00Z').toLocaleDateString(LANG==='en'?'en-GB':'pt-BR',{day:'2-digit',month:'2-digit',timeZone:'UTC'});
+function evCalendario(){ const e=evAtivo(); if(!e||!e.cal) return; const c=evCal(e), hoje=evHoje(), ds=evDias(e), esp=e.cal.esp||{};
+  const perd=ds.filter(d=>d<hoje&&!c.d.includes(d)).reverse().slice(0,calRecLeft(c));   // só os dias perdidos mais recentes, até o limite
+  const g=ds.map(d=>{ const ab=c.d.includes(d), fut=d>hoje, hj=d===hoje, x=esp[d.slice(5)], rec=perd.includes(d);
+    const cls=ab?'ab':fut?'fut':hj?'hj':rec?'perd rec':'perd', ic=ab?'✓':hj?'🎁':fut?(x?x.ic:''):rec?'▶':'·';
+    const act=hj&&!ab?`calabre:${d}`:rec?`calrec:${d}`:'';
+    return `<button class="calj ${cls}${x?' esp':''}" ${act?`data-act="${act}"`:'disabled'} aria-label="${evDM(d)}${ab?' ✓':''}${x?' · '+tx(x.n):''}"><small>${+d.slice(8)}</small><span aria-hidden="true">${ic}</span></button>`; }).join('');
+  const leg=Object.entries(esp).map(([md,x])=>`${x.ic} ${+md.slice(3)}/${md.slice(0,2)}: ${tx(x.n)}`).join(' · ');
+  modal(`<div class="big">🎄</div><h2>${Ev('Calendário de Natal','Christmas Calendar')}</h2><p>${Ev(`Abra uma janela por dia. A cada ${e.cal.marco} janelas abertas, um presente grande. Perdeu um dia? O prêmio grande só demora um pouco mais.`,`Open one window a day. Every ${e.cal.marco} windows opened, a big gift. Missed a day? The big gift just takes a little longer.`)}${calRecTxt(c)}</p>
+   <p><b>${c.d.length}/${ds.length}</b> ${Ev('janelas abertas','windows opened')}</p><div class="calg">${g}</div><p class="calleg">${leg}</p>
+   <button class="btn" data-act="mclose">${Ev('Fechar','Close')}</button><button class="btn ghosty" data-act="evento">${Ev('Ver as etapas do evento','See the event steps')}</button>`); }
+function calAbre(d){ const e=evAtivo(); if(!e||!e.cal) return; const c=evCal(e); if(c.d.includes(d)||d>evHoje()) return;
+  c.d.push(d); const p=calConteudo(d,c.d.length), extra=p.premio&&evDar(e,evPremio(e,p.premio),true); save();
+  if(typeof Sfx!=='undefined'&&Sfx.tocar) Sfx.tocar('premio'); else beep(880);
+  if(typeof closeModal==='function'&&!$('over').hidden) $('over').hidden=true;
+  modal(`<div class="big">${p.ic}</div><h2>${Ev('Janela de','Window of')} ${evDM(d)}</h2><p>${tx(p.txt)}</p>${extra?`<p><b>${e.ic} ${Ev('Prêmio exclusivo','Exclusive prize')}: ${evPremio(e,p.premio).em} ${tx(evPremio(e,p.premio).name)}</b><br>${Ev('Fica com você para sempre.','Yours to keep forever.')}</p>`:''}
+   <button class="btn" data-act="mclose">${Ev('Oba!','Yay!')}</button><button class="btn ghosty" data-act="calendario">${Ev('Ver o calendário','See the calendar')}</button>`);
+  render(); }
+function evNatalOn(){ const e=evAtivo(); return !!(e&&e.clima&&S&&S.opts&&S.opts.enfeites!==false); }
+let evClimaOn=null;
+function evClima(){ const on=evNatalOn(); document.body.classList.toggle('natal',on);
+  let c=document.getElementById('evceu');
+  if(on&&!c){ c=document.createElement('div'); c.id='evceu'; c.setAttribute('aria-hidden','true');
+    for(let k=0;k<14;k++) c.innerHTML+=`<i style="left:${(k*7.1+Math.random()*5).toFixed(1)}%;font-size:${8+Math.round(Math.random()*8)}px;animation-duration:${(9+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*18).toFixed(1)}s">${k%3?'✦':'★'}</i>`;
+    document.body.appendChild(c); }
+  if(c) c.hidden=!on||evHide();
+  if(evClimaOn!==null&&evClimaOn!==on&&Musica.cur) Musica.ligar(); evClimaOn=on; }
+const evLuzes=()=>{ if(evNatalOn()) return true; const dez=new Date(evAgora()).getMonth()===11;   // pisca-pisca: no evento; o ano todo com o Kit; todo dezembro com o prêmio da etapa 4
+  return EVENTOS.some(e=>S.ev.got.includes(e.id+':luzes')||(dez&&(e.luzes||[]).some(id=>S.ev.got.includes(e.id+':'+id)))); };
+const evPiscaHtml=()=>evLuzes()?`<div class="pisca" aria-hidden="true">${['#FF4B4B','#FFD54A','#4BD37B','#5AB4FF','#FF8AD8','#FFD54A'].concat(['#FF4B4B','#4BD37B','#5AB4FF','#FFD54A','#FF4B4B','#4BD37B']).map((c,k)=>`<i style="--c:${c};--d:-${(k%3)*.6}s"></i>`).join('')}</div>`:'';
+const evEnfRow=()=>{ const e=evAtivo(); if(!e||!e.clima) return ''; const on=S.opts.enfeites!==false;
+  return `<div class="row"><div><b>🎄 ${Ev('Enfeites de Natal','Christmas decorations')}</b><p>${Ev('Pisca-pisca, estrelinhas e música de Natal enquanto durar o evento.','Lights, little stars and Christmas music while the event lasts.')}</p></div><button class="btn${on?'':' ghosty'}" data-act="opt:enfeites" aria-pressed="${on}">${on?Ev('Ligado','On'):Ev('Desligado','Off')}</button></div>`; };
 
 const evHide=()=>!homeOn||introState!=null;
+/* Quitanda: conteúdo de cada janela do Calendário de Natal (n = quantas janelas já abertas, contando esta) */
+const CAL_REC=3;   // dias perdidos que podem ser recuperados com anúncio, por evento
+const calRecLeft=c=>Math.max(0,CAL_REC-c.rec), calRecOk=c=>calRecLeft(c)>0;
+const calRecTxt=c=>' '+Ev(`Dias perdidos podem ser abertos com um anúncio (${CAL_REC-c.rec} de ${CAL_REC}).`,`Missed days can be opened with an ad (${CAL_REC-c.rec} of ${CAL_REC} left).`);
+function calConteudo(d,n){ const md=d.slice(5), marco=n%7===0; let co=60+10*Math.min(n,14), mag=n%2?1:0, rec=n%3===0?1:0, premio=null, ic='🎁', x=['',''];
+  if(marco){ co+=300; mag+=2; rec+=2; ic='🎄'; x=[` Presente grande da ${n}ª janela!`,` Big gift for window ${n}!`]; }
+  if(md==='12-24'){ premio='gorro'; ic='🎅'; }
+  if(md==='12-25'){ co=Math.max(co,250); ic='⭐'; x=[x[0]+' Feliz Natal! Hoje todas as moedas valem em dobro.',x[1]+' Merry Christmas! All coins count double today.']; }
+  if(md==='12-31'){ premio='fogos'; ic='🎆'; }
+  if(md==='01-06'){ if(n>=20){ premio='presepio'; ic='🌟'; } else x=[x[0]+` O presépio pede 20 janelas abertas; você abriu ${n}.`,x[1]+` The nativity scene needs 20 windows; you opened ${n}.`]; }
+  S.coins+=co; S.boost.mag+=mag; S.boost.rec+=rec; pulsaSaldo();
+  const l=[`+${fmt(co)} 🪙`].concat(mag?[`+${mag} 🧲`]:[]).concat(rec?[`+${rec} ⚡`]:[]).join(' · ');
+  return {ic,premio,txt:[l+'.'+x[0],l+'.'+x[1]]}; }
 const evBusy=()=>!homeOn||!$('over').hidden||!$('sheet').hidden||introState!=null||!$('trip').hidden;
 /* Quitanda: as metas contam enquanto o evento está ativo, uma etapa por vez (progresso em S.ev.prog[id]) */
 function evBump(k,n){ const e=evAtivo(); if(!e||!e.goals) return; const p=S.ev.prog[e.id]||(S.ev.prog[e.id]=e.goals.map(()=>0));
   const st=p.findIndex((v,i)=>v<e.goals[i].n); if(st<0) return; const g=e.goals[st]; if(g.t!==k) return;
   p[st]=Math.min(g.n,p[st]+n); if(p[st]>=g.n) evDar(e,e.rewards[st]); else save(); }
 function evEtapas(e){ const p=S.ev.prog[e.id]||e.goals.map(()=>0), cur=p.findIndex((v,i)=>v<e.goals[i].n);
-  return e.goals.map((g,k)=>{ const done=p[k]>=g.n, now=k===cur, txt=tx(MTYPES[g.t][0]).replace('{n}',g.n);
+  return e.goals.map((g,k)=>{ const done=p[k]>=g.n, now=k===cur, txt=tx(g.txt||MTYPES[g.t][0]).replace('{n}',g.n);
     return evRowEtapa(k,done?'ok':now?'':'lock',txt,done?Ev('Concluída','Done'):Ev('Prêmio: ','Prize: ')+tx(e.rewards[k].name),now?`<div class="evbar"><i style="width:${p[k]/g.n*100}%"></i></div><small>${p[k]}/${g.n}</small>`:'',e.rewards[k]); }).join(''); }
 /* receitas e itens de evento aparecem junto das receitas da Quitanda */
 function evRecHtml(){ const r=[]; for(const e of EVENTOS) for(const x of e.rewards) if(evTem(e,x)&&x.k!=='deco') r.push(`<div class="row"><span class="rie" aria-hidden="true">${x.em}</span><div><b>${tx(x.name)}</b><p>${e.ic} ${tx(e.name)} · ${tx(x.note)}</p></div></div>`);
@@ -1502,13 +1594,19 @@ const Compras={
   }
 };
 /* ===================== FIM DAS COMPRAS ===================== */
-const packText=p=>`${fmt(p.coins)} 🪙 · ${p.rec} ⚡ · ${p.mag} 🧲${p.up?' · '+t('allUp'):''}${p.noAds?' · '+t('noAdsInc'):''}`;
+const packText=p=>{ const e=p.ev&&evById(p.ev), r=e&&evPremio(e,p.premio), pr=r?`${r.em} ${tx(r.name)} (${Ev('para sempre','forever')})`:'';
+  return p.seg?pr+'. '+Ev('Para quem fez ao menos 1 etapa do evento e ficou sem este prêmio.','For players who finished at least 1 event step but missed this prize.')
+    :`${fmt(p.coins)} 🪙 · ${p.rec} ⚡ · ${p.mag} 🧲${p.up?' · '+t('allUp'):''}${p.noAds?' · '+t('noAdsInc'):''}${pr?' · '+pr:''}`; };
+// pacotes de evento: o Kit só durante o evento; a Segunda chance por p.seg dias depois do fim, para quem fez 1 etapa ou mais e não tem o prêmio
+function packVisivel(p){ if(!p.ev) return true; const e=evById(p.ev); if(!e) return false; if(S.iap.once.includes(p.id)) return true;
+  if(!p.seg){ const a=evAtivo(); return !!(a&&a.id===p.ev); }
+  const fim=Date.parse(e.to), n=evAgora(); return n>fim&&n<fim+p.seg*864e5&&e.rewards.some(r=>evTem(e,r))&&!evTem(e,evPremio(e,p.premio)); }
 function iapItem(key){
   const [kind,id]=key.split('-');
   if(kind==='coins'){ const c=SHOP.coins.find(x=>x[0]===id); return {n:t('coinsN',fmt(c[1])),usd:c[2],give(){ S.coins+=c[1]; }}; }
   if(kind==='item'){ const c=SHOP.items.find(x=>x[0]===id); return {n:`${c[2]} × ${c[1]==='rec'?'⚡ '+t('recName'):'🧲 '+t('magName')}`,usd:c[3],give(){ S.boost[c[1]]+=c[2]; }}; }
   if(kind==='pack'){ const p=SHOP.packs.find(x=>x.id===id); return {n:tx(p.n),usd:p.usd,give(){ S.coins+=p.coins; S.boost.rec+=p.rec; S.boost.mag+=p.mag;
-      if(p.up) for(const k in UPS) S.up[k]=Math.min(UPS[k].max,S.up[k]+p.up); if(p.noAds) S.opts.noAds=true; if(p.once) S.iap.once.push(p.id); }}; }
+      if(p.up) for(const k in UPS) S.up[k]=Math.min(UPS[k].max,S.up[k]+p.up); if(p.noAds) S.opts.noAds=true; if(p.once) S.iap.once.push(p.id); if(p.premio){ const e=evById(p.ev); evDar(e,evPremio(e,p.premio),true); } }}; }
   if(kind==='up') return {n:`${tx(UPS[id].n)} · ${t('lvN',S.up[id]+1)}`,usd:SHOP.up,give(){ if(S.up[id]<UPS[id].max) S.up[id]++; }};
   if(kind==='exp'){ const e=EXPS[S.exp]; return e&&{n:t('expandTo',e.cols,e.rows),usd:SHOP.exp,give(){ expand(true); }}; }
   if(kind==='deco') return {n:tx(DECOR[+id][1]),usd:decoUsd(DECOR[+id][2]),give(){ if(!S.decor.includes(+id)) S.decor.push(+id); }};
@@ -1520,7 +1618,7 @@ function iapAsk(key){ const it=iapItem(key); if(!it) return;
   modal(`<div class="big">🛒</div><h2>${t('iapT')}</h2><p><b>${it.n}</b></p><p class="note">${t('iapSim')}</p><button class="btn" data-act="iapok:${key}">${t('iapConfirm',usd(it.usd))}</button><button class="btn ghosty" data-act="mclose">${t('cancel')}</button>`); }
 // Entrega o que foi comprado (simulado ou pela Google Play). restaurar: só garante a posse de um permanente já entregue antes.
 function iapDar(key,restaurar){ const it=iapItem(key); if(!it) return '';
-  if(restaurar){ if(key==='noads-0') S.opts.noAds=true; else if(key.startsWith('pack-')){ const id=key.slice(5); if(!S.iap.once.includes(id)) S.iap.once.push(id); } return it.n; }
+  if(restaurar){ if(key==='noads-0') S.opts.noAds=true; else if(key.startsWith('pack-')){ const id=key.slice(5), p=SHOP.packs.find(x=>x.id===id); if(!S.iap.once.includes(id)) S.iap.once.push(id); if(p&&p.premio){ const e=evById(p.ev); evDar(e,evPremio(e,p.premio),true); } } return it.n; }
   it.give(); S.iap.n++; S.iap.usd=Math.round((S.iap.usd+it.usd)*100)/100; return it.n; }
 function iapFesta(nomes){ if(nomes.length){ beep(880); beep(1100,.12); toast(t('iapDone',nomes.join(', '))); } render(); if(sheetName) renderSheet(); }
 function iapBuy(key){ closeModal(); const n=iapDar(key); if(!n) return; save(); iapFesta([n]); }
@@ -1530,7 +1628,7 @@ function shopHtml(){
   const base=SHOP.coins[0][1]/SHOP.coins[0][2], miss=DECOR.map((_,i)=>i).filter(i=>!S.decor.includes(i)), e=EXPS[S.exp];
   const val=(k,lv)=>k==='far'?t('farV',...farOdds(lv).map(x=>Math.round(x*100))):k==='cap'?t('capV',BASE_CAP+CAP_UP*lv):t('spdV',mmss(Math.round(periodAt(lv)/1000)));
   return `<p class="note">${Compras.modo==='play'?t('shopPlay'):t('shopNote')}</p><h2>${t('hPacks')}</h2>`
-   +SHOP.packs.map(p=>{ const got=p.once&&S.iap.once.includes(p.id); return row('🎁','',tx(p.n),packText(p)+(p.once?' · '+t('once'):''),got?`<button class="btn" disabled>${t('bought')}</button>`:buy('pack-'+p.id,p.usd),t('savePct',Math.round((1-p.usd/packValue(p))*100))); }).join('')
+   +SHOP.packs.filter(packVisivel).map(p=>{ const got=p.once&&S.iap.once.includes(p.id); return row(p.ev?evById(p.ev).ic:'🎁','',tx(p.n),packText(p)+(p.once?' · '+t('once'):''),got?`<button class="btn" disabled>${t('bought')}</button>`:buy('pack-'+p.id,p.usd),p.seg?'':t('savePct',Math.round((1-p.usd/packValue(p))*100))); }).join('')
    +`<h2>${t('hCoins')}</h2>`+SHOP.coins.map(([id,n,v])=>{ const b=Math.round((n/v/base-1)*100); return row('🪙','',t('coinsN',fmt(n)),b>0?t('bonusPct',b):'&nbsp;',buy('coins-'+id,v)); }).join('')
    +`<h2>${t('hItems')}</h2>`+SHOP.items.map(([id,k,n,v])=>row(k==='rec'?'⚡':'🧲','×'+n,`${n} × ${t(k==='rec'?'recName':'magName')}`,t(k==='rec'?'recD':'magD'),buy('item-'+id,v))).join('')
    +row('🚫','',t('noAdsName'),t('noAdsD'),S.opts.noAds?`<button class="btn" disabled>${t('bought')}</button>`:buy('noads-0',SHOP.noAds))
@@ -2099,10 +2197,13 @@ document.addEventListener('click',e=>{
     else if(k==='buydeco'){ const i=+v; if(!S.decor.includes(i)&&S.level>=6&&S.coins>=DECOR[i][2]){ S.coins-=DECOR[i][2]; S.decor.push(i); beep(820); render(); } }
     else if(k==='ver'&&PUB.dev){ verTaps=(verTaps||0)+1; if(verTaps>=5){ verTaps=0; S.opts.dev=!S.opts.dev; toast(t(S.opts.dev?'devOn':'devOff')); render(); } }
     else if(k==='opt'&&v==='notif'){ S.opts.notif=!S.opts.notif; if(S.opts.notif&&Avisos) Avisos.pedir(); render(); }
-    else if(k==='opt'){ S.opts[v]=!S.opts[v]; if(v==='music'||v==='sound') Musica.ligar(); for(const x of lines()) S.baskets[x].t=Date.now(); render(); }
+    else if(k==='opt'){ S.opts[v]=!S.opts[v]; if(v==='music'||v==='sound'||v==='enfeites') Musica.ligar(); for(const x of lines()) S.baskets[x].t=Date.now(); render(); }
     else if(k==='travelask'){ closeModal(); travelAsk(); }
     else if(k==='travel'){ closeModal(); travel(); }
     else if(k==='evento') evPopup();
+    else if(k==='calendario') evCalendario();
+    else if(k==='calabre') calAbre(v);
+    else if(k==='calrec'){ const e=evAtivo(); if(e&&e.cal&&calRecOk(evCal(e))) showAd('rew',()=>{ evCal(e).rec++; calAbre(v); }); }
     else if(k==='mclose'){ closeModal(); render(); }
     else if(k==='xfer') transferModal();
     else if(k==='xcopy'){ const el=$('xcode'); if(!el||!el.value) return; const ok=()=>toast(t('xferCopied'));
@@ -2336,7 +2437,7 @@ document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.ta
 function completa(){
   S.iap=S.iap||{n:0,usd:0,once:[]}; if(S.tut==null) S.tut=(S.stats.merges||S.stats.orders)?4:0; if(S.opts.music==null) S.opts.music=true; if(S.opts.notif==null) S.opts.notif=true;
   if(!S.seen){ S.seen={}; S.board.forEach(x=>{ if(x) S.seen[x.l+x.n]=2; }); }   // Álbum de ingredientes: 1 = novo, 2 = já visto
-  S.albumDone=S.albumDone||[]; S.ev=S.ev||EV_NEW(); S.ev.got=S.ev.got||[]; S.ev.prog=S.ev.prog||{}; S.ev.seen=S.ev.seen||{};
+  S.albumDone=S.albumDone||[]; S.ev=S.ev||EV_NEW(); S.ev.got=S.ev.got||[]; S.ev.prog=S.ev.prog||{}; S.ev.seen=S.ev.seen||{}; S.ev.cal=S.ev.cal||{}; if(S.opts.enfeites==null) S.opts.enfeites=true;
   if(!PUB.dev){ S.opts.dev=false; S.opts.test=false; }
   if(S.tut<4&&S.tutV!==2){ S.tutG=0; S.tutP=null; } S.tutV=2;   // tutorial animado: quem estava no antigo recomeça do início
 }

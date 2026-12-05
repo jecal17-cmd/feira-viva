@@ -226,7 +226,7 @@ Mecânica reutilizável de eventos temporários, com o mesmo código nos dois jo
 - **Para sempre:** os prêmios ficam em `S.ev.got` (`"idDoEvento:idDoPrêmio"`), valem depois do evento e **sobrevivem a "Recomeçar do zero"**. Quem não conseguiu durante o evento só poderá se o evento voltar (basta repetir as datas).
 - **O que o prêmio faz hoje:** aparece na banca da tela inicial (emojis sobre o tampo) e na coleção do pop-up. Na Quitanda, receitas e itens também entram no Caderno de Receitas (seção "Dos eventos") e **cada prêmio dá +1% de XP**, como as decorações. Não há ainda uma linha nova de itens jogáveis por evento (seria o próximo passo, com arte própria).
 
-**Evento de Natal na Feira (10/12/2026 a 26/12/2026):**
+**Evento de Natal na Feira (10/12/2026 a 06/01/2027; até 05/12 terminava em 26/12):** ver também a seção 3.18.
 
 | Etapa | Prêmio | Rota (fase) | Quitanda (meta) |
 |---|---|---|---|
@@ -361,6 +361,30 @@ Avaliação com robô (Playwright) em telas de 320 × 568, 360 × 640, 360 × 72
 - **Textos desatualizados:** a tela inicial dizia que a rota ia até Salvador (agora fala do mercado aberto mais adiante, hoje Recife) e a Mochila de Selos citava só 3 mercados (agora usa `OPEN_M`). "Pedidos extras" virou uma frase curta que cabe numa linha.
 - **Nomes curtos nos cestos** (`CURTO`): Carne, Queijo, Cana, Jambu, Peixes, Fradinho; o nome inteiro continua no rótulo de acessibilidade.
 - **Tela inicial em 360 × 640:** banca um pouco menor em tela baixa, para Jogar, os 5 atalhos e o idioma caberem sem rolar também em inglês.
+
+### 3.18 Natal na Feira lapidado (05/12/2026; vale para a Rota e a Quitanda)
+
+Plano completo em `docs/eventos/natal-2026-plano.md`. Entrou agora o pacote que precisa estar no ar no dia 10; a arte própria (prêmios, cenário das fases, presente embrulhado, gorro, árvore e presépio) e a linha jogável "Ceia de Natal" ficam para a próxima atualização.
+
+- **Datas:** o evento vai até **06/01/2027** (Dia de Reis), para cobrir o Ano-Novo.
+- **Calendário de Natal:** uma janela por dia (28 no total), aberta no pop-up do evento e sozinha uma vez por dia na tela inicial. Conta **janelas abertas**, não dias seguidos. A cada 7 janelas, presente grande. Datas especiais:
+
+| Data | Quitanda | Rota |
+|---|---|---|
+| Janela comum | 60 a 200 🪙 (sobe com o número de janelas) + 🧲 nas janelas ímpares + ⚡ a cada 3 | 40 a 110 🪙 + 1 ferramenta (martelo, caldeirão ou +3 turnos, em rodízio) |
+| 7ª, 14ª, 21ª e 28ª janela | +300 🪙, +2 🧲, +2 ⚡ | +150 🪙, +1 de cada ferramenta e 1 Toldo |
+| 24/12 | prêmio **Gorro de Natal** | prêmio **Noite de Natal na feira** |
+| 25/12 | todas as moedas do dia em dobro | todas as fases do dia começam com +3 turnos |
+| 31/12 | prêmio **Fogos de Ano-Novo** | moedas por vencer fases em dobro |
+| 06/01 | prêmio **Presépio da feira**, se tiver aberto 20 janelas ou mais | idem |
+
+  Na Quitanda, até **3 dias perdidos** podem ser abertos com um anúncio (só os mais recentes aparecem com ▶). Na Rota, sem anúncios, o dia perdido fica para trás. O presente diário da Quitanda continua como antes; o calendário soma. Os prêmios do calendário ficam em `e.extras` e em `S.ev.got`, como os das etapas.
+- **Clima natalino:** pisca-pisca piscando na frente da banca da tela inicial, estrelinhas douradas caindo (somem com "reduzir movimento"), toldo vermelho e verde na Rota e música de Natal ("Noite Feliz", 1818, domínio público, em caixinha de música; `musica/natal.ogg`, gerada por `docs/arte/musica/trilha_natal.py`). Tudo some quando o evento acaba e pode ser desligado em **Ajustes > Enfeites de Natal**. Quem tem o prêmio Enfeites de Natal vê o pisca-pisca todo dezembro.
+- **Metas da Quitanda** com texto de Natal (mesma contagem): encomendas da ceia, receitas, cesta de Natal, pratos da ceia.
+- **Rota:** etapa 4 (Grande ceia de Natal) passou de 26 para 28 turnos (robô: 44% de vitória com 26; não medido de novo).
+- **Kit de Natal (Quitanda, US$ 1,99, só 1 vez, só durante o evento):** 1.500 🪙, 4 ⚡, 4 🧲 e o **Pisca-pisca da banca**, que fica aceso o ano todo. Não traz prêmio de etapa nem do calendário.
+- **Segunda chance (Quitanda, US$ 2,99, só 1 vez):** aparece por 7 dias depois do fim, só para quem fez ao menos 1 etapa e ficou sem a decoração **Enfeites de Natal**; vende só essa decoração. Gorro, fogos, presépio e os demais prêmios nunca são vendidos.
+- **Testar:** `?evento=natal26&evdia=2026-12-24` simula o dia (o relógio do evento e do calendário passa a ser essa data, ao meio-dia de Brasília). `?evdia=2027-01-09` mostra a Segunda chance.
 
 ## 4. Versão B — Quitanda Zen (passatempo, foco em anúncios)
 
