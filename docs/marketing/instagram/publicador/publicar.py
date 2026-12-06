@@ -10,7 +10,7 @@ Como sabe o que já foi publicado: antes de postar, lê os últimos posts da con
 compara o começo da legenda. Assim não posta duas vezes, mesmo se você publicar à mão.
 
 Modos:
-  python publicar.py              publica o que estiver na hora (até 6 h de atraso)
+  python publicar.py              publica o que estiver na hora (até 24 h de atraso)
   python publicar.py --teste      só confere token, conta, arquivos e legendas; não publica
   python publicar.py --id AAAA-MM-DD   publica agora o post desse dia (se ainda não saiu)
 """
@@ -24,7 +24,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ_FV = os.path.abspath(os.path.join(AQUI, '..', '..', '..', '..'))  # raiz do feira-viva
 REPOS = {'feira-viva': 'jecal17-cmd/feira-viva', 'lerbrincando': 'jecal17-cmd/lerbrincando'}
 PAGES = {'feira-viva': 'https://jecal17-cmd.github.io/feira-viva/'}
-JANELA = timedelta(hours=6)
+JANELA = timedelta(hours=24)
 
 USER = os.environ.get('IG_USER_ID', '').strip()
 erros = []

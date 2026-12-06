@@ -1,5 +1,5 @@
 # Publica no Instagram (@benteviapps) os posts de docs/marketing/instagram/publicador/calendario.json.
-# Roda sozinho a cada 15 minutos e posta o que estiver na hora (até 6 h de atraso).
+# Roda sozinho a cada 15 minutos e posta o que estiver na hora (até 24 h de atraso).
 #
 # Segredos (Settings → Secrets and variables → Actions → Secrets):
 #   IG_TOKEN    token da conta, gerado no app "Bentevi Publicador" (developers.facebook.com)
