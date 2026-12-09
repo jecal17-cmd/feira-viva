@@ -20,7 +20,7 @@ on:
       modo:
         description: 'teste = só conferir; agora = publicar o id abaixo já'
         type: choice
-        options: [teste, agora]
+        options: [teste, agora, auto]
         default: teste
       id:
         description: 'Id do post (AAAA-MM-DD), só para o modo "agora"'
