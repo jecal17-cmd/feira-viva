@@ -1,6 +1,6 @@
 # Publicador do Instagram (@benteviapps)
 
-O workflow `.github/workflows/instagram.yml` roda a cada 15 minutos e publica os posts de `calendario.json` na hora marcada (horário de Brasília), pela API oficial da Meta. O app na Meta se chama **Bentevi Publicador**.
+O workflow `.github/workflows/instagram.yml` é disparado pelo cron-job.org (veja "Disparo pelo cron-job.org" abaixo; o agendamento do próprio GitHub foi desligado) e publica os posts de `calendario.json` na hora marcada (horário de Brasília), pela API oficial da Meta. O app na Meta se chama **Bentevi Publicador**.
 
 ## O que é automático e o que fica com você
 

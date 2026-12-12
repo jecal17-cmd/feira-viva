@@ -1,5 +1,6 @@
 # Publica no Instagram (@benteviapps) os posts de docs/marketing/instagram/publicador/calendario.json.
-# Roda sozinho a cada 15 minutos e posta o que estiver na hora (até 24 h de atraso).
+# Disparado de fora pelo cron-job.org (workflow_dispatch); o agendamento do GitHub foi desligado.
+# Posta o que estiver na hora (até 24 h de atraso).
 #
 # Segredos (Settings → Secrets and variables → Actions → Secrets):
 #   IG_TOKEN    token da conta, gerado no app "Bentevi Publicador" (developers.facebook.com)
@@ -12,9 +13,6 @@
 name: Instagram · publicador
 
 on:
-  schedule:
-    # minutos fora do :00 (o GitHub atrasa ou pula agendamentos na virada da hora)
-    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
     inputs:
       modo:
