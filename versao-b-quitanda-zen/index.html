@@ -1069,18 +1069,29 @@ function load(){ try{ const d=JSON.parse(localStorage.getItem(KEY)); if(d&&d.v==
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 
 /* ===================== REGRAS ===================== */
-function newOrder(){
+/* Variedade dos pedidos: cada pedido novo prefere as linhas que os pedidos da tela ainda não pedem.
+   Peso de uma linha = 1/(1+n)², com n = itens ainda não entregues dessa linha na tela (0 → 1; 1 → 1/4; 2 → 1/9).
+   A linha preferida do freguês vale FAV_PESO vezes mais, e os 2 itens de um pedido vêm de linhas diferentes.
+   skip = pedido que está sendo trocado (fica de fora da conta). Simulação: testes/pedidos-variedade.js */
+const FAV_PESO=2;
+function linhasNaTela(ls,skip){ const n={}; ls.forEach(l=>n[l]=0);
+  for(const o of S.orders) if(o!==skip) for(const x of o.items) if(!x.done&&n[x.l]!=null) n[x.l]++;
+  return n; }
+function pickW(ws){ let t=0; for(const w of ws) t+=w[1]; let r=Math.random()*t;
+  for(const w of ws) if((r-=w[1])<0) return w[0]; return ws[ws.length-1][0]; }
+function newOrder(skip){
   const ls=lines(), cast=castAt(S.stop), loc=cast.filter(x=>x.at>=0), c=pick(Math.random()<.6?loc:cast), o={id:S.nextId++,who:c.id,items:[]};
+  const na=linhasNaTela(ls,skip), peso=l=>1/Math.pow(1+na[l],2);
   if(S.level>=2&&Math.random()<.22) o.rush=Date.now()+75000;
   if(S.level>=3&&Math.random()<.25){
     let rs=RECIPES.map((r,i)=>i).filter(i=>RECIPES[i].it.every(x=>ls.includes(x[0])));
     const fr=rs.filter(i=>!S.recipes.includes(i)); if(fr.length) rs=fr;
-    if(rs.length){ o.rec=pick(rs); o.items=RECIPES[o.rec].it.map(([l,n])=>({l,n,done:false})); return o; }
+    if(rs.length){ o.rec=pickW(rs.map(i=>[i,RECIPES[i].it.reduce((p,x)=>p*peso(x[0]),1)])); o.items=RECIPES[o.rec].it.map(([l,n])=>({l,n,done:false})); return o; }
   }
   const lo=Math.min(4,2+Math.floor(S.level/20)), hi=Math.min(MAX,3+Math.floor(S.level/6)), count=Math.random()<.55?1:2;
   for(let i=0;i<count;i++){
-    const l=i===0&&ls.includes(c.fav)&&Math.random()<.6?c.fav:pick(ls);
-    o.items.push({l,n:lo+Math.floor((hi-lo+1)*Math.pow(Math.random(),2.2)),done:false}); }
+    const livres=ls.filter(l=>!o.items.some(x=>x.l===l)), l=pickW((livres.length?livres:ls).map(l=>[l,peso(l)*(l===c.fav?FAV_PESO:1)]));
+    na[l]++; o.items.push({l,n:lo+Math.floor((hi-lo+1)*Math.pow(Math.random(),2.2)),done:false}); }
   return o;
 }
 function tickBaskets(){
@@ -1469,7 +1480,7 @@ function sortBoard(){
 }
 function swapOrder(id){
   const w=Math.ceil((S.swapAt-Date.now())/1000); if(w>0){ toast(t('swapWait',w)); return; }
-  const k=S.orders.findIndex(o=>o.id===id); if(k<0) return; S.orders[k]=newOrder(); S.swapAt=Date.now()+20000; selOrder=null; render();
+  const k=S.orders.findIndex(o=>o.id===id); if(k<0) return; S.orders[k]=newOrder(S.orders[k]); S.swapAt=Date.now()+20000; selOrder=null; render();
 }
 function expand(paid){
   const e=EXPS[S.exp]; if(!e||(!paid&&(S.level<e.lvl||S.coins<e.cost))) return;
