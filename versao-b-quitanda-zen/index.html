@@ -60,7 +60,7 @@ button:disabled{opacity:.45;cursor:default}
 .order.rush .who{color:var(--warn)}
 .need{display:flex;gap:9px;font-size:26px;line-height:1.1}
 .need span{position:relative}
-.need sub{position:absolute;right:-7px;bottom:-4px;min-width:17px;height:17px;padding:0 3px;border-radius:99px;background:var(--lc,var(--accent));color:#fff;font:800 11px/17px var(--text);text-align:center;box-shadow:0 0 0 1.5px var(--cell)}
+.need sub{position:absolute;right:-7px;bottom:-4px;min-width:17px;height:17px;padding:0 3px;border-radius:99px;background:var(--lc,var(--accent));color:var(--lt,#fff);font:800 11px/17px var(--text);text-align:center;box-shadow:0 0 0 1.5px var(--cell)}
 .need .ok{opacity:.3}
 .striprow{display:flex;gap:6px}
 .striprow .strip{flex:1;min-width:0}
@@ -91,7 +91,7 @@ button:disabled{opacity:.45;cursor:default}
 .cell.hint{animation:hint .9s ease-in-out infinite}
 @keyframes hint{50%{transform:scale(1.1);outline:2px solid var(--gold)}}
 .cell .em{font-size:calc(var(--cs)*.54);line-height:1}
-.cell .lv{position:absolute;right:4%;bottom:4%;min-width:calc(var(--cs)*.34);height:calc(var(--cs)*.34);border-radius:99px;background:var(--lc,var(--accent));color:#fff;font-size:calc(var(--cs)*.22);font-weight:800;display:grid;place-items:center}
+.cell .lv{position:absolute;right:4%;bottom:4%;min-width:calc(var(--cs)*.34);height:calc(var(--cs)*.34);border-radius:99px;background:var(--lc,var(--accent));color:var(--lt,#fff);font-size:calc(var(--cs)*.22);font-weight:800;display:grid;place-items:center}
 .cell.pop{animation:pop .28s ease-out}
 @keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 .fx{position:fixed;z-index:16;pointer-events:none;font-family:var(--display);font-weight:800;font-size:15px;color:var(--gold);text-shadow:0 1px 0 var(--panel),0 -1px 0 var(--panel),1px 0 0 var(--panel),-1px 0 0 var(--panel);transform:translate(-50%,-50%);animation:fx .9s ease-out forwards;white-space:nowrap}
@@ -1007,7 +1007,14 @@ const ie=(l,n)=>ITEM_ART.has(l+'-'+n)?`<img class="ii" src="itens/${l}-${n}.webp
 const item=(l,n)=>{ const x=LINES[l].it[n-1]; return [ie(l,n),LANG==='en'?x[2]:x[1]]; };
 const gloss=(l,n)=>LANG==='en'?GLOSS[l+n]:null;
 const lname=l=>tx(LINES[l].name);
-const lc=l=>`hsl(${LINES[l].hue} 62% 46%)`;
+// Cor de cada linha (cestos, selo de nível no tabuleiro e nos pedidos, álbum). Escolhidas para que as 4 linhas de cada
+// mercado fiquem bem diferentes entre si, também para quem tem daltonismo (vermelho-verde): as cores variam no tom e no
+// claro/escuro. Nas cores claras o número do selo fica escuro (COR_TXT_ESCURO); nas demais, branco.
+const COR_LINHA={fr:'#F3680F',ve:'#2DA810',pe:'#058DFA',te:'#954F6D',be:'#29D2C4',ar:'#7941CD',gr:'#C1BB6D',
+                 do:'#FB93B4',ca:'#BD2703',la:'#93B8F8',ln:'#BC5BFC',pa:'#845A0F',fl:'#B90AA1'};
+const COR_TXT_ESCURO={be:1,gr:1,do:1,la:1};
+const lc=l=>COR_LINHA[l]||`hsl(${LINES[l].hue} 62% 46%)`;
+const lcs=l=>`--lc:${lc(l)};--lt:${COR_TXT_ESCURO[l]?'#17302A':'#fff'}`;   // cor da linha e do número sobre ela
 const feira=s=>FEIRAS[s%FEIRAS.length], lap=s=>Math.floor(s/FEIRAS.length)+1;
 // Arte dos mercados (pasta mercados/). Sem arte, fica o emoji do mercado.
 const artUrl=f=>f.img?`mercados/${f.img}.webp`:'';
@@ -1728,7 +1735,7 @@ function render(){ if(S&&S.ev) evFab();
     :`<button class="strip" data-act="nav:map" aria-label="${t('openMap')} · ${f.n} · ${t('clients',S.served,g)}">${tileHtml(f,'xs')}<span>${f.n}<span class="cid"> · ${f.c}</span></span><div class="bar"><i style="width:${S.served/g*100}%"></i></div><span class="cnt">👥 ${S.served}/${g}</span></button>`)
     +`<button class="encb${curIt&&curIt.n>=EL?' want':''}${S.encHint===1?' chama':''}" data-enc="1" aria-label="${t('encAria',ENC_N,EL)}">📦 ${S.enc.got}/${ENC_N} <small>${t('levelPlus',EL)}</small></button>`;
   $('board').innerHTML=S.board.map((x,i)=>x
-    ?`<button class="cell has${sel===i?' sel':''}${popAt===i?' pop':''}" style="--lc:${lc(x.l)}" data-cell="${i}" aria-label="${t('cellAria',item(x.l,x.n)[1],x.n)}"><span class="em">${item(x.l,x.n)[0]}</span><span class="lv">${x.n}</span></button>`
+    ?`<button class="cell has${sel===i?' sel':''}${popAt===i?' pop':''}" style="${lcs(x.l)}" data-cell="${i}" aria-label="${t('cellAria',item(x.l,x.n)[1],x.n)}"><span class="em">${item(x.l,x.n)[0]}</span><span class="lv">${x.n}</span></button>`
     :`<button class="cell" data-cell="${i}" aria-label="${t('emptyCell')}"></button>`).join('');
   popAt=-1; fit(); renderBaskets(); renderInfo();
   noteSeen();
@@ -1746,7 +1753,7 @@ function renderOrders(){
   const cur=sel!=null?S.board[sel]:null, have=new Set(S.board.filter(Boolean).map(x=>x.l+x.n)), now=Date.now();
   $('orders').innerHTML=S.orders.map(o=>{
     const c=CAST.find(x=>x.id===o.who), want=cur&&matches(o,cur), ready=o.items.some(x=>!x.done&&have.has(x.l+x.n)), rush=o.rush&&now<o.rush, s=rush?Math.ceil((o.rush-now)/1000):0;
-    return `<button class="order${want?' want':''}${ready?' ready':''}${rush?' rush':''}${selOrder===o.id?' osel':''}" data-order="${o.id}" aria-label="${o.rec!=null?t('recipeTag')+' · ':''}${t('orderAria',c.n,o.items.map(x=>t('itemLv',item(x.l,x.n)[1],x.n)).join(t('and')))} · ${fmt(orderPay(o))} 🪙">${o.rec!=null?`<span class="rtag" title="${t('recipeTag')}">📖</span>`:''}<span class="who"><i>${pf(c)}</i>${rush?`⏱️ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:curto(c.n)}</span><span class="need">${o.items.map(x=>`<span class="${x.done?'ok':''}">${item(x.l,x.n)[0]}<sub style="--lc:${lc(x.l)}">${x.n}</sub></span>`).join('')}</span><span class="pay${rush?' x2':''}">🪙 ${fmt(orderPay(o))}</span></button>`;
+    return `<button class="order${want?' want':''}${ready?' ready':''}${rush?' rush':''}${selOrder===o.id?' osel':''}" data-order="${o.id}" aria-label="${o.rec!=null?t('recipeTag')+' · ':''}${t('orderAria',c.n,o.items.map(x=>t('itemLv',item(x.l,x.n)[1],x.n)).join(t('and')))} · ${fmt(orderPay(o))} 🪙">${o.rec!=null?`<span class="rtag" title="${t('recipeTag')}">📖</span>`:''}<span class="who"><i>${pf(c)}</i>${rush?`⏱️ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:curto(c.n)}</span><span class="need">${o.items.map(x=>`<span class="${x.done?'ok':''}">${item(x.l,x.n)[0]}<sub style="${lcs(x.l)}">${x.n}</sub></span>`).join('')}</span><span class="pay${rush?' x2':''}">🪙 ${fmt(orderPay(o))}</span></button>`;
   }).join('');
 }
 function renderInfo(){
