@@ -20,11 +20,11 @@ Como funciona o motor de compras dos dois jogos e o que falta fazer na Play Cons
 - Cada compra tem um token. O jogo guarda os tokens já entregues (`S.iap.tok`, até 200) e nunca entrega a mesma compra duas vezes, mesmo que ela chegue pelo aviso e pela conferência ao mesmo tempo.
 - O jogo primeiro entrega e salva; só depois avisa a Google Play. Se o app fechar no meio, a compra volta na próxima abertura e só é concluída, sem entregar de novo. Compras não concluídas em 3 dias são reembolsadas pela própria Google Play.
 - **Consumíveis** (moedas, ferramentas e a maioria dos kits): são consumidos e podem ser comprados de novo.
-- **Permanentes** (`qz_noads_0`, `qz_pack_p1`, `rf_pack_k1`): são reconhecidos e nunca consumidos. Depois de reinstalar o jogo ou trocar de celular (mesma conta Google), "Remover anúncios" volta sozinho e o kit fica marcado como comprado, sem repetir as moedas.
+- **Permanentes** (`qz_noads_0`, `qz_pack_p1`, `qz_pack_p4`, `rf_pack_k1`): são reconhecidos e nunca consumidos. Depois de reinstalar o jogo ou trocar de celular (mesma conta Google), "Remover anúncios" volta sozinho e o kit fica marcado como comprado, sem repetir as moedas.
 - **Pagamento pendente** (boleto, Pix por código, dinheiro em loja): o jogo avisa e entrega quando a Google Play confirmar.
 - O jogo confere as compras ao abrir e sempre que volta para a frente da tela.
 - Produto que a Google Play não devolve (não criado ou inativo) aparece como **Indisponível**, com o botão desligado.
-- Atenção: o "Remover anúncios" que vem dentro do Kit Quitanda Lendária (`qz_pack_p4`, consumível) fica só no progresso do jogo; numa reinstalação ele só volta pelo código de **Trocar de aparelho**.
+- O Kit Quitanda Lendária (`qz_pack_p4`) traz "sem anúncios", por isso é permanente (só 1 vez) desde 16/12/2026: numa reinstalação ou em outro celular o "sem anúncios" volta sozinho, e "Restaurar compras" também o devolve. Antes ele era consumível e o benefício se perdia. Todo kit novo com "sem anúncios" precisa ser `once:true`.
 
 ## O que fazer na Play Console (Quitanda)
 
@@ -49,7 +49,7 @@ A Play Console não separa consumível de permanente: todos são "produtos no ap
 | `qz_pack_p1` | Kit Boas-vindas / Welcome kit | Permanente (só 1 vez) | 0.99 |
 | `qz_pack_p2` | Kit Viajante / Traveler kit | Consumível | 3.99 |
 | `qz_pack_p3` | Kit Feirante / Vendor kit | Consumível | 6.99 |
-| `qz_pack_p4` | Kit Quitanda Lendária / Legendary Quitanda kit | Consumível | 9.99 |
+| `qz_pack_p4` | Kit Quitanda Lendária / Legendary Quitanda kit | Permanente (só 1 vez; traz o sem anúncios) | 9.99 |
 | `qz_coins_c1` | 300 moedas / 300 coins | Consumível | 0.50 |
 | `qz_coins_c2` | 1.000 moedas / 1,000 coins | Consumível | 1.49 |
 | `qz_coins_c3` | 2.500 moedas / 2,500 coins | Consumível | 2.99 |

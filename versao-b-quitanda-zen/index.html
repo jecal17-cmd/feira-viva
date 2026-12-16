@@ -780,7 +780,8 @@ const SHOP={
         {id:'natal26',n:['Kit de Natal','Christmas kit'],once:true,coins:1500,rec:4,mag:4,usd:1.99,ev:'natal26',premio:'luzes'},
         {id:'natal26arv',n:['Segunda chance: Enfeites de Natal','Second chance: Christmas decorations'],once:true,coins:0,rec:0,mag:0,usd:2.99,ev:'natal26',seg:7,premio:'enfeites'},
         {id:'p3',n:['Kit Feirante','Vendor kit'],coins:5000,rec:12,mag:12,usd:6.99},
-        {id:'p4',n:['Kit Quitanda Lendária','Legendary Quitanda kit'],coins:8000,rec:15,mag:15,noAds:true,usd:9.99}],
+        // kit com noAds precisa ser once:true (permanente): só assim o "sem anúncios" volta ao reinstalar ou trocar de celular
+        {id:'p4',n:['Kit Quitanda Lendária','Legendary Quitanda kit'],once:true,coins:8000,rec:15,mag:15,noAds:true,usd:9.99}],
  up:.99, exp:1.99, noAds:2.99, decoAll:7.99
 };
 const decoUsd=c=>c<=600?.5:c<=2500?.99:1.99;                       // preço de cada decoração, pela faixa do preço em moedas
@@ -799,7 +800,7 @@ const UI={
   recName:'Recarga', magName:'Junta-tudo', recD:'Enche todos os cestos na hora.', magD:'Junta de uma vez todos os pares iguais do tabuleiro.',
   allUp:'+1 nível em cada melhoria de cesto', noAdsInc:'sem anúncios de tela cheia', decoAll:'Todas as decorações', decoAllD:n=>`As ${n} peças que faltam, de uma vez. Cada uma dá +1% de XP.`,
   noAdsName:'Remover anúncios', noAdsD:'Sem anúncios de tela cheia e +25% nos prêmios dos anúncios opcionais.', hasIt:'Você já tem',
-  shopPlay:'O pagamento é feito pela Google Play, no preço da sua moeda. Melhorias, ampliações e decorações não são vendidas: são conquistadas com moedas do jogo.', restore:'Restaurar compras', restoreP:'Trocou de celular ou reinstalou o jogo? “Remover anúncios” e o Kit Boas-vindas voltam sozinhos; se não voltarem, toque abaixo.',
+  shopPlay:'O pagamento é feito pela Google Play, no preço da sua moeda. Melhorias, ampliações e decorações não são vendidas: são conquistadas com moedas do jogo.', restore:'Restaurar compras', restoreP:'Trocou de celular ou reinstalou o jogo? “Remover anúncios”, o Kit Boas-vindas e o “sem anúncios” do Kit Quitanda Lendária voltam sozinhos; se não voltarem, toque abaixo.',
   iapT:'Confirmar compra', iapSim:'Compra simulada: nada será cobrado.', iapConfirm:p=>`Comprar por ${p}`, iapDone:n=>`Compra feita: ${n}`,
   buyRec:'🛒 Comprar Recargas na Loja', toShop:'Faltam moedas? Na Loja há kits de moedas.', openShop:'🛒 Loja', shopAria:c=>`${c} moedas. Abrir a Loja`,
   help:'Ajuda', tripTitle:c=>`Rumo a ${c}`, tripP:(a,b,km,v)=>`${a} → ${b} · ${km} km de ${v}`, bus:'ônibus', plane:'avião', skip:'Pular',
@@ -900,7 +901,7 @@ const UI={
   recName:'Refill', magName:'Merge-all', recD:'Fills every basket instantly.', magD:'Merges every matching pair on the board at once.',
   allUp:'+1 level on every basket upgrade', noAdsInc:'no full-screen ads', decoAll:'All decorations', decoAllD:n=>`The ${n} pieces you’re missing, all at once. Each adds +1% XP.`,
   noAdsName:'Remove ads', noAdsD:'No full-screen ads and +25% on optional ad rewards.', hasIt:'You already have it',
-  shopPlay:'Payment goes through Google Play, priced in your currency. Upgrades, expansions and decorations aren’t sold: you earn them with in-game coins.', restore:'Restore purchases', restoreP:'New phone or reinstalled the game? “Remove ads” and the Welcome kit come back on their own; if they don’t, tap below.',
+  shopPlay:'Payment goes through Google Play, priced in your currency. Upgrades, expansions and decorations aren’t sold: you earn them with in-game coins.', restore:'Restore purchases', restoreP:'New phone or reinstalled the game? “Remove ads”, the Welcome kit and the Legendary Quitanda kit’s “no ads” come back on their own; if they don’t, tap below.',
   iapT:'Confirm purchase', iapSim:'Simulated purchase: nothing will be charged.', iapConfirm:p=>`Buy for ${p}`, iapDone:n=>`Purchased: ${n}`,
   buyRec:'🛒 Buy Refills in the Shop', toShop:'Short on coins? The Shop has coin kits.', openShop:'🛒 Shop', shopAria:c=>`${c} coins. Open the Shop`,
   help:'Help', tripTitle:c=>`Heading to ${c}`, tripP:(a,b,km,v)=>`${a} → ${b} · ${km} km by ${v}`, bus:'bus', plane:'plane', skip:'Skip',
@@ -1652,7 +1653,7 @@ function iapAsk(key){ const it=iapItem(key); if(!it) return;
   modal(`<div class="big">🛒</div><h2>${t('iapT')}</h2><p><b>${it.n}</b></p><p class="note">${t('iapSim')}</p><button class="btn" data-act="iapok:${key}">${t('iapConfirm',usd(it.usd))}</button><button class="btn ghosty" data-act="mclose">${t('cancel')}</button>`); }
 // Entrega o que foi comprado (simulado ou pela Google Play). restaurar: só garante a posse de um permanente já entregue antes.
 function iapDar(key,restaurar){ const it=iapItem(key); if(!it) return '';
-  if(restaurar){ if(key==='noads-0') S.opts.noAds=true; else if(key.startsWith('pack-')){ const id=key.slice(5), p=SHOP.packs.find(x=>x.id===id); if(!S.iap.once.includes(id)) S.iap.once.push(id); if(p&&p.premio){ const e=evById(p.ev); evDar(e,evPremio(e,p.premio),true); } } return it.n; }
+  if(restaurar){ if(key==='noads-0') S.opts.noAds=true; else if(key.startsWith('pack-')){ const id=key.slice(5), p=SHOP.packs.find(x=>x.id===id); if(!S.iap.once.includes(id)) S.iap.once.push(id); if(p&&p.noAds) S.opts.noAds=true; if(p&&p.premio){ const e=evById(p.ev); evDar(e,evPremio(e,p.premio),true); } } return it.n; }
   it.give(); S.iap.n++; S.iap.usd=Math.round((S.iap.usd+it.usd)*100)/100; return it.n; }
 function iapFesta(nomes){ if(nomes.length){ beep(880); beep(1100,.12); toast(t('iapDone',nomes.join(', '))); } render(); if(sheetName) renderSheet(); }
 function iapBuy(key){ closeModal(); const n=iapDar(key); if(!n) return; save(); iapFesta([n]); }
