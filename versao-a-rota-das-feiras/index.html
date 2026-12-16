@@ -873,7 +873,7 @@ async function saveCode(){ save(); const u=new TextEncoder().encode(JSON.stringi
   const body=b64u.enc(d); return `${v}-${body}-${soma(body)}`; }
 async function readCode(txt){ const m=String(txt).replace(/\s+/g,'').match(/^(RF[01])-([A-Za-z0-9_-]+)-([a-z0-9]{1,4})$/); if(!m||soma(m[2])!==m[3]) throw 0;
   let u=b64u.dec(m[2]); if(m[1]==='RF1') u=await pipe(u,new DecompressionStream('deflate-raw'));
-  const d=JSON.parse(new TextDecoder().decode(u)); if(!d||d.v!==1||!d.tools) throw 0; return d; }
+  const d=JSON.parse(new TextDecoder().decode(u)); if(!d||typeof d!=='object'||d.v!==1) throw 0; return completa(d); }
 let xferNew=null;
 function transferModal(){ modal(`<div class="big">📲</div><h2>${tr('Trocar de aparelho','Switch devices')}</h2><p>${tr('No aparelho antigo, copie o código e mande para você mesmo (WhatsApp, e-mail). No aparelho novo, cole o código aqui. O código não expira e não usa internet.','On the old device, copy the code and send it to yourself (WhatsApp, email). On the new device, paste the code here. The code never expires and works offline.')}</p>
    <h3>${tr('Seu código','Your code')}</h3><textarea id="xcode" class="xcode" readonly rows="3" placeholder="…"></textarea><button class="btn" data-act="xcopy">${tr('Copiar código','Copy code')}</button>
@@ -883,7 +883,20 @@ function transferModal(){ modal(`<div class="big">📲</div><h2>${tr('Trocar de 
 const starsIn=d=>Object.values(d.best||{}).reduce((a,b)=>a+(+b||0),0);
 function fresh(){ return {v:1,met:{},coins:100,best:{},cards:[],tools:{hammer:3,pot:3,turns:1,toldo:0},iap:{n:0,usd:0,once:[]},selos:[],sealOn:true,sealUse:{0:true,1:true,2:true,3:true},selo5:{ac:0,pe:0,jt:0},seen:{},diaryDone:false,diaryM:[],lastM:0,ev:EV_NEW(),
   stats:{ph:{}},opts:{sound:true,music:true,vSom:1,vMus:1,test:false,lang:LANG}}; }
-function load(){ try{ const d=JSON.parse(localStorage.getItem(KEY)); if(d&&d.v===1) return d; }catch(e){} return fresh(); }
+// Completa um progresso salvo (ou vindo do código de troca) com os valores padrão de fresh(): um campo que falte,
+// ou que venha com o tipo errado, não quebra mais o jogo. Só preenche o que falta; o que já existe fica como está.
+function completa(d){
+  const f=fresh(), obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+  if(!obj(d.sealUse)) d.sealUse={0:d.sealOn!==false,1:true,2:true,3:true};   // saves antigos: o Selo 0 seguia o sealOn
+  if(!Array.isArray(d.diaryM)) d.diaryM=d.diaryDone?[0]:[];
+  for(const k in f){ const v=f[k];
+    if(Array.isArray(v)){ if(!Array.isArray(d[k])) d[k]=v; }
+    else if(obj(v)){ if(!obj(d[k])) d[k]=v; else for(const j in v) if(d[k][j]==null) d[k][j]=v[j]; }
+    else if(d[k]==null||typeof d[k]!==typeof v||(typeof v==='number'&&!isFinite(d[k]))) d[k]=v; }
+  if(!obj(d.alb)) d.alb={}; if(!Array.isArray(d.albDone)) d.albDone=[];
+  if(!Array.isArray(d.ev.got)) d.ev.got=[]; if(!Array.isArray(d.iap.once)) d.iap.once=[];
+  return d; }
+function load(){ try{ const d=JSON.parse(localStorage.getItem(KEY)); if(d&&d.v===1) return completa(d); }catch(e){} return fresh(); }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 const starsOf=i=>S.best[i]||0, totalStars=()=>Object.values(S.best).reduce((a,b)=>a+b,0), starsM=m=>phasesOf(m).reduce((a,i)=>a+starsOf(i),0);
 const mOpen=m=>m<OPEN_M&&unlocked(firstOf(m));
