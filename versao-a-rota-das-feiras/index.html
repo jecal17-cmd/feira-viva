@@ -1162,7 +1162,8 @@ function merge(from,to,via){
   popAt=to; beep(n-a.n>1?780:620); checkEnd(); return true;
 }
 function spawn(l){
-  if(P.over) return; const e=[]; P.board.forEach((x,i)=>{ if(free(i)) e.push(i); });
+  if(P.over) return; if(P.used>=P.turns){ toast(tr('Acabaram os turnos: junte e entregue o que der, ou toque em Encerrar fase.','Out of turns: merge and deliver what you can, or tap End level.')); return; }
+  const e=[]; P.board.forEach((x,i)=>{ if(free(i)) e.push(i); });
   if(!e.length){ toast(tr('Sem espaço: junte, entregue ou use uma ferramenta.','No space: merge, deliver or use a tool.')); return; }
   P.used++; const i=pick(e); P.board[i]={l,n:1}; popAt=i; beep(520);
   if(P.used%MOLD_EVERY===0){ const c=[]; P.board.forEach((x,k)=>{ if(x&&x.o==='mold') for(const j of nbrs(k)){ const y=P.board[j]; if(isItem(y)&&!y.m&&!c.includes(j)) c.push(j); } });
@@ -1253,10 +1254,23 @@ function hasMove(){
     for(let j=i+1;j<b.length;j++) if(!flooded(j)&&canMerge(x,b[j])) return true; }
   return P.toolsUsed<MAX_TOOLS&&(S.tools.hammer>0||S.tools.pot>0)&&P.board.some(x=>x);
 }
+// Sem turnos, ainda dá para juntar ou entregar? (juntar e entregar não gastam turno; o item do último cesto também vale)
+function jogadaLivre(){
+  const b=P.board;
+  if(P.desp&&P.desp.some(x=>x&&!x.m&&P.orders.some(o=>matches(o,x)))) return true;
+  for(let i=0;i<b.length;i++){ const x=b[i]; if(!isItem(x)||flooded(i)) continue;
+    if(!x.m&&P.orders.some(o=>matches(o,x))) return true;
+    for(let j=i+1;j<b.length;j++) if(!flooded(j)&&canMerge(x,b[j])) return true; }
+  return false;
+}
 function checkEnd(){
   if(P.over) return;
   if(P.goals.every(goalDone)) return win();
-  if(P.used>=P.turns) return lose('turns');
+  if(P.used>=P.turns){                                                 // acabaram os cestos: a fase só termina quando não houver mais o que juntar ou entregar
+    if(!jogadaLivre()) return lose('turns');
+    if(!P.semTurno){ P.semTurno=1; toast(tr('Acabaram os turnos: ainda dá para juntar e entregar o que está no tabuleiro.','Out of turns: you can still merge and deliver what’s on the board.')); }
+    return;
+  }
   if(!hasMove()) return lose('stuck');
 }
 function win(){
@@ -1537,6 +1551,7 @@ function gameHtml(){
   const info=dcur?`<p><b>${item(dcur.l,dcur.n)[1]}</b>: ${tr('toque numa casa vazia ou num pedido.','tap an empty space or an order.')}</p>`
     :P.armed?`<p>${toolEm(P.armed)} ${tr(`Toque numa casa para usar o <b>${tname(P.armed)}</b>.`,`Tap a space to use the <b>${tname(P.armed)}</b>.`)}</p><button class="btn sm ghosty" data-act="disarm">${tr('Cancelar','Cancel')}</button>`
     :cur?`<p><b>${item(cur.l,cur.n)[0]} ${item(cur.l,cur.n)[1]}</b> · ${lname(cur.l)} ${tr('nível','level')} ${cur.n}${cur.m?` · <span class="warn">${tr('mofado','moldy')}</span>`:''}${flooded(sel)?tr(' · preso pela maré',' · held by the tide'):''}${sunny(sel)&&cur.n>=SUN_LV?` · <span class="warn">☀️ ${tr(`perde 1 nível em ${heatLeft(cur)} ${turnsW(heatLeft(cur))}`,`loses 1 level in ${heatLeft(cur)} ${turnsW(heatLeft(cur))}`)}</span>`:''}${gl?`<br><i>${gl}</i>`:''}</p>`
+    :left<=0?`<p>${tr('<b>Sem turnos.</b> Junte e entregue o que ainda der: a fase termina quando não houver mais jogada.','<b>No turns left.</b> Merge and deliver what you still can: the level ends when no moves are left.')}</p><button class="btn sm ghosty" data-act="encerrar">${tr('Encerrar fase','End level')}</button>`
     :`<p>${tr('Cada cesto gasta 1 turno. Juntar e entregar são de graça.','Each basket tap costs 1 turn. Merging and delivering are free.')}</p>`;
   const desp=P.desp?`<div class="desp" role="group" aria-label="${tr('Despensa: guarde até 2 itens fora do tabuleiro','Pantry: keep up to 2 items off the board')}"><span class="dl" aria-hidden="true"></span>${P.desp.map((x,k)=>`<button class="dslot${x?' has':''}${dsel===k?' sel':''}${!x&&cur&&!flooded(sel)?' want':''}" data-desp="${k}" aria-label="${x?tr(`Despensa: ${item(x.l,x.n)[1]} nível ${x.n}`,`Pantry: ${item(x.l,x.n)[1]} level ${x.n}`):tr('Vaga livre na Despensa','Free Pantry space')}"${x?` style="--lc:${lc(x.l)}"`:''}>${x?`<span class="em">${item(x.l,x.n)[0]}</span><span class="lv">${x.n}</span>`:''}</button>`).join('')}</div>`:'';
   const gIcon=g=>goalDone(g)?'✅':g.t==='make'?`<span class="need"><span>${item(g.l,g.lv)[0]}<sub style="--lc:${lc(g.l)}">${g.lv}</sub></span></span>`:goalIcon(g);
@@ -1559,7 +1574,7 @@ function gameHtml(){
       if(x.o==='mold') return `<button class="cell mold${ar}${ky}" data-cell="${i}" aria-label="${tr('Mofo','Mold')}"></button>`;
       return `<button class="cell has${x.m?' moldy':''}${fl}${ar}${sel===i?' sel':''}${popAt===i?' pop':''}" style="--lc:${lc(x.l)}" data-cell="${i}" aria-label="${item(x.l,x.n)[1]}${tr(' nível ',', level ')}${x.n}${x.m?tr(', mofado',', moldy'):''}${sunny(i)&&x.n>=SUN_LV?tr(`, no sol: perde 1 nível em ${heatLeft(x)}`,`, in the sun: loses 1 level in ${heatLeft(x)}`):''}"><span class="em">${item(x.l,x.n)[0]}</span><span class="lv">${x.n}</span>${sunny(i)&&x.n>=SUN_LV&&!x.m?`<span class="heat${heatLeft(x)<=2?' low':''}">🔥${heatLeft(x)}</span>`:''}</button>`; }).join('')}</div></div>
    <div class="info${P.armed?' armed':''}${desp?' hasdesp':''}">${info}${desp}</div>
-   <div class="dock">${c.lines.map(l=>`<button class="basket" style="--lc:${lc(l)}" data-act="spawn:${l}" aria-label="${tr(`Cesto de ${lname(l)}: gasta 1 turno`,`${lname(l)} basket: costs 1 turn`)}${mk&&mk.l===l?tr('. Linha do objetivo','. Goal line'):''}">${mk&&mk.l===l?'<i class="tgt">🎯</i>':''}<span class="em">${ie(l,1)}</span><b>${lcurto(l)}</b><small>${tr('−1 turno','−1 turn')}</small></button>`).join('')}
+   <div class="dock">${c.lines.map(l=>`<button class="basket" style="--lc:${lc(l)}" data-act="spawn:${l}" ${left<=0?'disabled ':''}aria-label="${tr(`Cesto de ${lname(l)}: gasta 1 turno`,`${lname(l)} basket: costs 1 turn`)}${mk&&mk.l===l?tr('. Linha do objetivo','. Goal line'):''}">${mk&&mk.l===l?'<i class="tgt">🎯</i>':''}<span class="em">${ie(l,1)}</span><b>${lcurto(l)}</b><small>${tr('−1 turno','−1 turn')}</small></button>`).join('')}
     ${Object.keys(TOOLS).filter(k=>toolShow(k,c)).map(k=>`<button class="basket tool${P.armed===k?' on':''}" data-act="tool:${k}" aria-label="${tname(k)}: ${tr('você tem','you have')} ${S.tools[k]||0}" ${S.tools[k]>0&&P.toolsUsed<MAX_TOOLS?'':'disabled'}><span class="em">${toolEm(k)}</span><b>${S.tools[k]||0}</b><small>${P.toolsUsed}/${MAX_TOOLS}</small></button>`).join('')}</div>`;
 }
 function fit(){
@@ -1731,10 +1746,11 @@ document.addEventListener('click',e=>{
     else if(k==='phase'){ closeModal(); startPhase(+v); }
     else if(k==='locked') toast(tr('Vença a fase anterior para abrir esta.','Beat the previous level to open this one.'));
     else if(k==='spawn'){ if(!P.armed) { spawn(v); render(); } }
+    else if(k==='encerrar'){ if(P&&!P.over&&P.used>=P.turns){ lose('turns'); render(); } }
     else if(k==='tool'){
-      if(v==='turns'){ if(S.tools.turns>0&&P.toolsUsed<MAX_TOOLS&&!P.over){ const r=a.getBoundingClientRect(); S.tools.turns--; P.toolsUsed++; P.turns+=3; beep(820); render(); fxTurns(r); toast(tr('⏳ +3 turnos','⏳ +3 turns')); } }
+      if(v==='turns'){ if(S.tools.turns>0&&P.toolsUsed<MAX_TOOLS&&!P.over){ const r=a.getBoundingClientRect(); S.tools.turns--; P.toolsUsed++; P.turns+=3; P.semTurno=0; beep(820); render(); fxTurns(r); toast(tr('⏳ +3 turnos','⏳ +3 turns')); } }
       else { P.armed=P.armed===v?null:v; sel=null; render(); } }
-    else if(k==='cont'){ if(S.tools.turns>0&&P.cont<MAX_CONT){ closeModal(); S.tools.turns--; P.cont++; P.turns+=3; P.over=null; phStat(P.i).losses--; render(); fxTurns(null); toast(tr('⏳ +3 turnos: continue!','⏳ +3 turns: keep going!')); } }
+    else if(k==='cont'){ if(S.tools.turns>0&&P.cont<MAX_CONT){ closeModal(); S.tools.turns--; P.cont++; P.turns+=3; P.over=null; P.semTurno=0; phStat(P.i).losses--; render(); fxTurns(null); toast(tr('⏳ +3 turnos: continue!','⏳ +3 turns: keep going!')); } }
     else if(k==='shop'){ $('toast').hidden=true; closeModal(); empilha('shop'); sheetName='shop'; $('sheet').hidden=false; renderSheet(); $('sheet').scrollTop=0; }
     else if(k==='iap') iapAsk(v);
     else if(k==='iapok') iapBuy(v);
