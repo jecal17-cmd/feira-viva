@@ -45,7 +45,7 @@ A desenvolvedora se chama **Bentevi Apps** (antes, Bentevi Games). Desde 25/11/2
 - **Ferramentas de teste dentro dos jogos:**
   - Quitanda: em **Ajustes**, 5 toques no número da versão mostram o Modo teste, o painel de métricas e "Remover anúncios (simulado)".
   - Rota: em **Ajustes** há o Modo teste (libera fases e oferece +5 turnos) e o painel por fase (tentativas, vitórias, derrotas, taxa de derrota).
-- **Testes automatizados:** não há suíte no repositório. Os testes desta fase foram robôs Playwright descartáveis (bot que joga, fusão tripla por arraste, capturas). Para repetir, abra o HTML com Playwright e chame as funções globais do jogo (`spawn`, `merge`, `deliver`, `travel`, `startPhase` etc.).
+- **Testes automatizados:** não há suíte completa. `node testes/pedidos-variedade.js` confere a variedade de linhas dos pedidos da Quitanda (código real de `newOrder`, sem navegador). Os testes desta fase foram robôs Playwright descartáveis (bot que joga, fusão tripla por arraste, capturas). Para repetir, abra o HTML com Playwright e chame as funções globais do jogo (`spawn`, `merge`, `deliver`, `travel`, `startPhase` etc.).
 
 ## Ícones
 

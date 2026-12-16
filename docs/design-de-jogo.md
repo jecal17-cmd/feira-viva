@@ -602,6 +602,14 @@ Substitui o tutorial de 9 passos da seção 4.16 (o motor que arruma o tabuleiro
 - **Trilhas dos 12 mercados** trocadas pelas do Gemini, em laço de ~1 minuto sem emenda (corte em múltiplo de 48 batidas e emenda cruzada de 1,5 s), no mesmo volume das antigas (-24 LUFS). Qual música é de qual mercado foi palpite pelo nome e pelo andamento; a tabela está em `docs/arte/musica/preparar_audios_gemini.py`.
 - Falta o apito de "próxima lição" (3b-5): o arquivo do Gemini veio com música por cima.
 
+### 4.19 Pedidos com mais variedade de linhas (16/12/2026, Quitanda)
+
+- **Problema:** cada freguês pedia a sua linha preferida em 60% dos pedidos e os fregueses do mercado aparecem em 60% das vezes. Onde os dois fregueses locais preferem a mesma linha (Peixes em Belém), ela chegava a 44% dos pedidos. Em média, a linha mais pedida ficava com 33% (o justo seria 25%), quase uma linha por vez ficava sem nenhum pedido na tela, e em 31% do tempo 3 dos 4 pedidos começavam pela mesma linha. Um quarto dos pedidos de 2 itens repetia a linha.
+- **Regra nova (`newOrder`):** o pedido novo olha os pedidos que já estão na tela e prefere as linhas que ninguém está pedindo. Peso de cada linha = 1/(1+n)², com n = itens ainda não entregues dessa linha na tela. A preferida do freguês continua valendo o dobro (`FAV_PESO`), as receitas também seguem esse peso, e os 2 itens de um pedido vêm de linhas diferentes. Ao trocar um pedido, o que sai não entra na conta.
+- **Resultado (simulação, mercados com 4 linhas):** linha mais pedida 28%, linhas sem pedido na tela 0,2 de 4, 3 pedidos iguais em 5% a 8% do tempo, nenhum pedido de 2 itens com a linha repetida. Um rodízio fixo de linhas (cada linha uma vez por rodada) foi testado e ficou pior, porque os pedidos saem da tela fora de ordem.
+- **Teste:** `node testes/pedidos-variedade.js` roda o código real de `newOrder` e falha se a variedade cair.
+- **Rota das Feiras:** não muda. Lá a linha de cada item já é sorteada por igual entre as linhas da fase, sem freguês preferido.
+
 
 **Ordem de lançamento.** Português (BR) + inglês no início; espanhol em seguida (público latino-americano); outros idiomas (alemão, francês etc.) só depois que os dados mostrarem de onde vêm jogadores e receita. O inglês é quase obrigatório porque o dinheiro do gênero está concentrado em mercados ocidentais, em especial os EUA.
 
