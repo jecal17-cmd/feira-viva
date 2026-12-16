@@ -45,7 +45,7 @@ A desenvolvedora se chama **Bentevi Apps** (antes, Bentevi Games). Desde 25/11/2
 - **Ferramentas de teste dentro dos jogos:**
   - Quitanda: em **Ajustes**, 5 toques no número da versão mostram o Modo teste, o painel de métricas e "Remover anúncios (simulado)".
   - Rota: em **Ajustes** há o Modo teste (libera fases e oferece +5 turnos) e o painel por fase (tentativas, vitórias, derrotas, taxa de derrota).
-- **Testes automatizados:** não há suíte completa. `node testes/pedidos-variedade.js` confere a variedade de linhas dos pedidos da Quitanda (código real de `newOrder`, sem navegador). Os testes desta fase foram robôs Playwright descartáveis (bot que joga, fusão tripla por arraste, capturas). Para repetir, abra o HTML com Playwright e chame as funções globais do jogo (`spawn`, `merge`, `deliver`, `travel`, `startPhase` etc.).
+- **Testes automatizados:** rodam no GitHub a cada envio e em cada PR (workflow **Testes**, `.github/workflows/testes.yml`). Para rodar aqui: `cd testes && npm ci && npm test`. Os testes abrem o `index.html` num navegador falso (jsdom), sem celular: `abrir-jogos.js` (os dois jogos abrem e reabrem sem erro), `pedidos-variedade.js` (variedade das linhas dos pedidos da Quitanda), `compras-kit.js` (Kit Quitanda Lendária com sem anúncios volta ao reinstalar; todo kit com sem anúncios é só 1 vez), `rota-save.js` (save ou código de troca com campo faltando não quebra a Rota) e `rota-ultimo-cesto.js` (o item do último cesto ainda pode ser juntado ou entregue). Teste novo: crie o arquivo em `testes/` e inclua o nome na lista do `testes/rodar.js`. Para jogar de verdade, os robôs Playwright continuam valendo (chame `spawn`, `merge`, `deliver`, `travel`, `startPhase` etc.).
 
 ## Ícones
 

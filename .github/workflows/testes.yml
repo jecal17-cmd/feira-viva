@@ -1,0 +1,27 @@
+# Checagem automática: roda os testes da pasta testes/ a cada envio e em cada PR.
+# Se algum teste falhar, o envio fica com um X vermelho no GitHub (e o PR mostra a falha antes de juntar no main).
+name: Testes
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: testes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: testes/package-lock.json
+      - name: Instalar o navegador falso (jsdom)
+        run: npm ci --no-audit --no-fund
+      - name: Rodar os testes
+        run: npm test
