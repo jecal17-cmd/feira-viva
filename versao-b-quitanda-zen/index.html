@@ -1331,6 +1331,9 @@ function evRecHtml(){ const r=[]; for(const e of EVENTOS) for(const x of e.rewar
   return r.length?`<h2>${Ev('🎁 Dos eventos','🎁 From events')}</h2>`+r.join(''):''; }
 function modal(html){ if(fxHold||!$('over').hidden){ modalQ.push(html); return; } $('card').innerHTML=html; $('over').hidden=false; const b=$('card').querySelector('button:not(:disabled)'); if(b)b.focus(); }
 function closeModal(){ $('over').hidden=true; clearInterval(adTimer); if(modalQ.length) modal(modalQ.shift()); }
+/* troca a janela aberta por outra (ex.: do evento para o Calendário de Natal). Sem isso, modal() põe a nova janela na fila
+   de avisos, e ela só aparecia depois de tocar em Fechar. */
+function trocaModal(abre){ $('over').hidden=true; clearInterval(adTimer); abre(); if($('over').hidden&&!fxHold&&modalQ.length) modal(modalQ.shift()); }
 /* Anúncios reais (AdMob) quando o jogo roda como app Android; no navegador, anúncios simulados.
    IDs abaixo são os IDs de TESTE do Google: troque pelos seus blocos do AdMob antes de publicar. */
 const ADMOB={test:true,rew:'ca-app-pub-3940256099942544/5224354917',int:'ca-app-pub-3940256099942544/1033173712'};
@@ -2213,8 +2216,8 @@ document.addEventListener('click',e=>{
     else if(k==='opt'){ S.opts[v]=!S.opts[v]; if(v==='music'||v==='sound'||v==='enfeites') Musica.ligar(); for(const x of lines()) S.baskets[x].t=Date.now(); render(); }
     else if(k==='travelask'){ closeModal(); travelAsk(); }
     else if(k==='travel'){ closeModal(); travel(); }
-    else if(k==='evento') evPopup();
-    else if(k==='calendario') evCalendario();
+    else if(k==='evento'){ if(a.closest('#over')) trocaModal(evPopup); else evPopup(); }
+    else if(k==='calendario'){ if(a.closest('#over')) trocaModal(evCalendario); else evCalendario(); }
     else if(k==='calabre') calAbre(v);
     else if(k==='calrec'){ const e=evAtivo(); if(e&&e.cal&&calRecOk(evCal(e))) showAd('rew',()=>{ evCal(e).rec++; calAbre(v); }); }
     else if(k==='mclose'){ closeModal(); render(); }
