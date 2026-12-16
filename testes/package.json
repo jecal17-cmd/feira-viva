@@ -1,0 +1,11 @@
+{
+  "name": "feira-viva-testes",
+  "private": true,
+  "description": "Testes automáticos dos dois jogos (rodam no GitHub a cada envio). Uso: npm ci && npm test",
+  "scripts": {
+    "test": "node rodar.js"
+  },
+  "devDependencies": {
+    "jsdom": "31.3.0"
+  }
+}
