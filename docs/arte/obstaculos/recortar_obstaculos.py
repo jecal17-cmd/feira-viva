@@ -3,7 +3,8 @@
 Uso: python docs/arte/obstaculos/recortar_obstaculos.py [nomes...]   (sem nomes: mofo, caixa, engradado, sol e saveiro;
      os de Recife, quando chegarem: ciranda e galo)
 Entrada: docs/arte/obstaculos/{mofo,caixa,engradado,sol}-original.jpg (Fortaleza: vento e jangada;
-         Campo Grande: comitiva-original.png e boiada-original.png, em fundo magenta -> comitiva-1..5 e comitiva.webp) (2320x464, 5 quadros de 464 px)
+         Campo Grande: comitiva-original.png e boiada-original.png, em fundo magenta -> comitiva-1..5 e comitiva.webp;
+         São Paulo: sacola-original.png e multidao-original.png -> sacola-1..5 e multidao.webp) (2320x464, 5 quadros de 464 px)
 Saída:   versao-a-rota-das-feiras/obstaculos/{nome}-1..5.webp (192 px)
          e o saveiro do chefe de Salvador (saveiro-original.jpg -> saveiro.webp, 360 px de largura)
 
@@ -91,6 +92,22 @@ for nome in nomes:
             q = tira.convert('RGB').crop((x0 + m, lin.min() + m, x1 - m, lin.max() - m)).resize((TAM, TAM), Image.LANCZOS)
             q.save(SAIDA / f'comitiva-{k_ + 1}.webp', quality=88, method=6); print(f'comitiva-{k_ + 1}.webp')
         continue
+    if nome == 'sacola':                         # São Paulo: 5 quadros da sacola em fundo magenta (mesma escala em todos)
+        import recortar_itens as ri
+        img = tira.convert('RGB'); a = np.asarray(img).astype(np.float32); k = ri.cor_fundo(img)
+        alfa = ndimage.grey_erosion(ri.mascara_chroma(img, k), size=3); alfa[alfa < .04] = 0
+        a3 = np.maximum(alfa, 1e-3)[..., None]
+        cor = ri.tirar_respingo(np.where(a3 > .98, a, np.clip((a - k * (1 - a3)) / a3, 0, 255)), alfa, k)
+        rgba = Image.fromarray(np.dstack([cor, alfa * 255]).astype(np.uint8), 'RGBA'); w = tira.width // 5
+        for k_ in range(5):
+            q = rgba.crop((k_ * w, 0, (k_ + 1) * w, tira.height))
+            q.resize((TAM, TAM), Image.LANCZOS).save(SAIDA / f'sacola-{k_ + 1}.webp', quality=88, method=6); print(f'sacola-{k_ + 1}.webp')
+        continue
+    if nome == 'multidao':                       # chefe de São Paulo: multidão com sacolas, fundo magenta
+        from recortar_itens import recortar as recortar_chroma
+        q = recortar_chroma(AQUI / 'multidao-original.png'); q = q.crop(q.getbbox())
+        q.resize((360, round(360 * q.height / q.width)), Image.LANCZOS).save(SAIDA / 'multidao.webp', quality=88, method=6)
+        print('multidao.webp'); continue
     if nome == 'boiada':                         # chefe de Campo Grande: figura sobre fundo magenta, recorte por cor
         from recortar_itens import recortar as recortar_chroma
         q = recortar_chroma(AQUI / 'boiada-original.png'); q = q.crop(q.getbbox())

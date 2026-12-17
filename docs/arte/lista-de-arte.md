@@ -14,7 +14,7 @@ Atualizado por `atualizar_status.py`. ✅ = imagem já no jogo · ⬜ = falta ge
 |---|---|---|
 | Mercados | 12 de 12 | 0 |
 | Itens do tabuleiro | 104 de 104 | 0 |
-| Itens da Rota das Feiras | 90 de 90 | 0 |
+| Itens da Rota das Feiras | 105 de 105 | 0 |
 | Personagens | 28 de 28 | 0 |
 | Decoração da banca | 12 de 12 | 0 |
 
@@ -251,7 +251,7 @@ Na versão em inglês, os nomes tipicamente brasileiros ficam em português e ga
 
 ## Itens da Rota das Feiras (15 linhas × 5 níveis = 75)
 
-A Versão A tem itens próprios do Ver-o-Peso, de Manaus, de Salvador, de Recife, de Fortaleza e de Campo Grande. Ficam em `versao-a-rota-das-feiras/itens/`; o código no jogo é o mesmo da coluna *Arquivo* (por exemplo, `ac-1`). Mesmo estilo 3D dos itens da Quitanda. Alguns reaproveitam imagens da Quitanda.
+A Versão A tem itens próprios do Ver-o-Peso, de Manaus, de Salvador, de Recife, de Fortaleza, de Campo Grande e de São Paulo. Ficam em `versao-a-rota-das-feiras/itens/`; o código no jogo é o mesmo da coluna *Arquivo* (por exemplo, `ac-1`). Mesmo estilo 3D dos itens da Quitanda. Alguns reaproveitam imagens da Quitanda.
 
 ### Açaí (`ac`)
 
@@ -452,6 +452,40 @@ Arte própria, gerada em 17/12/2026 numa grade 4 × 4 com o Nano Banana pelo Gem
 | 3 | `rota/itens/te-3.png` | Garrafa de água gelada | Jug of ice water | ✅ |
 | 4 | `rota/itens/te-4.png` | Guampa de tereré | Tereré horn cup | ✅ |
 | 5 | `rota/itens/te-5.png` | Roda de tereré | Tereré set | ✅ |
+
+### Mercadão de São Paulo
+
+Arte própria, gerada em 17/12/2026 numa grade 4 × 4 com o Nano Banana pelo Gemini, em fundo magenta liso (`referencias/grade-rota-sao-paulo.png`, lote `rota-sao-paulo` em `itens/grades.json`, prompt em `prompt-nano-banana-sao-paulo.md`). A 16ª casa é uma sacola de compras (`itens/sacola.webp`). A sacola-obstáculo (`sacola-1..5`) e a multidão do chefe (`multidao.webp`) ficam em `versao-a-rota-das-feiras/obstaculos/` (originais em `docs/arte/obstaculos/sacola-original.png` e `multidao-original.png`).
+
+#### Mortadela (`mt`)
+
+| Nível | Arquivo | Português | Inglês | Arte |
+|---|---|---|---|---|
+| 1 | `rota/itens/mt-1.png` | Pão francês | French roll | ✅ |
+| 2 | `rota/itens/mt-2.png` | Peça de mortadela | Mortadella | ✅ |
+| 3 | `rota/itens/mt-3.png` | Fatias de mortadela | Mortadella slices | ✅ |
+| 4 | `rota/itens/mt-4.png` | Sanduíche de mortadela | Mortadella sandwich | ✅ |
+| 5 | `rota/itens/mt-5.png` | Sanduíche do Mercadão | Mercadão sandwich | ✅ |
+
+#### Pastel (`ps`)
+
+| Nível | Arquivo | Português | Inglês | Arte |
+|---|---|---|---|---|
+| 1 | `rota/itens/ps-1.png` | Farinha de trigo | Wheat flour | ✅ |
+| 2 | `rota/itens/ps-2.png` | Massa de pastel | Pastel dough | ✅ |
+| 3 | `rota/itens/ps-3.png` | Bacalhau desfiado | Shredded salt cod | ✅ |
+| 4 | `rota/itens/ps-4.png` | Pastel de bacalhau | Salt cod pastel | ✅ |
+| 5 | `rota/itens/ps-5.png` | Pastel com caldo de cana | Pastel with cane juice | ✅ |
+
+#### Frutas exóticas (`fe`)
+
+| Nível | Arquivo | Português | Inglês | Arte |
+|---|---|---|---|---|
+| 1 | `rota/itens/fe-1.png` | Lichia | Lychee | ✅ |
+| 2 | `rota/itens/fe-2.png` | Caqui | Persimmon | ✅ |
+| 3 | `rota/itens/fe-3.png` | Pitaia | Dragon fruit | ✅ |
+| 4 | `rota/itens/fe-4.png` | Prova de frutas | Fruit tasting plate | ✅ |
+| 5 | `rota/itens/fe-5.png` | Cesta de frutas | Fruit basket | ✅ |
 
 ## Personagens (28)
 

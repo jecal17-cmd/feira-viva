@@ -380,5 +380,23 @@
   "rota/te-4",
   "rota/te-5",
   "rota/chapeu"
+ ],
+ "rota-sao-paulo": [
+  "rota/mt-1",
+  "rota/mt-2",
+  "rota/mt-3",
+  "rota/mt-4",
+  "rota/mt-5",
+  "rota/ps-1",
+  "rota/ps-2",
+  "rota/ps-3",
+  "rota/ps-4",
+  "rota/ps-5",
+  "rota/fe-1",
+  "rota/fe-2",
+  "rota/fe-3",
+  "rota/fe-4",
+  "rota/fe-5",
+  "rota/sacola"
  ]
 }
