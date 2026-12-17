@@ -1,0 +1,83 @@
+<!doctype html>
+<!-- Reel "Os 12 mercados" (Quitanda Zen, 15 s). Refeito em 16/12/2026 a partir de fonte/reel.html (tipo=mercados), com a arte atual:
+     logotipo Bentevi Apps com o pássaro 3D, mercados de docs/arte/referencias e itens do jogo.
+     node codificar.js mercados.html ../../pt-BR/reels/reel-mercados.mp4
+     Mesmos tempos, legendas e narração do original; a trilha abaixa enquanto a narração toca. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:"Baloo 2";font-weight:800;src:url(../../bentevi-apps/fonte/assets/fontes/baloo-2-latin-800-normal.woff2)}
+@font-face{font-family:"Baloo 2";font-weight:700;src:url(../../bentevi-apps/fonte/assets/fontes/baloo-2-latin-700-normal.woff2)}
+:root{--creme:#FFF6D9;--verde:#1B4A3F;--folha:#2A8F63;--sol:#F2B33D;--toldo:#E4573D;--tinta:#16322B}
+*{box-sizing:border-box;margin:0;padding:0} body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"Baloo 2",sans-serif;font-weight:800}
+.cena{position:absolute;inset:0;overflow:hidden;opacity:0}
+.d{font-weight:800;line-height:.92}
+.toldo{position:absolute;left:-20px;right:-20px;top:0;height:130px;background:repeating-linear-gradient(90deg,var(--toldo) 0 90px,#FFF7EA 90px 180px);mask:radial-gradient(48px at 45px 130px,#0000 98%,#000) -45px 0/90px 100% repeat-x}
+.st{position:absolute;filter:drop-shadow(0 18px 22px rgba(0,0,0,.28))} .st img{width:100%;display:block}
+.leg{position:absolute;left:60px;right:60px;bottom:400px;text-align:center;opacity:0}
+.leg span{display:inline;background:rgba(22,50,43,.88);color:#fff;font:800 56px/1.45 "Baloo 2";padding:6px 22px;border-radius:18px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.chip{display:inline-flex;align-items:center;background:var(--toldo);color:#fff;border-radius:999px;padding:10px 30px;font:800 36px "Baloo 2"}
+.logo{position:absolute;left:0;right:0;text-align:center}
+.logo .n{font:800 170px/1 "Baloo 2";color:#1D4A3F;letter-spacing:-2px;display:inline-block;position:relative;isolation:isolate}
+.logo .n b{color:#E0A800;font-weight:800;position:relative;display:inline-block}
+.logo .n b::after{content:"";position:absolute;left:4px;right:4px;bottom:12px;height:16px;border-radius:9px;background:#F7C51E;z-index:-1}
+.logo .apps{font:800 52px "Baloo 2";color:#557A6E;letter-spacing:26px;margin-left:26px;margin-top:-6px}
+</style></head><body>
+<div class="cena" id="abre" style="background:radial-gradient(circle at 50% 40%,#FFE89A,var(--creme) 62%)">
+  <img id="ave" src="../../bentevi-apps/fonte/assets/bentevi-no-galho.png" style="position:absolute;left:240px;top:300px;width:600px">
+  <div class="logo" id="marca" style="top:960px"><div class="n">Ben<b>te</b>vi</div><div class="apps">APPS</div></div>
+  <div id="apres" style="position:absolute;left:0;right:0;top:1250px;text-align:center;font:700 54px 'Baloo 2';color:var(--verde)">apresenta</div></div>
+<div class="cena" id="mercados"></div>
+<div class="cena" id="fim" style="background:var(--creme)"></div>
+<div class="cena" id="capa"></div>
+<div class="leg" id="leg"><span id="legt"></span></div>
+<script>
+const $ = id => document.getElementById(id), R = '../../../../../';
+const I = c => R + `versao-b-quitanda-zen/itens/${c}.webp`;
+const MK=[['mercado-01-ver-o-peso-belem','Ver-o-Peso','Belém · PA'],['mercado-02-adolpho-lisboa-manaus','Mercado Adolpho Lisboa','Manaus · AM'],['mercado-03-sao-joaquim-salvador','Feira de São Joaquim','Salvador · BA'],
+ ['mercado-04-sao-jose-recife','Mercado de São José','Recife · PE'],['mercado-05-fortaleza','Mercado Central','Fortaleza · CE'],['mercado-06-feira-central-campo-grande','Feira Central','Campo Grande · MS'],
+ ['mercado-07-mercadao-sp-interior','Mercadão','São Paulo · SP'],['mercado-08-belo-horizonte-aerea','Mercado Central','Belo Horizonte · MG'],['mercado-09-sao-cristovao-aerea','Feira de São Cristóvão','Rio de Janeiro · RJ'],
+ ['mercado-10-porto-alegre','Mercado Público','Porto Alegre · RS'],['mercado-11-florianopolis','Mercado Público','Florianópolis · SC'],['mercado-12-curitiba','Mercado Municipal','Curitiba · PR']];
+// narração (audio/narr-mercados-pt.mp3) começa em OFF; legendas em segundos da narração
+const OFF = 1.25;
+const LEG = [[0.06,1.9,'Do Ver-o-Peso, em Belém,'],[2.0,3.5,'ao Mercadão de São Paulo.'],[4.0,5.6,'Doze mercados do Brasil,'],[5.6,6.9,'cada um com o seu sabor.'],[7.5,8.5,'Quitanda Zen:'],[8.5,10.3,'o Brasil inteiro numa banca.']];
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3), pop=x=>{ x=Math.max(0,Math.min(1,x)); const c1=1.7,c3=c1+1; return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2); }, cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+$('mercados').innerHTML=MK.map((m,k)=>`<div id="mk${k}" style="position:absolute;inset:0;opacity:0"><img src="${R}docs/arte/referencias/${m[0]}.jpg" id="mi${k}" style="position:absolute;left:50%;top:50%;height:1920px;transform:translate(-50%,-50%)">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4),transparent 25%,transparent 55%,rgba(0,0,0,.55))"></div>
+  <div id="ml${k}" style="position:absolute;left:60px;top:150px;right:40px"><div class="chip">${String(k+1).padStart(2,'0')} / 12</div>
+   <div class="d" style="font-size:96px;color:#fff;margin-top:22px;text-shadow:0 6px 18px rgba(0,0,0,.5)">${m[1]}</div><div style="font:800 48px 'Baloo 2';color:#fff;margin-top:8px;text-shadow:0 4px 12px rgba(0,0,0,.6)">📍 ${m[2]}</div></div></div>`).join('');
+$('fim').innerHTML=`<div class="toldo"></div>
+  <div class="st" id="f1" style="left:50px;top:300px;width:240px"><img src="${I('fr-5')}"></div><div class="st" id="f2" style="left:800px;top:330px;width:240px"><img src="${I('pe-6')}"></div>
+  <div class="st" id="f3" style="left:60px;top:1330px;width:210px"><img src="${I('be-7')}"></div><div class="st" id="f4" style="left:815px;top:1330px;width:210px"><img src="${I('ve-8')}"></div>
+  <div id="ic" style="position:absolute;left:250px;top:330px;width:580px;height:580px;border-radius:140px;overflow:hidden;box-shadow:0 40px 80px rgba(27,74,63,.35),0 0 0 16px #fff"><img src="${R}docs/loja-play/quitanda-zen/icone-512.png" style="width:100%"></div>
+  <div id="ft" style="position:absolute;left:0;right:0;top:990px;text-align:center"><div class="d" style="font-size:150px;color:var(--verde)">Quitanda Zen</div>
+   <div style="font:800 52px 'Baloo 2';color:var(--toldo);margin-top:14px">Grátis no Google Play</div><div style="margin-top:36px"><img src="../selo-google-play-pt.png" style="width:470px"></div></div>
+  <div id="fa" style="position:absolute;left:0;right:0;top:1580px;display:flex;justify-content:center;align-items:center;gap:16px;font:800 42px 'Baloo 2';color:var(--verde)"><img src="../../bentevi-apps/fonte/assets/pousado-limpo.png" style="height:90px">um jogo Bentevi</div>`;
+// capa do reel (mercados.html?capa=1, tirar print 1080x1920): 4 mercados empilhados, título embaixo
+if(location.search.includes('capa=1')){ $('capa').style.opacity=1; $('capa').innerHTML=[0,2,6,11].map((k,i)=>`<img src="${R}docs/arte/referencias/${MK[k][0]}.jpg" style="position:absolute;left:0;top:${i*480}px;width:1080px;height:480px;object-fit:cover;border-bottom:8px solid var(--creme)">`).join('')
+  +`<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,50,43,0) 35%,rgba(22,50,43,.92) 78%)"></div>
+  <div style="position:absolute;left:60px;right:60px;top:1250px;text-align:center"><div class="d" style="font-size:132px;color:#fff;text-shadow:0 8px 24px rgba(0,0,0,.35)">12 mercados</div><div class="d" style="font-size:132px;color:#F2CB25;text-shadow:0 8px 24px rgba(0,0,0,.35)">do Brasil</div>
+  <div style="margin-top:40px"><span class="chip" style="background:#F2B33D;color:var(--tinta);font-size:48px;padding:12px 40px">Quitanda Zen</span></div></div>`; }
+const show=(id,o)=>{ $(id).style.opacity=o; };
+const T={abre:[0,1.25],merc:[1.25,12.05],fim:[12.05,15]};
+function setT(t){
+  const a=T.abre; show('abre', t<a[1]?1:(t<a[1]+.2?1-(t-a[1])/.2:0));
+  if(t<a[1]+.2){ const k=pop(t/0.55); $('ave').style.transform=`translateY(${(1-k)*-260}px) scale(${.7+.3*k})`; $('ave').style.opacity=cl(t/.2,0,1);
+    const m=ease((t-.35)/.4); $('marca').style.opacity=m; $('marca').style.transform=`translateY(${(1-m)*40}px)`; $('apres').style.opacity=ease((t-.6)/.3); }
+  { const [m0,m1]=T.merc, on=t>=m0&&t<m1+.2; show('mercados',on?1:0);
+    if(on){ const d=(m1-m0)/12, r=t-m0; MK.forEach((_,k)=>{ const s=k*d, x=r-s, vis=x>=-.12&&x<d; $('mk'+k).style.opacity=vis?(x<0?1+x/.12:1):0;
+      if(vis){ $('mi'+k).style.transform=`translate(-50%,-50%) translateX(${(k%2?1:-1)*(60-120*cl(x/d,0,1))}px) scale(${1.04+.08*cl(x/d,0,1)})`; const l=pop((x-.05)/.3); $('ml'+k).style.transform=`translateX(${(1-l)*-500}px)`; } }); } }
+  const [f0]=T.fim, fo=t>=f0; show('fim',fo?cl((t-f0)/.2,0,1):0);
+  if(fo){ const r=t-f0; $('ic').style.transform=`scale(${pop(r/.5)}) rotate(${(1-pop(r/.5))*-12}deg)`; const ft=ease((r-.25)/.4); $('ft').style.opacity=ft; $('ft').style.transform=`translateY(${(1-ft)*60}px)`;
+    ['f1','f2','f3','f4'].forEach((id,k)=>{ const x=r-.1*k; $(id).style.transform=`scale(${pop(x/.4)}) translateY(${Math.sin(x*3+k)*14}px)`; }); $('fa').style.opacity=ease((r-.7)/.4); }
+  const lt=t-OFF, cur=LEG.find(([a,b])=>lt>=a-.05&&lt<b+.1); $('leg').style.opacity=cur&&!(fo&&t-f0>.3)?1:0; if(cur) $('legt').textContent=cur[2];
+}
+// som: trilha cheia na abertura e no final, mais baixa sob a narração (como o ducking do mux.sh)
+const TR = '../../audio/trilha-baiao-15s.mp3', NA = 1.25, NF = 11.7;
+window.SONS = [
+  { src: TR, em: 0, ini: 0, dur: NA + .15, ganho: .75, sai: .15 },
+  { src: TR, em: NA, ini: NA, dur: NF - NA + .3, ganho: .22, entra: .15, sai: .3 },
+  { src: TR, em: NF, ini: NF, dur: 15 - NF, ganho: .75, entra: .3, sai: .5 },
+  { src: '../../audio/narr-mercados-pt.mp3', em: NA, ganho: 1.6 }];
+window.PICO = .95;
+document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(o=>{i.onload=i.onerror=o;})))).then(()=>{
+  window.DUR = 15; window.pose = t => setT(t); });
+</script></body></html>
