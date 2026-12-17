@@ -14,7 +14,7 @@ Atualizado por `atualizar_status.py`. ✅ = imagem já no jogo · ⬜ = falta ge
 |---|---|---|
 | Mercados | 12 de 12 | 0 |
 | Itens do tabuleiro | 104 de 104 | 0 |
-| Itens da Rota das Feiras | 60 de 60 | 0 |
+| Itens da Rota das Feiras | 75 de 75 | 0 |
 | Personagens | 28 de 28 | 0 |
 | Decoração da banca | 12 de 12 | 0 |
 
@@ -249,9 +249,9 @@ Na versão em inglês, os nomes tipicamente brasileiros ficam em português e ga
 | 7 | `itens/fl-7.png` | Ipê-amarelo | Ipê-amarelo | tree that bursts into yellow bloom | 🌳 | ✅ |
 | 8 | `itens/fl-8.png` | Buquê tropical | Tropical bouquet |  | 💐 | ✅ |
 
-## Itens da Rota das Feiras (12 linhas × 5 níveis = 60)
+## Itens da Rota das Feiras (15 linhas × 5 níveis = 75)
 
-A Versão A tem itens próprios do Ver-o-Peso, de Manaus, de Salvador e de Recife. Ficam em `versao-a-rota-das-feiras/itens/`; o código no jogo é o mesmo da coluna *Arquivo* (por exemplo, `ac-1`). Mesmo estilo 3D dos itens da Quitanda. Alguns reaproveitam imagens da Quitanda.
+A Versão A tem itens próprios do Ver-o-Peso, de Manaus, de Salvador, de Recife e de Fortaleza. Ficam em `versao-a-rota-das-feiras/itens/`; o código no jogo é o mesmo da coluna *Arquivo* (por exemplo, `ac-1`). Mesmo estilo 3D dos itens da Quitanda. Alguns reaproveitam imagens da Quitanda.
 
 ### Açaí (`ac`)
 
@@ -384,6 +384,40 @@ Arte própria, gerada numa grade 4 × 4 com o Nano Banana (`referencias/grade-ro
 | 3 | `rota/itens/cn-3.png` | Mel de engenho | Cane molasses | ✅ |
 | 4 | `rota/itens/cn-4.png` | Goiabada | Guava paste | ✅ |
 | 5 | `rota/itens/cn-5.png` | Bolo de rolo | Bolo de rolo | ✅ |
+
+### Mercado Central de Fortaleza
+
+Arte própria, gerada em 17/12/2026 numa grade 4 × 4 com o Nano Banana pelo Gemini (`referencias/grade-rota-fortaleza.png`, lote `rota-fortaleza` em `itens/grades.json`, prompt em `prompt-nano-banana-fortaleza.md`). A 16ª casa é uma jangada pequena (`itens/jangada.webp`). A casa do vento Aracati e as jangadas do chefe ficam em `versao-a-rota-das-feiras/obstaculos/` (originais em `docs/arte/obstaculos/`).
+
+#### Caju (`cj`)
+
+| Nível | Arquivo | Português | Inglês | Arte |
+|---|---|---|---|---|
+| 1 | `rota/itens/cj-1.png` | Caju | Cashew apple | ✅ |
+| 2 | `rota/itens/cj-2.png` | Castanha de caju | Raw cashew nuts | ✅ |
+| 3 | `rota/itens/cj-3.png` | Castanha torrada | Roasted cashews | ✅ |
+| 4 | `rota/itens/cj-4.png` | Cajuína | Cajuína | ✅ |
+| 5 | `rota/itens/cj-5.png` | Doce de caju | Cashew apples in syrup | ✅ |
+
+#### Caranguejo (`cg`)
+
+| Nível | Arquivo | Português | Inglês | Arte |
+|---|---|---|---|---|
+| 1 | `rota/itens/cg-1.png` | Caranguejo-uçá | Mangrove crab | ✅ |
+| 2 | `rota/itens/cg-2.png` | Caranguejo cozido | Boiled crab | ✅ |
+| 3 | `rota/itens/cg-3.png` | Casquinha de caranguejo | Stuffed crab shell | ✅ |
+| 4 | `rota/itens/cg-4.png` | Caldo de caranguejo | Crab broth | ✅ |
+| 5 | `rota/itens/cg-5.png` | Caranguejada | Crab feast | ✅ |
+
+#### Milho (`mi`)
+
+| Nível | Arquivo | Português | Inglês | Arte |
+|---|---|---|---|---|
+| 1 | `rota/itens/mi-1.png` | Espiga de milho | Ear of corn | ✅ |
+| 2 | `rota/itens/mi-2.png` | Flocão | Corn flakes | ✅ |
+| 3 | `rota/itens/mi-3.png` | Cuscuz | Cuscuz | ✅ |
+| 4 | `rota/itens/mi-4.png` | Pamonha | Pamonha | ✅ |
+| 5 | `rota/itens/mi-5.png` | Mungunzá | Mungunzá | ✅ |
 
 ## Personagens (28)
 

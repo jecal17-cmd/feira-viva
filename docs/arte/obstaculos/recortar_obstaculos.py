@@ -2,7 +2,7 @@
 
 Uso: python docs/arte/obstaculos/recortar_obstaculos.py [nomes...]   (sem nomes: mofo, caixa, engradado, sol e saveiro;
      os de Recife, quando chegarem: ciranda e galo)
-Entrada: docs/arte/obstaculos/{mofo,caixa,engradado,sol}-original.jpg (2320x464, 5 quadros de 464 px)
+Entrada: docs/arte/obstaculos/{mofo,caixa,engradado,sol}-original.jpg (Fortaleza: vento e jangada) (2320x464, 5 quadros de 464 px)
 Saída:   versao-a-rota-das-feiras/obstaculos/{nome}-1..5.webp (192 px)
          e o saveiro do chefe de Salvador (saveiro-original.jpg -> saveiro.webp, 360 px de largura)
 
@@ -60,7 +60,20 @@ for nome in nomes:
             if k < 2:                                # versão espelhada para as rodas que giram ao contrário
                 q.transpose(Image.FLIP_LEFT_RIGHT).save(SAIDA / f'ciranda-{k + 1}i.webp', quality=88, method=6); print(f'ciranda-{k + 1}i.webp')
         continue
-    if nome in ('saveiro', 'galo'):              # uma figura só (saveiro de Salvador, Galo de Recife): recorta e corta as sobras
+    if nome == 'vento':                          # Fortaleza: ladrilhos de areia opacos; acha cada um pela cor de areia
+        a = np.asarray(tira.convert('RGB')).astype(int); areia = a[..., 0] - a[..., 2] > 40
+        col = areia.sum(0) > 150; lin = np.where(areia.sum(1) > 150)[0]; xs, on = [], False
+        for x, v in enumerate(list(col) + [False]):
+            if v and not on: x0, on = x, True
+            elif not v and on: xs.append((x0, x)); on = False
+        xs = [q for q in xs if q[1] - q[0] > 200][:5]; m = 8
+        for k, (x0, x1) in enumerate(xs):
+            q = tira.crop((x0 + m, lin.min() + m, x1 - m, lin.max() - m)).resize((TAM, TAM), Image.LANCZOS)
+            q.save(SAIDA / f'vento-{k + 1}.webp', quality=88, method=6); print(f'vento-{k + 1}.webp')
+            if k < 2:                                # versão espelhada para o vento que sopra para a esquerda
+                q.transpose(Image.FLIP_LEFT_RIGHT).save(SAIDA / f'vento-{k + 1}i.webp', quality=88, method=6); print(f'vento-{k + 1}i.webp')
+        continue
+    if nome in ('saveiro', 'galo', 'jangada'):              # uma figura só (saveiro de Salvador, Galo de Recife): recorta e corta as sobras
         q = recortar(tira, miolos=False, limiar=238); q = q.crop(q.getbbox())
         q.resize((360, round(360 * q.height / q.width)), Image.LANCZOS).save(SAIDA / f'{nome}.webp', quality=88, method=6)
         print(f'{nome}.webp'); continue
