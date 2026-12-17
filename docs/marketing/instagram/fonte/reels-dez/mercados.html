@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- Reel "Os 12 mercados" (Quitanda Zen, 15 s). Refeito em 16/12/2026 a partir de fonte/reel.html (tipo=mercados), com a arte atual:
      logotipo Bentevi Apps com o pássaro 3D, mercados de docs/arte/referencias e itens do jogo.
-     node codificar.js mercados.html ../../pt-BR/reels/reel-mercados.mp4
+     node codificar.js mercados.html ../../pt-BR/reels/reel-mercados.mp4        (inglês: "mercados.html?l=en" → ../../en-US/reels/)
      Mesmos tempos, legendas e narração do original; a trilha abaixa enquanto a narração toca. -->
 <html><head><meta charset="utf-8"><style>
 @font-face{font-family:"Baloo 2";font-weight:800;src:url(../../bentevi-apps/fonte/assets/fontes/baloo-2-latin-800-normal.woff2)}
@@ -24,13 +24,15 @@
 <div class="cena" id="abre" style="background:radial-gradient(circle at 50% 40%,#FFE89A,var(--creme) 62%)">
   <img id="ave" src="../../bentevi-apps/fonte/assets/bentevi-no-galho.png" style="position:absolute;left:240px;top:300px;width:600px">
   <div class="logo" id="marca" style="top:960px"><div class="n">Ben<b>te</b>vi</div><div class="apps">APPS</div></div>
-  <div id="apres" style="position:absolute;left:0;right:0;top:1250px;text-align:center;font:700 54px 'Baloo 2';color:var(--verde)">apresenta</div></div>
+  <div id="apres" style="position:absolute;left:0;right:0;top:1250px;text-align:center;font:700 54px 'Baloo 2';color:var(--verde)"></div></div>
 <div class="cena" id="mercados"></div>
 <div class="cena" id="fim" style="background:var(--creme)"></div>
 <div class="cena" id="capa"></div>
 <div class="leg" id="leg"><span id="legt"></span></div>
 <script>
 const $ = id => document.getElementById(id), R = '../../../../../';
+const EN = new URLSearchParams(location.search).get('l') === 'en', L = (pt, en) => EN ? en : pt;
+$('apres').textContent = L('apresenta', 'presents');
 const I = c => R + `versao-b-quitanda-zen/itens/${c}.webp`;
 const MK=[['mercado-01-ver-o-peso-belem','Ver-o-Peso','Belém · PA'],['mercado-02-adolpho-lisboa-manaus','Mercado Adolpho Lisboa','Manaus · AM'],['mercado-03-sao-joaquim-salvador','Feira de São Joaquim','Salvador · BA'],
  ['mercado-04-sao-jose-recife','Mercado de São José','Recife · PE'],['mercado-05-fortaleza','Mercado Central','Fortaleza · CE'],['mercado-06-feira-central-campo-grande','Feira Central','Campo Grande · MS'],
@@ -38,7 +40,7 @@ const MK=[['mercado-01-ver-o-peso-belem','Ver-o-Peso','Belém · PA'],['mercado-
  ['mercado-10-porto-alegre','Mercado Público','Porto Alegre · RS'],['mercado-11-florianopolis','Mercado Público','Florianópolis · SC'],['mercado-12-curitiba','Mercado Municipal','Curitiba · PR']];
 // narração (audio/narr-mercados-pt.mp3) começa em OFF; legendas em segundos da narração
 const OFF = 1.25;
-const LEG = [[0.06,1.9,'Do Ver-o-Peso, em Belém,'],[2.0,3.5,'ao Mercadão de São Paulo.'],[4.0,5.6,'Doze mercados do Brasil,'],[5.6,6.9,'cada um com o seu sabor.'],[7.5,8.5,'Quitanda Zen:'],[8.5,10.3,'o Brasil inteiro numa banca.']];
+const LEG = EN ? [[0.18,1.6,'From Ver-o-Peso in Belém'],[1.6,3.1,'to São Paulo’s Mercadão.'],[4.2,5.6,'Twelve real Brazilian markets,'],[5.6,7.2,'each with its own flavor.'],[8.34,8.9,'Quitanda:'],[8.9,11.0,'all of Brazil in one market stall.']] : [[0.06,1.9,'Do Ver-o-Peso, em Belém,'],[2.0,3.5,'ao Mercadão de São Paulo.'],[4.0,5.6,'Doze mercados do Brasil,'],[5.6,6.9,'cada um com o seu sabor.'],[7.5,8.5,'Quitanda Zen:'],[8.5,10.3,'o Brasil inteiro numa banca.']];
 const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3), pop=x=>{ x=Math.max(0,Math.min(1,x)); const c1=1.7,c3=c1+1; return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2); }, cl=(x,a,b)=>Math.max(a,Math.min(b,x));
 $('mercados').innerHTML=MK.map((m,k)=>`<div id="mk${k}" style="position:absolute;inset:0;opacity:0"><img src="${R}docs/arte/referencias/${m[0]}.jpg" id="mi${k}" style="position:absolute;left:50%;top:50%;height:1920px;transform:translate(-50%,-50%)">
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4),transparent 25%,transparent 55%,rgba(0,0,0,.55))"></div>
@@ -48,14 +50,14 @@ $('fim').innerHTML=`<div class="toldo"></div>
   <div class="st" id="f1" style="left:50px;top:300px;width:240px"><img src="${I('fr-5')}"></div><div class="st" id="f2" style="left:800px;top:330px;width:240px"><img src="${I('pe-6')}"></div>
   <div class="st" id="f3" style="left:60px;top:1330px;width:210px"><img src="${I('be-7')}"></div><div class="st" id="f4" style="left:815px;top:1330px;width:210px"><img src="${I('ve-8')}"></div>
   <div id="ic" style="position:absolute;left:250px;top:330px;width:580px;height:580px;border-radius:140px;overflow:hidden;box-shadow:0 40px 80px rgba(27,74,63,.35),0 0 0 16px #fff"><img src="${R}docs/loja-play/quitanda-zen/icone-512.png" style="width:100%"></div>
-  <div id="ft" style="position:absolute;left:0;right:0;top:990px;text-align:center"><div class="d" style="font-size:150px;color:var(--verde)">Quitanda Zen</div>
-   <div style="font:800 52px 'Baloo 2';color:var(--toldo);margin-top:14px">Grátis no Google Play</div><div style="margin-top:36px"><img src="../selo-google-play-pt.png" style="width:470px"></div></div>
-  <div id="fa" style="position:absolute;left:0;right:0;top:1580px;display:flex;justify-content:center;align-items:center;gap:16px;font:800 42px 'Baloo 2';color:var(--verde)"><img src="../../bentevi-apps/fonte/assets/pousado-limpo.png" style="height:90px">um jogo Bentevi</div>`;
+  <div id="ft" style="position:absolute;left:0;right:0;top:990px;text-align:center"><div class="d" style="font-size:150px;color:var(--verde)">${L('Quitanda Zen','Quitanda')}</div>
+   <div style="font:800 52px 'Baloo 2';color:var(--toldo);margin-top:14px">${L('Grátis no Google Play','Free on Google Play')}</div><div style="margin-top:36px"><img src="../selo-google-play-${L('pt','en')}.png" style="width:470px"></div></div>
+  <div id="fa" style="position:absolute;left:0;right:0;top:1580px;display:flex;justify-content:center;align-items:center;gap:16px;font:800 42px 'Baloo 2';color:var(--verde)"><img src="../../bentevi-apps/fonte/assets/pousado-limpo.png" style="height:90px">${L('um jogo Bentevi','a Bentevi game')}</div>`;
 // capa do reel (mercados.html?capa=1, tirar print 1080x1920): 4 mercados empilhados, título embaixo
 if(location.search.includes('capa=1')){ $('capa').style.opacity=1; $('capa').innerHTML=[0,2,6,11].map((k,i)=>`<img src="${R}docs/arte/referencias/${MK[k][0]}.jpg" style="position:absolute;left:0;top:${i*480}px;width:1080px;height:480px;object-fit:cover;border-bottom:8px solid var(--creme)">`).join('')
   +`<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,50,43,0) 35%,rgba(22,50,43,.92) 78%)"></div>
-  <div style="position:absolute;left:60px;right:60px;top:1250px;text-align:center"><div class="d" style="font-size:132px;color:#fff;text-shadow:0 8px 24px rgba(0,0,0,.35)">12 mercados</div><div class="d" style="font-size:132px;color:#F2CB25;text-shadow:0 8px 24px rgba(0,0,0,.35)">do Brasil</div>
-  <div style="margin-top:40px"><span class="chip" style="background:#F2B33D;color:var(--tinta);font-size:48px;padding:12px 40px">Quitanda Zen</span></div></div>`; }
+  <div style="position:absolute;left:60px;right:60px;top:1250px;text-align:center"><div class="d" style="font-size:132px;color:#fff;text-shadow:0 8px 24px rgba(0,0,0,.35)">${L('12 mercados','12 markets')}</div><div class="d" style="font-size:132px;color:#F2CB25;text-shadow:0 8px 24px rgba(0,0,0,.35)">${L('do Brasil','of Brazil')}</div>
+  <div style="margin-top:40px"><span class="chip" style="background:#F2B33D;color:var(--tinta);font-size:48px;padding:12px 40px">${L('Quitanda Zen','Quitanda')}</span></div></div>`; }
 const show=(id,o)=>{ $(id).style.opacity=o; };
 const T={abre:[0,1.25],merc:[1.25,12.05],fim:[12.05,15]};
 function setT(t){
@@ -76,7 +78,7 @@ window.SONS = [
   { src: TR, em: 0, ini: 0, dur: NA + .15, ganho: .75, sai: .15 },
   { src: TR, em: NA, ini: NA, dur: NF - NA + .3, ganho: .22, entra: .15, sai: .3 },
   { src: TR, em: NF, ini: NF, dur: 15 - NF, ganho: .75, entra: .3, sai: .5 },
-  { src: '../../audio/narr-mercados-pt.mp3', em: NA, ganho: 1.6 }];
+  { src: `../../audio/narr-mercados-${L('pt','en')}.mp3`, em: NA, ganho: 1.6 }];
 window.PICO = .95;
 document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(o=>{i.onload=i.onerror=o;})))).then(()=>{
   window.DUR = 15; window.pose = t => setT(t); });

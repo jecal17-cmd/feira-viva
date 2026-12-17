@@ -7,7 +7,7 @@ Preparo, na raiz do repositório: `npm i --no-save --no-package-lock playwright 
 
 | Reel | Gravar | Montar |
 |---|---|---|
-| Os 12 mercados (16/12) | – (arte de `docs/arte/referencias` e itens do jogo) | `node codificar.js mercados.html ../../pt-BR/reels/reel-mercados.mp4`; capa: print 1080×1920 de `mercados.html?capa=1` |
+| Os 12 mercados (16/12) | – (arte de `docs/arte/referencias` e itens do jogo) | `node codificar.js mercados.html ../../pt-BR/reels/reel-mercados.mp4`; inglês: `"mercados.html?l=en"` para `../../en-US/reels/`; capa: print 1080×1920 de `mercados.html?capa=1` (e `?l=en&capa=1`) |
 | R2 Do limão ao açaí (30/12) | `node grava_qz.js r2` (quadros em `raw/`) | `node codificar.js r2.html ../../dez-2026/videos/r2-limao-ao-acai.mp4` |
 | Trailer 30 s (25/12) | capturas do jogo em `trailer/` (de `docs/loja-play/quitanda-zen/gerar-imagens.js`) | `node codificar.js trailer.html ../../dez-2026/videos/2-trailer-cheirinho-30s.mp4` |
 | R4 A primeira historinha (31/12) | `LB=<pasta do LerBrincando> RAW=<pasta> node grava_lb.js r4` | `node codificar.js "r4.html?raw=<RAW>&lb=<LB>" ../../dez-2026/videos/r4-primeira-historinha.mp4` |
