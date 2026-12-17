@@ -344,5 +344,23 @@
   "ev-fogos+rota/ev-fogos",
   "ev-estrela+rota/ev-estrela",
   "ev-sino+rota/ev-sino"
+ ],
+ "rota-fortaleza": [
+  "rota/cj-1",
+  "rota/cj-2",
+  "rota/cj-3",
+  "rota/cj-4",
+  "rota/cj-5",
+  "rota/cg-1",
+  "rota/cg-2",
+  "rota/cg-3",
+  "rota/cg-4",
+  "rota/cg-5",
+  "rota/mi-1",
+  "rota/mi-2",
+  "rota/mi-3",
+  "rota/mi-4",
+  "rota/mi-5",
+  "rota/jangada"
  ]
 }

@@ -52,7 +52,7 @@ Duas versões do mesmo jogo de merge com tema de feiras brasileiras. Compartilha
 | Norte | Mercado Adolpho Lisboa (Manaus) | Guaraná, Pirarucu, Cupuaçu | Guaraná: a cada 10 fusões, +1 turno |
 | Nordeste | Feira de São Joaquim (Salvador) | Feijão-fradinho, Camarão, Coco | Dendê: a 1ª fusão de cada fase sobe +1 nível extra |
 | Nordeste | Mercado de São José (Recife) | Carne de sol, Queijo coalho, Cana (implementado: seção 3.16) | Carne de Sol: Despensa com 2 vagas para guardar itens fora do tabuleiro |
-| Nordeste | Mercado Central de Fortaleza | Caju, Tapioca, Rapadura | Cajuína: ignora o 1º obstáculo de cada fase |
+| Nordeste | Mercado Central de Fortaleza | Caju, Caranguejo, Milho (implementado: seção 3.19) | Cajuína: o 1º obstáculo de cada fase some no começo |
 | Centro-Oeste | Feira Central de Campo Grande | Sobá, Chipa, Tereré | Sobá: pedidos ganham +50% de prazo |
 | Sudeste | Mercadão de São Paulo | Mortadela, Pastel, Frutas | Mortadela: 25% de chance de gerar item nível 2 grátis ao entregar pedido |
 | Sudeste | Mercado Central de BH | Queijo minas, Doce de leite, Pão de queijo | Queijo Minas: 1 Caldeirão grátis por fase |
@@ -386,6 +386,60 @@ Plano completo em `docs/eventos/natal-2026-plano.md`. Entrou agora o pacote que 
 - **Segunda chance (Quitanda, US$ 2,99, só 1 vez):** aparece por 7 dias depois do fim, só para quem fez ao menos 1 etapa e ficou sem a decoração **Enfeites de Natal**; vende só essa decoração. Gorro, fogos, presépio e os demais prêmios nunca são vendidos.
 - **Arte (05/12, à tarde):** prêmios, calendário e Seu Zé de gorro com a arte 3D (`itens/nt-*.webp` e `ev-*.webp`, nos dois jogos); cenário pintado "Feira de Natal" no topo do pop-up e do calendário (`mercados/natal.webp`); árvore de Natal sobre a banca para quem tem o prêmio Enfeites de Natal; na Rota, o caixote vira **presente embrulhado** nas 4 fases do evento (mesma regra, arte `obstaculos/presente-1..5.webp`). A linha jogável Ceia de Natal já tem arte (`nt-1` a `nt-5`), mas ainda não está no jogo.
 - **Testar:** `?evento=natal26&evdia=2026-12-24` simula o dia (o relógio do evento e do calendário passa a ser essa data, ao meio-dia de Brasília). `?evdia=2027-01-09` mostra a Segunda chance.
+
+### 3.19 Quinto mercado: Mercado Central de Fortaleza (17/12/2026)
+
+Terceiro mercado do Nordeste. Abre ao vencer o chefe do Recife. As fases ficam no fim da lista `PHASES` (posições 32 a 38), então os saves antigos seguem valendo. `OPEN_M` passou para 5.
+
+**Ideia central: no Ceará, venta.** O Norte era água, a Bahia era calor e Pernambuco era dança (giro). Fortaleza é vento: as fileiras de vento e a regata de jangadas empurram os itens numa direção só, até encostarem em algo. O jogador aprende a prever onde os itens vão parar (longe do sol, perto dos caixotes, lado a lado para a fusão tripla).
+
+**Linhas novas (5 níveis, arte 3D própria).** A tabela da seção 3.2 previa Caju, Tapioca e Rapadura, mas Manaus já tem Tapioca (linha Mandioca) e o Recife já tem Rapadura (linha Cana). Ficaram **Caranguejo** (a quinta-feira do caranguejo de Fortaleza) e **Milho** (cuscuz, pamonha e mungunzá do São João).
+
+| Nível | Caju (`cj`) | Caranguejo (`cg`) | Milho (`mi`) |
+|---|---|---|---|
+| 1 | Caju | Caranguejo-uçá | Espiga de milho |
+| 2 | Castanha de caju | Caranguejo cozido | Flocão |
+| 3 | Castanha torrada | Casquinha de caranguejo | Cuscuz |
+| 4 | Cajuína | Caldo de caranguejo | Pamonha |
+| 5 | Doce de caju | Caranguejada | Mungunzá |
+
+**Regras novas:**
+
+- **🌬️ Vento Aracati** (`vento` na fase: lista de `{r, dir}`): a fileira `r` inteira vira uma faixa de vento, marcada com a arte de rajadas e uma seta. A cada 3 turnos (`VENTO_EVERY`) o vento sopra no sentido da seta (`dir` 1 = direita, −1 = esquerda) e **cada item da fileira desliza até encostar** noutro item, num obstáculo ou na beira. Caixotes, engradados e mofo não se mexem e seguram o vento. O calor do sol vai junto com o item. O contador "🌬️ Vento sopra em N" fica no topo, e as casas da faixa pulsam no turno anterior ao sopro.
+- **🔁 Troca do Seu Cícero** (`troca`): o vendedor de frutas pede **1 item** (nível de `lv[0]` a `lv[1]`). Ao receber, deixa numa casa livre **1 item de outra linha da fase, um nível acima** do que recebeu (no máximo nível 4, `TROCA_MAX`) e paga moedas em dobro; sem casa livre, dá +1 turno. A troca **não conta como pedido comum** (não é venda), só para a meta `troca`. Não há prazo. Só há uma por vez; a próxima chega `every` turnos depois da anterior (contador "🔁 Seu Cícero em N"). Ela ocupa o lugar do pedido comum com menos itens entregues e, em Fortaleza, o Seu Cícero não aparece como freguês comum. Diferença para os outros: a Dadá cobra rapidez, a Maria Flor cobra planejamento e o Seu Cícero é um negócio: troca um item que sobrou por um que falta.
+- **⛵ Chefe Regata de jangadas** (`boss:'jangada'`): a cada 4 turnos (`JANGADA_EVERY`) as jangadas atravessam o tabuleiro e **o vento sopra todas as fileiras**, alternando o lado: a 1ª rajada vai para a direita, a 2ª para a esquerda, e assim por diante. O contador mostra a seta da próxima rajada. O sol que anda volta no chefe.
+- **🍹 Selo Cajuína** (3 itens de nível 5 de cada linha de Fortaleza + chefe vencido): no começo de cada fase, **o primeiro obstáculo do tabuleiro some** (o caixote ou engradado abre e deixa o item; o mofo some). Não conta para a meta de limpar. É a leitura concreta de "ignora o 1º obstáculo" da tabela 3.2.
+- O **sol forte** volta em três fases (parado na 3, andando na 6 e no chefe).
+
+**Fases:**
+
+| Fase | Objetivo | Turnos | Linhas | Obstáculos e regras |
+|---|---|---|---|---|
+| 1 · Bom dia, Fortaleza | entregar 5 pedidos | 16 | Caju, Caranguejo | 2 caixotes |
+| 2 · Vento Aracati | criar Caldo de caranguejo (nível 4) | 17 | Caju, Caranguejo | 2 caixotes, 1 faixa de vento → (tutorial) |
+| 3 · Chegou o milho | entregar 6 pedidos | 18 | as três | 3 caixotes, 1 faixa de vento →, sol parado |
+| 4 · Troca do Seu Cícero | 2 trocas + 5 pedidos | 16 | as três | 2 caixotes, troca a cada 4 turnos, níveis 1 a 3 (tutorial) |
+| 5 · Ventania | criar Mungunzá (nível 5) | 23 | as três | 2 caixotes, 2 faixas de vento em sentidos contrários |
+| 6 · Sol na Beira-Mar | entregar 7 pedidos + limpar 4 | 23 | as três | 5 caixotes, 1 faixa de vento, sol que anda, troca a cada 6 (níveis 2 a 4); tutorial do Selo |
+| Chefe · Regata de jangadas | 8 pedidos + 2 trocas | 21 | as três | 3 caixotes, sol que anda, regata a cada 4, troca a cada 5 (níveis 2 a 3) |
+
+**Balanceamento.** Robô novo e guardado no repositório (`testes/robo-rota.js`; `node robo-rota.js <mercado> <vezes>`), parecido com o da seção 3.16: entrega, tira itens grandes do sol, junta o que os pedidos e a meta pedem (ou qualquer par quando falta espaço) e colhe a linha que falta; sem ferramentas, selos nem Despensa; ignora o vento e as rodas. 200 partidas por fase, todos os mercados medidos com o mesmo robô:
+
+| Fase | Ver-o-Peso | Manaus | Salvador | Recife | Fortaleza |
+|---|---|---|---|---|---|
+| 1 | 100% | 100% | 100% | 100% | 100% |
+| 2 | 9% | 5% | 7% | 7% | 10% |
+| 3 | 98% | 99% | 100% | 98% | 98% |
+| 4 | 3% | 4% | 35% | 80% | 87% |
+| 5 | 0% | 2% | 1% | 2% | 1% |
+| 6 | 49% | 42% | 13% | 30% | 37% |
+| Chefe | 70% | 65% | 49% | 46% | 32% |
+
+Como nos outros mercados, o robô vai mal nas metas de criar item (fases 2 e 5). A fase 4 é fácil de propósito (tutorial da troca). Na primeira versão a troca contava também como pedido comum e o chefe saía com 97%; passou a contar só como troca, e o chefe ficou com 21 turnos e 8 pedidos + 2 trocas, um pouco mais difícil que o do Recife. Vigiar com jogadores: se o vento parece ajudar ou atrapalhar, se fica claro que só a fileira marcada sopra (menos no chefe) e se a troca é percebida como vantagem.
+
+**Diário:** 7 cartões novos (Mercado Central, Vento Aracati, Caju, Renda de bilro, Quinta do caranguejo, Jangadeiros, Regata de jangadas) e as curiosidades dos 15 ingredientes no Álbum, a validar com pesquisa e revisão local.
+
+**Arte e música:** itens 3D próprios (grade do Nano Banana, gerada pelo Gemini no Chrome), a casa do vento (pixel art em quadros, como a ciranda; espelhada para o vento que sopra à esquerda) e as jangadas do chefe (ilustração pintada, como o saveiro e o Galo). Prompts em `docs/arte/prompt-nano-banana-fortaleza.md`. A música é a do mercado 05 da Quitanda (baião com rabeca), em `versao-a-rota-das-feiras/musica/05.ogg`.
 
 ## 4. Versão B — Quitanda Zen (passatempo, foco em anúncios)
 

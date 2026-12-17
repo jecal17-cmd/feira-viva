@@ -277,6 +277,26 @@ button.pill{cursor:pointer}
 .cell.gira{animation:gira .38s ease-out}
 @keyframes gira{0%{transform:rotate(-30deg) scale(.7);opacity:.5}100%{transform:none;opacity:1}}
 .sub .tide.rodat{color:#C3502F}
+/* Fortaleza: faixa de vento (ladrilho de areia com rajadas; .vesq = sopra para a esquerda), troca do Seu Cícero */
+.cell.vento{box-shadow:inset 0 0 0 2px color-mix(in srgb,#3E9AA6 55%,transparent)}
+.cell.vento:not(.sun):not(.shade){background:var(--ob,none) center/var(--obz,100%) no-repeat,url(obstaculos/vento-1.webp) center/104% no-repeat,var(--hole)}
+.cell.vento.vesq:not(.sun):not(.shade){background-image:var(--ob,none),url(obstaculos/vento-1i.webp)}
+.cell.vento:not(.has):not(.crate):not(.sun):not(.shade){animation:vento 1.2s steps(1) infinite}
+.cell.vento.vesq:not(.has):not(.crate):not(.sun):not(.shade){animation-name:ventoi}
+@keyframes vento{0%{background-image:url(obstaculos/vento-1.webp)}50%{background-image:url(obstaculos/vento-2.webp)}}
+@keyframes ventoi{0%{background-image:url(obstaculos/vento-1i.webp)}50%{background-image:url(obstaculos/vento-2i.webp)}}
+.cell.has.vento:not(.sun):not(.shade){background:linear-gradient(color-mix(in srgb,var(--cell) 50%,transparent),color-mix(in srgb,var(--cell) 50%,transparent)),url(obstaculos/vento-1.webp) center/104% no-repeat,var(--hole)}
+.cell.has.vento.vesq:not(.sun):not(.shade){background-image:linear-gradient(color-mix(in srgb,var(--cell) 50%,transparent),color-mix(in srgb,var(--cell) 50%,transparent)),url(obstaculos/vento-1i.webp)}
+.cell.vento::after{content:"→";position:absolute;right:4%;top:0;font:800 calc(var(--cs)*.26)/1.2 var(--text);color:#2F7F8A;z-index:2;pointer-events:none;opacity:.8}
+.cell.vento.vesq::after{content:"←";right:auto;left:4%}
+.cell.vento.logo:not(.has):not(.crate):not(.sun):not(.shade){animation:logov .9s ease-in-out infinite}
+@keyframes logov{50%{box-shadow:inset 0 0 0 3px #3E9AA6}}
+.cell.sopra{animation:sopra .36s ease-out}.cell.sopra.vesq{animation-name:soprai}
+@keyframes sopra{0%{transform:translateX(-45%);opacity:.4}100%{transform:none;opacity:1}}
+@keyframes soprai{0%{transform:translateX(45%);opacity:.4}100%{transform:none;opacity:1}}
+.sub .tide.ventot{color:#2F7F8A}
+.order.troca{position:relative;border-color:#2F8A6B;background:color-mix(in srgb,#7FD1A8 16%,var(--panel));box-shadow:0 0 0 2px color-mix(in srgb,#7FD1A8 55%,transparent)}
+.order .ttl.trc{background:#2F8A6B}
 .order.flor{position:relative;border-color:#C33C7A;background:color-mix(in srgb,#F08DB6 14%,var(--panel));box-shadow:0 0 0 2px color-mix(in srgb,#F08DB6 50%,transparent)}
 .order .ttl.flr{background:#C33C7A}
 .order.flor .need{gap:5px;font-size:19px}
@@ -424,6 +444,10 @@ const SUN_HEAT=5, SUN_LV=3, SAVEIRO_EVERY=5, SAVEIRO_N=3, SAVEIRO_HP=2, DADA_BON
 // da Maria Flor (3 itens, um de cada vez, +FLOR_BONUS turno por item), Galo da Madrugada (a borda gira a cada GALO_EVERY)
 // e a Despensa do Selo Carne de Sol (DESP_N vagas fora do tabuleiro).
 const CIRANDA_EVERY=3, FLOR_BONUS=1, GALO_EVERY=5, DESP_N=2;
+// Fortaleza (seção 3.19): faixas de vento Aracati (a cada VENTO_EVERY turnos, os itens da fileira são soprados até encostar
+// em algo), troca do Seu Cícero (entrega 1 item e ele deixa no tabuleiro 1 item de outra linha, 1 nível acima, até TROCA_MAX)
+// e a Regata de jangadas do chefe (a cada JANGADA_EVERY turnos o vento sopra o tabuleiro inteiro, alternando o lado).
+const VENTO_EVERY=3, TROCA_MAX=4, JANGADA_EVERY=4;
 // Linhas do Ver-o-Peso (documento de design, seção 3.2): [emoji provisório, nome pt, nome en]
 const LINES={
  ac:{name:['Açaí','Açaí'],hue:285,it:[['🍇','Cacho de açaí','Açaí bunch'],['🫐','Fruto','Açaí berries'],['🥣','Polpa','Açaí pulp'],['🥤','Açaí batido','Blended açaí'],['🍧','Tigela de açaí com tapioca','Açaí bowl with tapioca']]},
@@ -440,7 +464,11 @@ const LINES={
  // Mercado de São José (Recife). Arte própria (grade em docs/arte/referencias/grade-rota-recife.jpg; prompts em docs/arte/prompt-nano-banana-recife.md).
  cs:{name:['Carne de sol','Carne de sol'],hue:0,it:[['🧂','Sal grosso','Coarse salt'],['🥩','Carne de sol','Carne de sol'],['🍢','Espetinho de carne de sol','Carne de sol skewer'],['🫛','Feijão-verde','Fresh green beans'],['🍛','Baião de dois','Baião de dois']]},
  qc:{name:['Queijo coalho','Queijo coalho'],hue:225,it:[['🥛','Leite','Milk'],['🧈','Manteiga de garrafa','Bottled butter'],['🧀','Queijo coalho','Queijo coalho'],['🧇','Requeijão','Requeijão'],['🍌','Cartola','Cartola']]},
- cn:{name:['Cana','Sugarcane'],hue:28,it:[['🥤','Caldo de cana','Sugarcane juice'],['🟫','Rapadura','Rapadura'],['🍯','Mel de engenho','Cane molasses'],['🟥','Goiabada','Guava paste'],['🍥','Bolo de rolo','Bolo de rolo']]}
+ cn:{name:['Cana','Sugarcane'],hue:28,it:[['🥤','Caldo de cana','Sugarcane juice'],['🟫','Rapadura','Rapadura'],['🍯','Mel de engenho','Cane molasses'],['🟥','Goiabada','Guava paste'],['🍥','Bolo de rolo','Bolo de rolo']]},
+ // Mercado Central de Fortaleza. Arte própria (grade em docs/arte/referencias/grade-rota-fortaleza.png; prompts em docs/arte/prompt-nano-banana-fortaleza.md).
+ cj:{name:['Caju','Cashew'],hue:15,it:[['🍎','Caju','Cashew apple'],['🥜','Castanha de caju','Raw cashew nuts'],['🥣','Castanha torrada','Roasted cashews'],['🍾','Cajuína','Cajuína'],['🍯','Doce de caju','Cashew apples in syrup']]},
+ cg:{name:['Caranguejo','Crab'],hue:205,it:[['🦀','Caranguejo-uçá','Mangrove crab'],['🦀','Caranguejo cozido','Boiled crab'],['🐚','Casquinha de caranguejo','Stuffed crab shell'],['🍲','Caldo de caranguejo','Crab broth'],['🍽️','Caranguejada','Crab feast']]},
+ mi:{name:['Milho','Corn'],hue:50,it:[['🌽','Espiga de milho','Ear of corn'],['🌾','Flocão','Corn flakes'],['🍰','Cuscuz','Cuscuz'],['🫔','Pamonha','Pamonha'],['🥣','Mungunzá','Mungunzá']]}
 };
 // Explicações curtas (só em inglês) dos nomes mantidos em português. Chave: linha + nível.
 const GLOSS={ac1:'berries of an Amazonian palm',pe5:'layered dish of shredded salted pirarucu and farofa',jt1:'Amazonian herb that makes your mouth tingle',jt2:'Amazonian herb that makes your mouth tingle',
@@ -451,7 +479,9 @@ const GLOSS={ac1:'berries of an Amazonian palm',pe5:'layered dish of shredded sa
  cm3:'creamy paste of bread, coconut milk, peanuts, dried shrimp and dendê',cm4:'shrimp in a creamy cassava and coconut purée',cm5:'shrimp stew with coconut milk and dendê oil, cooked in a clay pot',cc5:'chewy coconut candy',
  cs2:'salted beef dried in the shade and the wind',cs3:'carne de sol: salted, air-dried beef',cs5:'rice and green beans cooked together with cheese and carne de sol',
  qc2:'clarified butter sold in bottles in the Northeast',qc3:'firm, squeaky cheese that grills without melting',qc4:'firm cooked cheese from the backlands, golden and creamy',qc5:'fried banana topped with grilled cheese, sugar and cinnamon',
- cn2:'solid block of raw cane sugar',cn3:'thick molasses from the old sugar mills',cn5:'rolled cake with paper-thin layers and guava paste'};
+ cn2:'solid block of raw cane sugar',cn3:'thick molasses from the old sugar mills',cn5:'rolled cake with paper-thin layers and guava paste',
+ cj4:'clear, golden cashew-apple drink from Piauí and Ceará',cj5:'whole cashew apples slowly cooked in syrup',cg5:'a table full of boiled crabs, eaten with wooden mallets',
+ mi2:'coarse corn flakes for steaming cuscuz',mi3:'Northeastern steamed corn cake, eaten with butter',mi4:'sweet corn paste cooked inside the corn husk',mi5:'white hominy cooked in sweet milk with cinnamon (called canjica in the South)'};
 // Fases: 7 por mercado (6 normais + chefe), em sequência; m = mercado (índice em MARKETS). O índice global da fase é a
 // chave do progresso (S.best, S.cards, painel), então fases novas entram sempre no fim da lista.
 // goals: orders (entregar pedidos), make (criar item), clear (limpar obstáculos).
@@ -495,10 +525,20 @@ const PHASES=[
  {m:3,name:['Encomenda da Maria Flor','Maria Flor’s order'],turns:19,lines:['cs','qc','cn'],items:10,lv:[2,3],two:.2,crate:2,mold:0,flor:{every:4,lv:[1,3],first:1},goals:[{t:'flor',n:2},{t:'orders',n:4}],tut:'flor'},
  {m:3,name:['Duas rodas','Two circles'],turns:23,lines:['cs','qc','cn'],items:12,lv:[2,3],two:.2,crate:2,mold:0,ciranda:[{r:2,c:1,dir:1},{r:4,c:4,dir:-1}],goals:[{t:'make',l:'cn',lv:5,n:1}],tut:'rodas'},
  {m:3,name:['Frevo no mercado','Frevo at the market'],turns:25,lines:['cs','qc','cn'],items:12,lv:[2,4],two:.3,crate:5,mold:0,ciranda:[{r:3,c:2,dir:1}],sun:{w:2,x:0,step:4},flor:{every:6,lv:[2,4]},goals:[{t:'orders',n:7},{t:'clear',n:4}],tut:'carnesol'},
- {m:3,name:['Chefe: Galo da Madrugada','Boss: Galo da Madrugada'],turns:25,lines:['cs','qc','cn'],items:12,lv:[2,4],two:.3,crate:2,mold:0,ciranda:[{r:3,c:2,dir:1}],flor:{every:5,lv:[2,3]},goals:[{t:'orders',n:7},{t:'flor',n:1}],boss:'galo',tut:'galo'}
+ {m:3,name:['Chefe: Galo da Madrugada','Boss: Galo da Madrugada'],turns:25,lines:['cs','qc','cn'],items:12,lv:[2,4],two:.3,crate:2,mold:0,ciranda:[{r:3,c:2,dir:1}],flor:{every:5,lv:[2,3]},goals:[{t:'orders',n:7},{t:'flor',n:1}],boss:'galo',tut:'galo'},
+ // Mercado Central de Fortaleza: abre ao vencer o chefe do Recife. Linhas Caju, Caranguejo e Milho; selo Cajuína.
+ // vento: faixas de vento Aracati (fileira r; dir 1 = sopra para a direita, -1 = para a esquerda), a cada VENTO_EVERY turnos.
+ // troca: troca do Seu Cícero (1 item de nível lv[0] a lv[1]; chega every turnos depois da anterior; first = já começa com uma).
+ {m:4,name:['Bom dia, Fortaleza','Good morning, Fortaleza'],turns:16,lines:['cj','cg'],items:7,lv:[2,3],two:0,crate:2,mold:0,goals:[{t:'orders',n:5}],tut:'fortaleza'},
+ {m:4,name:['Vento Aracati','The Aracati wind'],turns:17,lines:['cj','cg'],items:8,lv:[2,3],two:.15,crate:2,mold:0,vento:[{r:3,dir:1}],goals:[{t:'make',l:'cg',lv:4,n:1}],tut:'vento'},
+ {m:4,name:['Chegou o milho','Here comes the corn'],turns:18,lines:['cj','cg','mi'],items:10,lv:[2,3],two:.2,crate:3,mold:0,vento:[{r:1,dir:1}],sun:{w:2,x:4,step:0},goals:[{t:'orders',n:6}],tut:'milho'},
+ {m:4,name:['Troca do Seu Cícero','Seu Cícero’s swap'],turns:16,lines:['cj','cg','mi'],items:9,lv:[2,3],two:.2,crate:2,mold:0,troca:{every:4,lv:[1,3],first:1},goals:[{t:'troca',n:2},{t:'orders',n:5}],tut:'troca'},
+ {m:4,name:['Ventania','Gale'],turns:23,lines:['cj','cg','mi'],items:12,lv:[2,3],two:.2,crate:2,mold:0,vento:[{r:1,dir:1},{r:5,dir:-1}],goals:[{t:'make',l:'mi',lv:5,n:1}],tut:'ventos'},
+ {m:4,name:['Sol na Beira-Mar','Sun on the Beira-Mar'],turns:23,lines:['cj','cg','mi'],items:12,lv:[2,4],two:.3,crate:5,mold:0,vento:[{r:3,dir:1}],sun:{w:2,x:0,step:4},troca:{every:6,lv:[2,4]},goals:[{t:'orders',n:7},{t:'clear',n:4}],tut:'cajuina'},
+ {m:4,name:['Chefe: Regata de jangadas','Boss: Jangada regatta'],turns:21,lines:['cj','cg','mi'],items:12,lv:[2,4],two:.3,crate:3,mold:0,sun:{w:2,x:2,step:4},troca:{every:5,lv:[2,3]},goals:[{t:'orders',n:8},{t:'troca',n:2}],boss:'jangada',tut:'jangada'}
 ];
-const OPEN_M=4;                                                     // mercados jogáveis neste teste: Ver-o-Peso, Manaus, Salvador e Recife
-const BOSS_IC={tide:'🌊',rios:'🌊',saveiro:'⛵',galo:'🐓'}, bossIc=c=>BOSS_IC[c.boss]||'🌊';
+const OPEN_M=5;                                                     // mercados jogáveis neste teste: Ver-o-Peso, Manaus, Salvador, Recife e Fortaleza
+const BOSS_IC={tide:'🌊',rios:'🌊',saveiro:'⛵',galo:'🐓',jangada:'🌬️'}, bossIc=c=>BOSS_IC[c.boss]||'🌊';
 const SEAL_TUT=PHASES.findIndex(c=>c.tut==='seal');
 const mOf=i=>PHASES[i].m||0, phasesOf=m=>PHASES.map((_,i)=>i).filter(i=>mOf(i)===m), firstOf=m=>phasesOf(m)[0], bossOf=m=>phasesOf(m).find(i=>PHASES[i].boss);
 const mLines=m=>[...new Set(phasesOf(m).flatMap(i=>PHASES[i].lines))];
@@ -547,7 +587,21 @@ const TUT={
  carnesol:['🥩',['Selo Carne de Sol','Carne de Sol Seal'],['Entregue 3 itens de nível 5 de cada linha do Recife no espaço <b>🏅 Selo</b> e vença o chefe para ganhar o Selo <b>Carne de Sol</b>: uma <b>Despensa</b> com 2 vagas fora do tabuleiro, onde nada mexe nos seus itens.',
    'Deliver 3 level 5 items of each Recife line to the <b>🏅 Seal</b> slot and beat the boss to earn the <b>Carne de Sol</b> Seal: a <b>Pantry</b> with 2 spaces off the board, where nothing can touch your items.']],
  galo:['🐓',['Chefe: Galo da Madrugada','Boss: Galo da Madrugada'],['É sábado de Carnaval e o Galo da Madrugada, o maior bloco do mundo, passa pelo mercado! A cada 5 turnos o <b>bloco</b> dá a volta no tabuleiro: <b>todas as casas da borda giram 1 casa</b> no sentido horário. A roda de ciranda do meio continua girando.',
-   'It’s Carnival Saturday and the Galo da Madrugada, the world’s biggest street parade, comes through the market! Every 5 turns the <b>parade</b> goes around the board: <b>all edge spaces shift by 1</b> clockwise. The ciranda circle in the middle keeps turning.']]
+   'It’s Carnival Saturday and the Galo da Madrugada, the world’s biggest street parade, comes through the market! Every 5 turns the <b>parade</b> goes around the board: <b>all edge spaces shift by 1</b> clockwise. The ciranda circle in the middle keeps turning.']],
+ fortaleza:['⛵',['Mercado Central de Fortaleza','Mercado Central de Fortaleza'],['Bem-vindo a Fortaleza! As linhas aqui são <b>Caju</b>, <b>Caranguejo</b> e, a partir da fase 3, <b>Milho</b>. No Ceará venta muito: o vento Aracati vai empurrar os seus itens, e o Seu Cícero vai aparecer propondo trocas.',
+   'Welcome to Fortaleza! The item lines here are <b>Cashew</b>, <b>Crab</b> and, from level 3, <b>Corn</b>. Ceará is a windy place: the Aracati wind will push your items around, and Seu Cícero will show up offering swaps.']],
+ vento:['🌬️',['Vento Aracati','The Aracati wind'],['As casas com <b>rajadas de vento</b> formam uma faixa. A cada 3 turnos, o vento sopra na direção da seta e <b>empurra os itens dessa fileira até encostarem</b> em outro item, num caixote ou na beira do tabuleiro. Use o vento a seu favor: ele junta itens iguais lado a lado.',
+   'Spaces with <b>gusts of wind</b> make up a strip. Every 3 turns, the wind blows the arrow’s way and <b>pushes the items in that row until they bump into</b> another item, a crate or the edge of the board. Use it to your advantage: it brings matching items side by side.']],
+ milho:['🌽',['Chegou o milho','Here comes the corn'],['O <b>Milho</b> entra no mercado: espiga, flocão, cuscuz, pamonha e mungunzá, a comida das festas juninas do Nordeste. O sol forte também está de volta: cuidado com os itens grandes nas casas ☀️.',
+   'Corn arrives at the market: corn on the cob, corn flakes, cuscuz, pamonha and mungunzá, the food of the Northeast’s June festivals. The strong sun is back too: watch your big items on the ☀️ spaces.']],
+ troca:['🔁',['Troca do Seu Cícero','Seu Cícero’s swap'],['O feirante Seu Cícero gosta de uma troca: ele pede <b>1 item</b> e, em troca, deixa no tabuleiro <b>1 item de outra linha, um nível acima</b> (até o nível 4), e ainda paga moedas em dobro. Ele não tem pressa; depois de uma troca, volta alguns turnos mais tarde.',
+   'Seu Cícero, the fruit seller, loves a swap: he asks for <b>1 item</b> and, in return, leaves <b>1 item from another line, one level higher</b> (up to level 4) on the board, and pays double coins too. He’s in no hurry; after a swap he comes back a few turns later.']],
+ ventos:['💨',['Ventania','Gale'],['Agora são <b>duas faixas de vento</b>, e uma sopra para o lado contrário da outra (veja as setas). As duas sopram juntas a cada 3 turnos.',
+   'Now there are <b>two wind strips</b>, and one blows the opposite way (check the arrows). Both blow together every 3 turns.']],
+ cajuina:['🍹',['Selo Cajuína','Cajuína Seal'],['Entregue 3 itens de nível 5 de cada linha de Fortaleza no espaço <b>🏅 Selo</b> e vença o chefe para ganhar o Selo <b>Cajuína</b>: no começo de cada fase, o <b>primeiro obstáculo</b> do tabuleiro some (o caixote abre e deixa o item).',
+   'Deliver 3 level 5 items of each Fortaleza line to the <b>🏅 Seal</b> slot and beat the boss to earn the <b>Cajuína</b> Seal: at the start of every level, the <b>first obstacle</b> on the board disappears (the crate opens and leaves its item).']],
+ jangada:['🌬️',['Chefe: Regata de jangadas','Boss: Jangada regatta'],['É dia de regata na praia do Mucuripe! A cada 4 turnos as jangadas passam e <b>o vento sopra o tabuleiro inteiro</b>: todos os itens deslizam até encostar em algo. A direção <b>alterna</b>: primeiro para a direita, depois para a esquerda. O contador mostra para onde vai a próxima rajada.',
+   'It’s regatta day on Mucuripe beach! Every 4 turns the jangadas sail by and <b>the wind blows across the whole board</b>: every item slides until it bumps into something. The direction <b>alternates</b>: first right, then left. The counter shows where the next gust goes.']]
 };
 // Diário de Viagem: um cartão por fase. Textos a validar com pesquisa e revisão local antes de publicar.
 const CARDS=[
@@ -665,7 +719,36 @@ const CARDS=[
  {mk:3,em:'🐓',t:['Galo da Madrugada','Galo da Madrugada'],p:['Recife (PE)','Recife, Pernambuco'],
   f:['Bloco que toma o centro do Recife no sábado de Carnaval, ao som de frevo.','A street parade that takes over central Recife on Carnival Saturday, to the sound of frevo.'],
   m:['Fundado em 1978, entrou para o Guinness como o maior bloco de Carnaval do mundo. Todo ano, um galo gigante é montado numa ponte sobre o rio Capibaribe para receber os foliões.',
-   'Founded in 1978, it entered the Guinness book as the world’s largest Carnival parade. Every year a giant rooster is set up on a bridge over the Capibaribe river to welcome the revelers.']}
+   'Founded in 1978, it entered the Guinness book as the world’s largest Carnival parade. Every year a giant rooster is set up on a bridge over the Capibaribe river to welcome the revelers.']},
+ // Mercado Central de Fortaleza. Textos a validar com pesquisa e revisão local antes de publicar.
+ {mk:4,em:'⛵',t:['Mercado Central','Mercado Central'],p:['Fortaleza (CE)','Fortaleza, Ceará'],
+  f:['Prédio de vários andares no centro de Fortaleza, ao lado da Catedral, com centenas de boxes.','A multi-storey building in central Fortaleza, next to the Cathedral, with hundreds of stalls.'],
+  m:['É o lugar de comprar redes, rendas, castanha de caju, cachaça, rapadura e doces do sertão. Os corredores sobem em rampas, e de cada andar se vê o movimento dos outros.',
+   'It’s the place to buy hammocks, lace, cashew nuts, cachaça, rapadura and sweets from the backlands. The aisles climb in ramps, and from each floor you can watch the bustle on the others.']},
+ {mk:4,em:'🌬️',t:['Vento Aracati','The Aracati wind'],p:['Litoral e sertão do Ceará','Ceará’s coast and backlands'],
+  f:['Vento que sopra do mar para o interior no fim da tarde, refrescando o sertão.','A wind that blows from the sea inland in the late afternoon, cooling the backlands.'],
+  m:['Leva o nome da cidade de Aracati, na foz do rio Jaguaribe, por onde entra no continente. O vento constante do litoral cearense move jangadas, kitesurfes e muitas usinas eólicas.',
+   'It is named after the town of Aracati, at the mouth of the Jaguaribe river, where it comes ashore. The steady wind of Ceará’s coast drives jangadas, kitesurfers and many wind farms.']},
+ {mk:4,em:'🍎',t:['Caju','Cashew'],p:['Ceará','Ceará'],
+  f:['O que parece a fruta é o pedúnculo; a fruta de verdade é a castanha, pendurada embaixo.','What looks like the fruit is actually the stem; the true fruit is the nut hanging below it.'],
+  m:['O cajueiro é nativo do Nordeste brasileiro. Do pedúnculo saem suco, doce e cajuína; a castanha precisa ser torrada antes de comer. O Ceará é um dos maiores produtores de castanha de caju do Brasil.',
+   'The cashew tree is native to Brazil’s Northeast. The stem gives juice, sweets and cajuína; the nut must be roasted before eating. Ceará is one of Brazil’s largest cashew nut producers.']},
+ {mk:4,em:'🧶',t:['Renda de bilro','Bobbin lace'],p:['Litoral do Ceará','Ceará’s coast'],
+  f:['Renda feita sobre uma almofada, trançando fios presos a dezenas de bilros de madeira.','Lace made on a cushion by braiding threads wound on dozens of wooden bobbins.'],
+  m:['O desenho fica num papelão furado e preso com alfinetes; o barulhinho dos bilros batendo é a trilha sonora das rendeiras. Em comunidades como a Prainha, em Aquiraz, o saber passa de geração em geração.',
+   'The pattern is pricked on a card and held with pins; the clicking of the bobbins is the lacemakers’ soundtrack. In communities such as Prainha, in Aquiraz, the craft passes from generation to generation.']},
+ {mk:4,em:'🦀',t:['Quinta do caranguejo','Crab Thursday'],p:['Praia do Futuro, Fortaleza (CE)','Praia do Futuro, Fortaleza'],
+  f:['Em Fortaleza, quinta-feira é dia de comer caranguejo nas barracas de praia.','In Fortaleza, Thursday is crab night at the beach shacks.'],
+  m:['O caranguejo-uçá vem dos manguezais e chega à mesa cozido, inteiro, com um martelinho de madeira para quebrar as patas. A conversa vai longe, e o caldo de caranguejo abre a noite.',
+   'The mangrove crab comes from the mangroves and reaches the table whole and boiled, with a little wooden mallet to crack the claws. The chatter goes on for hours, and a crab broth starts the night.']},
+ {mk:4,em:'⛵',t:['Jangadeiros','Jangada fishermen'],p:['Mucuripe, Fortaleza (CE)','Mucuripe, Fortaleza'],
+  f:['A jangada é uma embarcação a vela, de madeira, usada há séculos pelos pescadores do Ceará.','The jangada is a wooden sailing raft used for centuries by Ceará’s fishermen.'],
+  m:['Em 1881, o jangadeiro Francisco José do Nascimento, o Dragão do Mar, liderou a greve dos jangadeiros que se recusaram a levar pessoas escravizadas aos navios. O Ceará aboliu a escravidão em 1884, quatro anos antes do resto do Brasil.',
+   'In 1881, jangada fisherman Francisco José do Nascimento, the “Sea Dragon”, led a strike of jangadeiros who refused to ferry enslaved people to the ships. Ceará abolished slavery in 1884, four years before the rest of Brazil.']},
+ {mk:4,em:'🌬️',t:['Regata de jangadas','Jangada regatta'],p:['Litoral do Ceará','Ceará’s coast'],
+  f:['Corrida de jangadas a vela, com as velas brancas enchendo o horizonte.','A race of sailing jangadas, their white sails filling the horizon.'],
+  m:['Em várias praias do Ceará, as colônias de pescadores organizam regatas que viram festa na areia. O jangadeiro lê o vento e as ondas para ganhar velocidade, o mesmo saber que usa para voltar do mar com o peixe.',
+   'On many of Ceará’s beaches, fishing communities hold regattas that turn into a party on the sand. The fisherman reads the wind and the waves to gain speed, the same skill he uses to get home from the sea with the catch.']}
 ];
 // Cada cartão pertence a uma fase (ph = índice em PHASES). Os do Ver-o-Peso e de Manaus seguem a posição na lista; os
 // demais mercados seguem a ordem das suas fases (as do evento ficam no meio de PHASES e não têm cartão).
@@ -674,7 +757,7 @@ const cardOf=i=>CARDS.find(c=>c.ph===i);
 // Selos de Domínio (seção 3.5). Neste teste só o do Ver-o-Peso pode ser conquistado.
 const SELOS=[['🍇',['Força do Açaí','Açaí Power'],['+3 turnos em toda fase','+3 turns on every level']],['🥤',['Guaraná','Guaraná'],['a cada 10 fusões, +1 turno','+1 turn every 10 merges']],
  ['🌴',['Dendê','Dendê'],['a 1ª fusão de cada fase sobe +1 nível extra','the first merge of each level jumps 1 extra level']],['🥩',['Carne de Sol','Carne de Sol'],['despensa com 2 vagas fora do tabuleiro','a pantry with 2 spaces off the board']],
- ['🍹',['Cajuína','Cajuína'],['ignora o 1º obstáculo de cada fase','ignores the first obstacle of each level']],['🍜',['Sobá','Sobá'],['pedidos ganham +50% de prazo','orders get 50% more time']],
+ ['🍹',['Cajuína','Cajuína'],['o 1º obstáculo de cada fase some no começo','the first obstacle of each level is gone from the start']],['🍜',['Sobá','Sobá'],['pedidos ganham +50% de prazo','orders get 50% more time']],
  ['🥪',['Mortadela','Mortadella'],['25% de chance de item nível 2 grátis ao entregar','25% chance of a free level 2 item when delivering']],['🧀',['Queijo Minas','Queijo Minas'],['1 Caldeirão grátis por fase','1 free Cauldron per level']],
  ['🪗',['Forró','Forró'],['3 fusões seguidas sem colher devolvem 1 turno','3 merges in a row without picking give back 1 turn']],['🧉',['Chimarrão','Chimarrão'],['obstáculos congelados por 2 turnos no início','obstacles frozen for the first 2 turns']],
  ['🦪',['Pérola','Pearl'],['5% de chance de a fusão sair +1 nível','5% chance a merge goes up an extra level']],['🌰',['Pinhão','Pinhão'],['pedidos exigem 1 item a menos (mínimo 1)','orders need 1 item less (minimum 1)']]];
@@ -750,7 +833,23 @@ const INFO={
  cn2:['O caldo de cana fervido até endurecer vira tijolos de açúcar bruto. A rapadura era a energia de viajantes e vaqueiros do sertão.','Cane juice boiled until it hardens becomes bricks of raw sugar. Rapadura was the energy food of travelers and cowhands in the backlands.'],
  cn3:['Melaço grosso e escuro, cozido do caldo de cana nos engenhos. Come-se com queijo coalho, cuscuz e farinha.','Thick, dark molasses, cooked from cane juice at the sugar mills. It’s eaten with queijo coalho, cuscuz and cassava flour.'],
  cn4:['Goiaba cozida com açúcar até dar ponto de corte. Com queijo vira Romeu e Julieta; em Pernambuco, é o recheio do bolo de rolo.','Guava cooked with sugar until firm enough to slice. With cheese it becomes “Romeo and Juliet”; in Pernambuco it fills the bolo de rolo.'],
- cn5:['A massa é assada em folhas finíssimas, passada na goiabada e enrolada: quanto mais voltas e mais finas, melhor o bolo.','The batter is baked in paper-thin sheets, spread with guava paste and rolled up: the more and thinner the layers, the better the cake.']
+ cn5:['A massa é assada em folhas finíssimas, passada na goiabada e enrolada: quanto mais voltas e mais finas, melhor o bolo.','The batter is baked in paper-thin sheets, spread with guava paste and rolled up: the more and thinner the layers, the better the cake.'],
+ // Mercado Central de Fortaleza. Textos a validar com pesquisa e revisão local.
+ cj1:['O caju é o pedúnculo, a parte carnuda e suculenta; a castanha pendurada embaixo é a fruta de verdade. Na safra, de setembro a dezembro, o cheiro toma conta das feiras do Ceará.','The cashew apple is the stem, the juicy, fleshy part; the nut hanging below is the true fruit. In season, from September to December, its smell fills Ceará’s markets.'],
+ cj2:['A castanha crua tem uma casca com um óleo que queima a pele, por isso nunca se come assim. Ela é torrada ou cozida antes de ser quebrada.','The raw nut has a shell with an oil that burns the skin, so it’s never eaten raw. It is roasted or steamed before being cracked open.'],
+ cj3:['Depois de torrada e descascada, a castanha vira petisco de praia, vendida em saquinhos e latas. No Mercado Central de Fortaleza, há bancas só de castanha, com sal, com mel ou caramelizada.','Once roasted and shelled, the nut becomes a beach snack, sold in little bags and tins. At Fortaleza’s Mercado Central, some stalls sell nothing but cashews: salted, with honey or caramelized.'],
+ cj4:['A cajuína é o suco de caju clarificado e cozido na própria garrafa até ficar dourado e transparente, sem álcool. A produção tradicional do Piauí é patrimônio cultural do Brasil.','Cajuína is cashew juice that is clarified and cooked in the bottle until it turns clear and golden, with no alcohol. Its traditional production in Piauí is part of Brazil’s cultural heritage.'],
+ cj5:['O caju inteiro, furado com garfo e cozido devagar na calda de açúcar, fica escuro, macio e brilhante. É doce de pote, guardado para servir às visitas.','Whole cashew apples, pricked with a fork and cooked slowly in sugar syrup, turn dark, soft and glossy. It’s a jar sweet, kept for serving guests.'],
+ cg1:['O caranguejo-uçá vive nos manguezais, em tocas na lama. Na época de reprodução, a andada, a pesca é proibida para proteger a espécie.','The mangrove crab lives in burrows in the mud of the mangroves. During its breeding run, the andada, catching it is banned to protect the species.'],
+ cg2:['Cozido inteiro em água com sal, coentro e cebola, o caranguejo fica vermelho-alaranjado. Na mesa, vem com um martelinho de madeira para quebrar as patas.','Boiled whole in water with salt, cilantro and onion, the crab turns orange-red. It comes to the table with a little wooden mallet to crack the claws.'],
+ cg3:['A carne desfiada é refogada com temperos, volta para a casca e vai ao forno com farinha de rosca. É entrada certa nas barracas da Praia do Futuro.','The shredded meat is sautéed with seasoning, put back in the shell and baked with breadcrumbs. It’s a classic starter at the Praia do Futuro beach shacks.'],
+ cg4:['O caldo de caranguejo, grosso e temperado, é servido em copinho ou cumbuca para abrir o apetite antes da caranguejada.','Thick, well-seasoned crab broth is served in a small cup or bowl to whet the appetite before the crab feast.'],
+ cg5:['Na quinta-feira, Fortaleza come caranguejo: a mesa enche de caranguejos cozidos, limão, molho e martelinhos, e a conversa vai até tarde.','On Thursdays, Fortaleza eats crab: the table fills with boiled crabs, lime, sauce and little mallets, and the chatter goes on late.'],
+ mi1:['O milho verde é colhido em junho, na época das festas de São João. No sertão, a colheita depende das chuvas do começo do ano.','Green corn is harvested in June, in time for the São João festivals. In the backlands, the harvest depends on the rains early in the year.'],
+ mi2:['O flocão é o milho seco moído em flocos grossos. Molhado com água e sal, vai para o cuscuzeiro, uma panela com fundo furado que cozinha no vapor.','Flocão is dried corn ground into coarse flakes. Moistened with water and salt, it goes into the cuscuzeiro, a pot with a holed bottom that steams it.'],
+ mi3:['O cuscuz nordestino sai do cuscuzeiro em forma de cúpula e é comido no café da manhã com manteiga, ovo, queijo coalho ou carne de sol.','Northeastern cuscuz comes out of the steamer as a dome and is eaten for breakfast with butter, egg, queijo coalho or carne de sol.'],
+ mi4:['A massa de milho verde ralado é cozida dentro da própria palha, amarrada com tiras da folha. Pode ser doce ou salgada, com queijo.','A paste of grated green corn is cooked inside the husk itself, tied with strips of leaf. It can be sweet or savory, with cheese.'],
+ mi5:['No Nordeste, mungunzá é o milho branco cozido no leite com açúcar, coco e canela. No Sul e no Sudeste, o mesmo doce se chama canjica.','In the Northeast, mungunzá is white hominy cooked in milk with sugar, coconut and cinnamon. In the South and Southeast, the same sweet is called canjica.']
 };
 // Clientes (aba do Álbum): mercado de origem (índice de MARKETS, -1 = viaja com você), ocupação e frase. Mesmos personagens da Quitanda.
 const QUEM={
@@ -823,7 +922,7 @@ const TOOLS={hammer:['🔨',['Martelo','Hammer'],['remove um item ou obstáculo'
 // Ferramentas que aparecem: o Toldo só depois de Salvador aberto (no mercado) e só nas fases com sol (na fase).
 const toolShow=(k,c)=>k!=='toldo'||(c?!!c.sun:mOpen(2)||(S.tools.toldo||0)>0);
 const toolEm=k=>k==='toldo'?'<img class="ii" src="itens/toldo.webp" alt="" draggable="false">':TOOLS[k][0];
-const MAX_CONT=2, ORDER_COIN=2; const orderPay=o=>o.items.reduce((a,x)=>a+ORDER_COIN*x.n,0)*(o.dada||o.flor?2:1);                       // continuações por fase ao ficar sem turnos; moedas por nível de item entregue
+const MAX_CONT=2, ORDER_COIN=2; const orderPay=o=>o.items.reduce((a,x)=>a+ORDER_COIN*x.n,0)*(o.dada||o.flor||o.troca?2:1);                       // continuações por fase ao ficar sem turnos; moedas por nível de item entregue
 // Loja: compras com dinheiro real (simuladas neste protótipo), de US$ 0,50 a US$ 9,99. Selos e cartões nunca são vendidos.
 // UNIT é o valor de referência de cada coisa comprada avulsa; serve para calcular a economia dos kits.
 const UNIT={coins:.5/150,hammer:.33,pot:.33,turns:.5};
@@ -851,7 +950,7 @@ const tileHtml=(f,cls='')=>`<span class="mtile${cls?' '+cls:''}" aria-hidden="tr
 const item=(l,n)=>{ const x=LINES[l].it[n-1]; return [ie(l,n),LANG==='en'?x[2]:x[1]]; };
 const lname=l=>tx(LINES[l].name);
 // Nome curto da linha para os cestos (no celular pequeno "Carne de sol" virava "Carne ..."); o nome inteiro fica no rótulo de acessibilidade.
-const CURTO={jt:['Jambu','Jambu'],pr:['Peixes','Fish'],ff:['Fradinho','Peas'],cs:['Carne','Carne'],qc:['Queijo','Queijo'],cn:['Cana','Cane']};
+const CURTO={jt:['Jambu','Jambu'],pr:['Peixes','Fish'],ff:['Fradinho','Peas'],cs:['Carne','Carne'],qc:['Queijo','Queijo'],cn:['Cana','Cane'],cg:['Carang.','Crab']};
 const lcurto=l=>tx(CURTO[l]||LINES[l].name);
 const gloss=(l,n)=>LANG==='en'?GLOSS[l+n]:null;
 const lc=l=>`hsl(${LINES[l].hue} 55% 46%)`;
@@ -1091,7 +1190,7 @@ function setLang(l){ LANG=l; S.opts.lang=l; applyLang(); render(); }
 
 /* ===================== FASE ===================== */
 function newOrder(){
-  const c=P.cfg, f=pick(FACES.filter(x=>!(c.dada&&x[0]==='dada')&&!((c.flor||c.m===3)&&x[0]==='flor'))), o={id:P.nextId++,face:f[0],who:f[1],items:[]}, k=Math.random()<c.two?2:1;
+  const c=P.cfg, f=pick(FACES.filter(x=>!(c.dada&&x[0]==='dada')&&!((c.flor||c.m===3)&&x[0]==='flor')&&!((c.troca||c.m===4)&&x[0]==='cicero'))), o={id:P.nextId++,face:f[0],who:f[1],items:[]}, k=Math.random()<c.two?2:1;
   if(S.met&&!S.met[f[0]]) S.met[f[0]]=1;   // o cliente entra no Álbum (aba Clientes)
   for(let j=0;j<k;j++) o.items.push({l:pick(c.lines),n:rint(c.lv[0],c.lv[1]),done:false});
   return o;
@@ -1111,18 +1210,31 @@ function addFlor(){ // ocupa o lugar do pedido comum com menos itens já entregu
   const dn=o=>o.items.filter(x=>x.done).length, k=P.orders.reduce((b,o,j)=>o.dada?b:b<0||dn(o)<dn(P.orders[b])?j:b,-1);
   if(k>=0) P.orders[k]=newFlor(); }
 const florNow=o=>o.items.find(x=>!x.done);                            // o item que a Maria Flor quer agora
+// Troca do Seu Cícero (Fortaleza): pede 1 item; ao receber, deixa numa casa livre 1 item de outra linha, 1 nível acima
+// (até TROCA_MAX), e paga moedas em dobro. Sem prazo; a próxima chega every turnos depois da anterior.
+function newTroca(){ const d=P.cfg.troca; return {id:P.nextId++,face:'cicero',who:'Seu Cícero',troca:true,items:[{l:pick(P.cfg.lines),n:rint(d.lv[0],d.lv[1]),done:false}]}; }
+function addTroca(){ // ocupa o lugar do pedido comum com menos itens já entregues
+  const dn=o=>o.items.filter(x=>x.done).length, k=P.orders.reduce((b,o,j)=>o.dada||o.flor?b:b<0||dn(o)<dn(P.orders[b])?j:b,-1);
+  if(k>=0) P.orders[k]=newTroca(); }
+function pagaTroca(it){ const ls=P.cfg.lines.filter(l=>l!==it.l), l=pick(ls.length?ls:P.cfg.lines), n=Math.min(TROCA_MAX,it.n+1), e=[];
+  P.board.forEach((x,k)=>{ if(free(k)) e.push(k); });
+  if(e.length){ const k=pick(e); P.board[k]={l,n}; popAt=k; return item(l,n)[1]; }
+  P.turns++; return null; }
 function startPhase(i){
   const c=PHASES[i], b=Array(COLS*ROWS).fill(null), free=()=>{ const e=[]; b.forEach((x,k)=>{ if(!x) e.push(k); }); return e; };
   for(let k=0;k<c.crate;k++) b[pick(free())]={o:'crate',u:{l:pick(c.lines),n:Math.random()<.7?1:2}};   // o caixote guarda um item embaixo
   for(let k=0;k<(c.engr||0);k++) b[pick(free())]=engr(c,2);
   for(let k=0;k<c.mold;k++){ const e=free().filter(x=>x<COLS*(ROWS-1)&&(c.boss!=='rios'||(x%COLS&&x%COLS<COLS-1))); b[pick(e)]={o:'mold'}; }
   for(let k=0;k<c.items;k++) b[pick(free())]={l:pick(c.lines),n:Math.random()<.65?1:2};
-  const seal=sealOn(0), guar=sealOn(1), dende=sealOn(2), carne=sealOn(3); if(!c.ev) curM=mOf(i);
-  P={i,cfg:c,board:b,turns:c.turns+(seal?3:0),seal,guar,dende,dendeOk:false,carne,desp:carne?Array(DESP_N).fill(null):null,florAt:c.flor&&!c.flor.first?c.flor.every:0,girou:null,evOk:!!(c.ev&&evAtivo()),merges:0,used:0,goals:c.goals.map(g=>({...g,p:0})),orders:[],nextId:1,tide:0,shade:[],toolsUsed:0,cont:0,earned:0,armed:null,over:null};
+  const seal=sealOn(0), guar=sealOn(1), dende=sealOn(2), carne=sealOn(3), cajuina=sealOn(4); if(!c.ev) curM=mOf(i);
+  P={i,cfg:c,board:b,turns:c.turns+(seal?3:0),seal,guar,dende,dendeOk:false,carne,desp:carne?Array(DESP_N).fill(null):null,florAt:c.flor&&!c.flor.first?c.flor.every:0,cajuina,trocaAt:c.troca&&!c.troca.first?c.troca.every:0,soprou:null,girou:null,evOk:!!(c.ev&&evAtivo()),merges:0,used:0,goals:c.goals.map(g=>({...g,p:0})),orders:[],nextId:1,tide:0,shade:[],toolsUsed:0,cont:0,earned:0,armed:null,over:null};
   if(evDiaEsp('12-25')){ P.turns+=3; setTimeout(()=>toast(tr('🎄 Feliz Natal: +3 turnos hoje!','🎄 Merry Christmas: +3 turns today!')),400); }
   while(P.orders.length<3) P.orders.push(newOrder());
   if(c.dada&&c.dada.first) addDada();
   if(c.flor&&c.flor.first) addFlor();
+  if(c.troca&&c.troca.first) addTroca();
+  if(cajuina){ const k=b.findIndex(x=>x&&x.o);                         // Selo Cajuína: o 1º obstáculo do tabuleiro some
+    if(k>=0){ const x=b[k]; b[k]=x.u?{...x.u}:null; setTimeout(()=>toast(tr('🍹 Selo Cajuína: um obstáculo a menos','🍹 Cajuína Seal: one obstacle fewer')),400); } }
   if(c.tut==='solanda'&&!S.seen.solanda) S.tools.toldo=(S.tools.toldo||0)+2;          // presente do tutorial do Toldo
   phStat(i).tries++; save(); sel=null; dsel=null; screen='game'; Musica.ligar();
   if(!quiet&&c.tut&&!S.seen[c.tut]){ S.seen[c.tut]=1; const T=TUT[c.tut]; render(); modal(`<div class="big">${T[0]}</div><h2>${tx(T[1])}</h2><p>${tx(T[2])}</p><button class="btn" data-act="mclose">${tr('Entendi','Got it')}</button>`); return; }
@@ -1169,7 +1281,7 @@ function spawn(l){
   if(P.used%MOLD_EVERY===0){ const c=[]; P.board.forEach((x,k)=>{ if(x&&x.o==='mold') for(const j of nbrs(k)){ const y=P.board[j]; if(isItem(y)&&!y.m&&!c.includes(j)) c.push(j); } });
     if(c.length){ P.board[pick(c)].m=true; toast(tr('Um item ficou mofado 🦠','An item got moldy 🦠')); } }
   if(waterBoss(P.cfg)){ if(P.tide>0) P.tide--; else if(P.used%TIDE_EVERY===0){ P.tide=TIDE_LEN; toast(P.cfg.boss==='rios'?tr('Os rios subiram nas pontas! 🌊','The rivers rose at the edges! 🌊'):tr('A maré subiu! 🌊','The tide is in! 🌊')); } }
-  salvadorTick(); recifeTick();
+  salvadorTick(); recifeTick(); fortalezaTick();
   sel=null; dsel=null; checkEnd();
 }
 // Um turno em Salvador: o sol anda e esquenta, a Dona Dadá espera (ou chega) e o saveiro descarrega.
@@ -1199,6 +1311,24 @@ function recifeTick(){
   if(c.boss==='galo'&&P.used%GALO_EVERY===0){ girar(BORDA,1); obsQ.push({t:'galo',d:0}); toast(tr('🐓 O Galo da Madrugada passou: a borda girou!','🐓 The Galo da Madrugada went by: the edge turned!')); }
   if(c.flor&&!P.orders.some(o=>o.flor)&&P.used>=P.florAt){ addFlor(); toast(tr('🧵 A Maria Flor chegou com uma encomenda!','🧵 Maria Flor is here with an order!')); }
 }
+// Fortaleza: o vento Aracati sopra as fileiras marcadas; na Regata de jangadas, sopra o tabuleiro inteiro (alternando o lado).
+// Cada item da fileira desliza na direção do vento até encostar noutro item, num obstáculo ou na beira (o calor do sol vai junto).
+function soprar(r,dir){ const cs=[]; for(let c=0;c<COLS;c++) cs.push(r*COLS+c); if(dir>0) cs.reverse();   // cs[0] = ponta para onde o vento vai
+  let alvo=-1, mov=[];
+  cs.forEach((k,j)=>{ const x=P.board[k];
+    if(!x){ if(alvo<0) alvo=j; return; }
+    if(!isItem(x)||flooded(k)){ alvo=-1; return; }                      // obstáculo segura o vento
+    if(alvo>=0){ P.board[cs[alvo]]=x; P.board[k]=null; mov.push(cs[alvo]); alvo++; } });
+  return mov; }
+const jangadaDir=()=>Math.floor(P.used/JANGADA_EVERY)%2?1:-1;            // na rajada da volta n (1, 2, ...): ímpar → direita
+function fortalezaTick(){
+  const c=P.cfg; let mov=[], lado=0;
+  if(c.vento&&P.used%VENTO_EVERY===0){ c.vento.forEach(o=>{ mov=mov.concat(soprar(o.r,o.dir||1)); }); toast(tr('🌬️ O vento Aracati soprou','🌬️ The Aracati wind blew')); lado=c.vento[0].dir||1; }
+  if(c.boss==='jangada'&&P.used%JANGADA_EVERY===0){ const d=jangadaDir(); for(let r=0;r<ROWS;r++) mov=mov.concat(soprar(r,d)); lado=d; obsQ.push({t:'jangada',dir:d,d:0});
+    toast(d>0?tr('🌬️ As jangadas passaram: o vento soprou tudo para a direita!','🌬️ The jangadas sailed by: the wind blew everything right!'):tr('🌬️ As jangadas voltaram: o vento soprou tudo para a esquerda!','🌬️ The jangadas sailed back: the wind blew everything left!')); }
+  if(mov.length) P.soprou={cells:mov,dir:lado};
+  if(c.troca&&!P.orders.some(o=>o.troca)&&P.used>=P.trocaAt){ addTroca(); toast(tr('🔁 O Seu Cícero chegou propondo uma troca!','🔁 Seu Cícero is here with a swap!')); }
+}
 const matches=(o,it)=>{ if(o.flor){ const x=florNow(o); return x&&x.l===it.l&&x.n===it.n?x:undefined; } return o.items.find(x=>!x.done&&x.l===it.l&&x.n===it.n); };
 // Despensa (Selo Carne de Sol): vagas fora do tabuleiro. Posições da despensa são 'd0', 'd1'; as do tabuleiro, números.
 const atP=i=>typeof i==='string'?P.desp[+i.slice(1)]:P.board[i];
@@ -1215,8 +1345,10 @@ function deliver(i,id){
   nd.done=true; clrP(i); sel=null; dsel=null; beep(700);
   if(o.flor){ P.turns+=FLOR_BONUS; P.florFx=1; const nx=florNow(o);
     if(nx) toast(tr(`🧵 Maria Flor: +${FLOR_BONUS} turno. Agora ela quer ${item(nx.l,nx.n)[1]}`,`🧵 Maria Flor: +${FLOR_BONUS} turn. Now she wants ${item(nx.l,nx.n)[1]}`)); }
-  if(o.items.every(x=>x.done)){ progress('orders'); const co=orderPay(o); S.coins+=co; P.earned+=co; P.orders[P.orders.indexOf(o)]=newOrder(); Sfx.tocar('pedido');
+  if(o.items.every(x=>x.done)){ if(!o.troca) progress('orders'); /* a troca do Seu Cícero não é venda: só conta como troca */ const co=orderPay(o); S.coins+=co; P.earned+=co; P.orders[P.orders.indexOf(o)]=newOrder(); Sfx.tocar('pedido');
     if(o.dada){ progress('dada'); P.turns+=DADA_BONUS; P.dadaFx=1; toast(tr(`👩🏾‍🍳 Dona Dadá: +${DADA_BONUS} turnos · +${co} 🪙`,`👩🏾‍🍳 Dona Dadá: +${DADA_BONUS} turns · +${co} 🪙`)); }
+    else if(o.troca){ progress('troca'); P.trocaAt=P.used+P.cfg.troca.every; const dado=pagaTroca(nd);
+      toast(dado?tr(`🔁 Troca feita! O Seu Cícero deixou ${dado} · +${co} 🪙`,`🔁 Swap done! Seu Cícero left ${dado} · +${co} 🪙`):tr(`🔁 Troca feita! Sem espaço no tabuleiro: +1 turno · +${co} 🪙`,`🔁 Swap done! No room on the board: +1 turn · +${co} 🪙`)); }
     else if(o.flor){ progress('flor'); P.florAt=P.used+P.cfg.flor.every; toast(tr(`🧵 Encomenda da Maria Flor completa: +${co} 🪙`,`🧵 Maria Flor’s order complete: +${co} 🪙`)); }
     else toast(`${FACE_IDS.has(o.face)?'':o.face+' '}${o.who}: +${co} 🪙`); }
   checkEnd();
@@ -1302,9 +1434,9 @@ function loseModal(){
    <button class="btn${can?' ghosty':''}" data-act="phase:${P.i}">${tr('Tentar de novo','Try again')}</button><button class="btn ghosty" data-act="go:market">${tr('Voltar ao mercado','Back to the market')}</button>
    <p class="note">${tr('Dica: gaste turnos só com o que falta para o objetivo 🎯 e junte três de uma vez quando puder.','Tip: spend turns only on what the goal 🎯 still needs, and merge three at once when you can.')}</p>`);
 }
-const goalFull=g=>g.t==='orders'?tr(`Entregar ${g.n} pedidos`,`Fill ${g.n} orders`):g.t==='flor'?(g.n>1?tr(`Completar ${g.n} encomendas da Maria Flor`,`Complete ${g.n} of Maria Flor’s orders`):tr('Completar a encomenda da Maria Flor','Complete Maria Flor’s order')):g.t==='dada'?tr(`Atender ${g.n} pedidos da Dona Dadá`,`Serve ${g.n} of Dona Dadá’s orders`):g.t==='clear'?tr(`Limpar ${g.n} obstáculos`,`Clear ${g.n} obstacles`):tr(`Criar ${item(g.l,g.lv)[1]} (nível ${g.lv})`,`Make ${item(g.l,g.lv)[1]} (level ${g.lv})`);
-function goalText(g){ return g.t==='orders'?tr('Entregar pedidos','Fill orders'):g.t==='flor'?tr('Encomendas da Maria Flor','Maria Flor’s orders'):g.t==='dada'?tr('Pedidos da Dona Dadá','Dona Dadá’s orders'):g.t==='clear'?tr('Limpar obstáculos','Clear obstacles'):tr('Criar ','Make ')+item(g.l,g.lv)[1]; }
-function goalIcon(g){ return g.t==='orders'?'🧺':g.t==='flor'?fc('flor'):g.t==='dada'?fc('dada'):g.t==='clear'?'🧹':item(g.l,g.lv)[0]; }
+const goalFull=g=>g.t==='orders'?tr(`Entregar ${g.n} pedidos`,`Fill ${g.n} orders`):g.t==='troca'?(g.n>1?tr(`Fazer ${g.n} trocas com o Seu Cícero`,`Make ${g.n} swaps with Seu Cícero`):tr('Fazer a troca com o Seu Cícero','Make the swap with Seu Cícero')):g.t==='flor'?(g.n>1?tr(`Completar ${g.n} encomendas da Maria Flor`,`Complete ${g.n} of Maria Flor’s orders`):tr('Completar a encomenda da Maria Flor','Complete Maria Flor’s order')):g.t==='dada'?tr(`Atender ${g.n} pedidos da Dona Dadá`,`Serve ${g.n} of Dona Dadá’s orders`):g.t==='clear'?tr(`Limpar ${g.n} obstáculos`,`Clear ${g.n} obstacles`):tr(`Criar ${item(g.l,g.lv)[1]} (nível ${g.lv})`,`Make ${item(g.l,g.lv)[1]} (level ${g.lv})`);
+function goalText(g){ return g.t==='orders'?tr('Entregar pedidos','Fill orders'):g.t==='troca'?tr('Trocas do Seu Cícero','Seu Cícero’s swaps'):g.t==='flor'?tr('Encomendas da Maria Flor','Maria Flor’s orders'):g.t==='dada'?tr('Pedidos da Dona Dadá','Dona Dadá’s orders'):g.t==='clear'?tr('Limpar obstáculos','Clear obstacles'):tr('Criar ','Make ')+item(g.l,g.lv)[1]; }
+function goalIcon(g){ return g.t==='orders'?'🧺':g.t==='troca'?fc('cicero'):g.t==='flor'?fc('flor'):g.t==='dada'?fc('dada'):g.t==='clear'?'🧹':item(g.l,g.lv)[0]; }
 /* ---------- Loja (compras simuladas) ---------- */
 const usd=v=>LANG==='en'?'$'+v.toFixed(2):'US$ '+v.toFixed(2).replace('.',',');
 /* ===================== COMPRAS (mesmo código nos dois jogos) =====================
@@ -1505,7 +1637,7 @@ function mapSvg(){
   const pts=MARKETS.map(f=>PXY(f.lon,f.lat));
   const ufs=Object.entries(UFMAP).map(([k,d])=>`<path class="uf r${REGUF[k]}" d="${d}"><title>${k.toUpperCase()} · ${tx(REGN[REGUF[k]])}</title></path>`).join('');
   const labs=Object.entries(UFLAB).filter(([k])=>k!=='df').map(([k,[x,y,r]])=>`<text class="uflab${r<15?' s':''}" x="${x}" y="${y}">${k.toUpperCase()}</text>`).join('');
-  const cur=[3,2,1,0].find(mOpen)||0;                                    // o anel marca o mercado aberto mais adiante
+  const cur=[...Array(OPEN_M).keys()].reverse().find(mOpen)||0;                                    // o anel marca o mercado aberto mais adiante
   const nodes=pts.map((p,i)=>{ const ok=mOpen(i); return `<g class="node ${ok?'open':'lock'}" ${ok?`data-act="mk:${i}" role="button" aria-label="${tr(`Abrir ${MARKETS[i].n}`,`Open ${MARKETS[i].n}`)}"`:''} transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><title>${MARKETS[i].n}, ${MARKETS[i].c}${ok?'':i<OPEN_M?tr(' (bloqueado)',' (locked)'):tr(' (em breve)',' (coming soon)')}</title>${i===cur?'<circle class="ring" r="18"/>':''}<circle r="18"/><image href="${artUrl(MARKETS[i])}" x="-16" y="-16" width="32" height="32" preserveAspectRatio="xMidYMid slice" clip-path="url(#nclip)"/>${ok?'':'<text class="nlock">🔒</text>'}</g>`; }).join('');
   return `<svg viewBox="-8 -8 647 655" role="img" aria-label="${tr('Mapa do Brasil com os mercados da Rota das Feiras','Map of Brazil with the markets on the trail')}"><defs><clipPath id="nclip"><circle r="16"/></clipPath></defs>${ufs}${labs}<polyline class="route" points="${pts.map(p=>p.join(',')).join(' ')}"/>${nodes}</svg>`;
 }
@@ -1513,9 +1645,9 @@ function mapHtml(){
   return `<div class="head"><button class="icon" data-act="go:home" aria-label="${tr('Voltar','Back')}">◀</button><div class="t"><b>Rota das Feiras</b><small>⭐ ${totalStars()} ${tr('estrelas','stars')} · 🪙 ${fmt(S.coins)}</small></div></div>
    ${LANG==='en'?'<p class="note">In Portuguese, a <i>feira</i> is an open-air street market and a <i>mercado</i> is a covered market hall. <i>Mercadão</i> means “big market”.</p>':''}
    <div class="map">${mapSvg()}<div class="legend">${REGN.map((r,i)=>`<span><i style="background:var(--r${i})"></i>${tx(r)}</span>`).join('')}</div></div>
-    ${MARKETS.slice(0,OPEN_M).map((f,m)=>mOpen(m)?`<button class="row${m===([3,2,1,0].find(mOpen)||0)?' cur':''}" data-act="mk:${m}">${tileHtml(f)}<div><b>${f.n}</b> · ${f.c} (${f.uf})<p>${starsM(m)}/${phasesOf(m).length*3} ⭐ · ${tr(`${phasesOf(m).length} fases com chefe`,`${phasesOf(m).length} levels with a boss`)}</p></div><span class="btn sm">${tr('Jogar','Play')}</span></button>`
+    ${MARKETS.slice(0,OPEN_M).map((f,m)=>mOpen(m)?`<button class="row${m===([...Array(OPEN_M).keys()].reverse().find(mOpen)||0)?' cur':''}" data-act="mk:${m}">${tileHtml(f)}<div><b>${f.n}</b> · ${f.c} (${f.uf})<p>${starsM(m)}/${phasesOf(m).length*3} ⭐ · ${tr(`${phasesOf(m).length} fases com chefe`,`${phasesOf(m).length} levels with a boss`)}</p></div><span class="btn sm">${tr('Jogar','Play')}</span></button>`
       :`<button class="row lock" data-act="mlocked:${m}">${tileHtml(f,'lock')}<div><b>${f.n}</b> · ${f.c} (${f.uf})<p>${tr(`Abre ao vencer o chefe de ${MARKETS[m-1].n}.`,`Opens when you beat the ${MARKETS[m-1].n} boss.`)}</p></div></button>`).join('')}
-    ${MARKETS.slice(OPEN_M).map(f=>`<div class="row lock">${tileHtml(f,'lock')}<div><b>${f.n}</b> · ${f.c} (${f.uf})<p>${tr('Em breve. Neste teste estão abertos o Ver-o-Peso, Manaus, Salvador e Recife.','Coming soon. Ver-o-Peso, Manaus, Salvador and Recife are open in this test.')}</p></div></div>`).join('')}
+    ${MARKETS.slice(OPEN_M).map(f=>`<div class="row lock">${tileHtml(f,'lock')}<div><b>${f.n}</b> · ${f.c} (${f.uf})<p>${tr('Em breve. Neste teste estão abertos o Ver-o-Peso, Manaus, Salvador, Recife e Fortaleza.','Coming soon. Ver-o-Peso, Manaus, Salvador, Recife and Fortaleza are open in this test.')}</p></div></div>`).join('')}
    <p class="note">${tr('No jogo completo, sair do Norte vai pedir 30 ⭐ e cada mercado abre ao vencer o chefe do anterior.','In the full game, leaving the North will take 30 ⭐ and each market opens when you beat the previous boss.')}</p>`;
 }
 function marketHtml(){
@@ -1535,18 +1667,26 @@ function gameHtml(){
   (c.ciranda||[]).forEach(o=>{ rodaC[o.r*COLS+o.c]=o.dir||1; roda(o.r,o.c).forEach(k=>{ rodaS[k]=o.dir||1; }); });
   const cl=CIRANDA_EVERY-P.used%CIRANDA_EVERY, gl0=GALO_EVERY-P.used%GALO_EVERY, galo=c.boss==='galo', bordaS=galo?new Set(BORDA):null;
   const fl0=c.flor&&!P.orders.some(o=>o.flor)?Math.max(1,P.florAt-P.used):0;
+  // Fortaleza: fileiras de vento (com o lado), contadores do vento, da Regata e da próxima troca; o que o vento empurrou ganha animação.
+  const ventoS={}; (c.vento||[]).forEach(o=>{ for(let k=0;k<COLS;k++) ventoS[o.r*COLS+k]=o.dir||1; });
+  const soprou=P.soprou, soprS=new Set(soprou?soprou.cells:[]); P.soprou=null;
+  const vl=VENTO_EVERY-P.used%VENTO_EVERY, jl=JANGADA_EVERY-P.used%JANGADA_EVERY, jd=Math.floor((P.used+jl)/JANGADA_EVERY)%2?1:-1;
+  const tr0=c.troca&&!P.orders.some(o=>o.troca)?Math.max(1,P.trocaAt-P.used):0;
   const dcur=dsel!=null&&P.desp?P.desp[dsel]:null;
   // O espaço do Selo só aparece a partir da fase que o explica (Pirarucu de casaca); antes era um quadro sem sentido.
   const selo=P.i>=SEAL_TUT||unlocked(SEAL_TUT);
   // O que falta para vencer ganha destaque: pedidos, obstáculos ou a linha do item a criar.
-  const ordKey=P.goals.some(g=>(g.t==='orders'||g.t==='dada'||g.t==='flor')&&!goalDone(g)), clrKey=P.goals.some(g=>g.t==='clear'&&!goalDone(g)), mk=P.goals.find(g=>g.t==='make'&&!goalDone(g));
+  const ordKey=P.goals.some(g=>(g.t==='orders'||g.t==='dada'||g.t==='flor'||g.t==='troca')&&!goalDone(g)), clrKey=P.goals.some(g=>g.t==='clear'&&!goalDone(g)), mk=P.goals.find(g=>g.t==='make'&&!goalDone(g));
   const tl=TIDE_EVERY-P.used%TIDE_EVERY;
   const rios=c.boss==='rios', tide=waterBoss(c)?(P.tide>0?`<span class="tide">🌊 ${rios?tr('Rios cheios','Rivers up'):tr('Maré alta','High tide')}: ${P.tide} ${turnsW(P.tide)}</span>`:`<span class="tide">🌊 ${rios?tr(`Rios sobem em ${tl}`,`Rivers rise in ${tl}`):tr(`Maré sobe em ${tl}`,`Tide rises in ${tl}`)} ${turnsW(tl)}</span>`):'';
   const sl=c.sun&&c.sun.step?c.sun.step-P.used%c.sun.step:0, bl=SAVEIRO_EVERY-P.used%SAVEIRO_EVERY;
   const sol=(sl?`<span class="tide sunt">☀️ ${tr(`Sol anda em ${sl}`,`Sun moves in ${sl}`)} ${turnsW(sl)}</span>`:'')+(c.boss==='saveiro'?`<span class="tide">⛵ ${tr(`Saveiro em ${bl}`,`Saveiro in ${bl}`)} ${turnsW(bl)}</span>`:'')
     +(c.ciranda?`<span class="tide rodat">💃 ${tr(`${c.ciranda.length>1?'Rodas giram':'Roda gira'} em ${cl}`,`${c.ciranda.length>1?'Circles turn':'Circle turns'} in ${cl}`)} ${turnsW(cl)}</span>`:'')
     +(galo?`<span class="tide rodat">🐓 ${tr(`Galo passa em ${gl0}`,`Galo comes in ${gl0}`)} ${turnsW(gl0)}</span>`:'')
-    +(fl0?`<span class="tide rodat">🧵 ${tr(`Maria Flor em ${fl0}`,`Maria Flor in ${fl0}`)} ${turnsW(fl0)}</span>`:'');
+    +(fl0?`<span class="tide rodat">🧵 ${tr(`Maria Flor em ${fl0}`,`Maria Flor in ${fl0}`)} ${turnsW(fl0)}</span>`:'')
+    +(c.vento?`<span class="tide ventot">🌬️ ${tr(`Vento sopra em ${vl}`,`Wind blows in ${vl}`)} ${turnsW(vl)}</span>`:'')
+    +(c.boss==='jangada'?`<span class="tide ventot">⛵ ${tr(`Regata em ${jl}`,`Regatta in ${jl}`)} ${turnsW(jl)} ${jd>0?'→':'←'}</span>`:'')
+    +(tr0?`<span class="tide ventot">🔁 ${tr(`Seu Cícero em ${tr0}`,`Seu Cícero in ${tr0}`)} ${turnsW(tr0)}</span>`:'');
   const gl=cur&&gloss(cur.l,cur.n);
   const info=dcur?`<p><b>${item(dcur.l,dcur.n)[1]}</b>: ${tr('toque numa casa vazia ou num pedido.','tap an empty space or an order.')}</p>`
     :P.armed?`<p>${toolEm(P.armed)} ${tr(`Toque numa casa para usar o <b>${tname(P.armed)}</b>.`,`Tap a space to use the <b>${tname(P.armed)}</b>.`)}</p><button class="btn sm ghosty" data-act="disarm">${tr('Cancelar','Cancel')}</button>`
@@ -1555,7 +1695,7 @@ function gameHtml(){
     :`<p>${tr('Cada cesto gasta 1 turno. Juntar e entregar são de graça.','Each basket tap costs 1 turn. Merging and delivering are free.')}</p>`;
   const desp=P.desp?`<div class="desp" role="group" aria-label="${tr('Despensa: guarde até 2 itens fora do tabuleiro','Pantry: keep up to 2 items off the board')}"><span class="dl" aria-hidden="true"></span>${P.desp.map((x,k)=>`<button class="dslot${x?' has':''}${dsel===k?' sel':''}${!x&&cur&&!flooded(sel)?' want':''}" data-desp="${k}" aria-label="${x?tr(`Despensa: ${item(x.l,x.n)[1]} nível ${x.n}`,`Pantry: ${item(x.l,x.n)[1]} level ${x.n}`):tr('Vaga livre na Despensa','Free Pantry space')}"${x?` style="--lc:${lc(x.l)}"`:''}>${x?`<span class="em">${item(x.l,x.n)[0]}</span><span class="lv">${x.n}</span>`:''}</button>`).join('')}</div>`:'';
   const gIcon=g=>goalDone(g)?'✅':g.t==='make'?`<span class="need"><span>${item(g.l,g.lv)[0]}<sub style="--lc:${lc(g.l)}">${g.lv}</sub></span></span>`:goalIcon(g);
-  return `<div class="head"><button class="icon" data-act="pause" aria-label="${tr('Pausar','Pause')}">⏸</button><div class="t"><b>${ptitle(P.i)}</b><small>${mkt(P.i).n}${P.seal?tr(' · 🏅 +3 turnos',' · 🏅 +3 turns'):''}${P.carne?tr(' · 🥩 Despensa',' · 🥩 Pantry'):''}${P.guar?` · 🥤 ${P.merges%10}/10`:''}${P.dende?` · 🌴 ${P.dendeOk?'✓':tr('1ª fusão +1','1st merge +1')}`:''}</small></div>
+  return `<div class="head"><button class="icon" data-act="pause" aria-label="${tr('Pausar','Pause')}">⏸</button><div class="t"><b>${ptitle(P.i)}</b><small>${mkt(P.i).n}${P.seal?tr(' · 🏅 +3 turnos',' · 🏅 +3 turns'):''}${P.carne?tr(' · 🥩 Despensa',' · 🥩 Pantry'):''}${P.cajuina?' · 🍹':''}${P.guar?` · 🥤 ${P.merges%10}/10`:''}${P.dende?` · 🌴 ${P.dendeOk?'✓':tr('1ª fusão +1','1st merge +1')}`:''}</small></div>
     <div class="turns${left<=3?' low':''}"><b>${left}</b><small>${turnsW(left)}</small></div></div>
    <div class="win"><h3>${tr('🎯 Para vencer a fase','🎯 To win this level')}</h3>
     <div class="goals">${P.goals.map(g=>`<div class="goal${goalDone(g)?' ok':''}"><span class="e">${gIcon(g)}</span><div>${goalText(g)}<div class="bar"><i style="width:${Math.min(100,g.p/g.n*100)}%"></i></div></div><span class="cnt">${Math.min(g.p,g.n)}/${g.n}</span></div>`).join('')}</div>
@@ -1563,11 +1703,11 @@ function gameHtml(){
    <div class="olab${ordKey?' key':''}">${ordKey?tr('🎯 Pedidos: contam para vencer','🎯 Orders: these count toward winning'):tr('Pedidos extras: só rendem moedas, não contam para vencer','Extra orders: coins only, they don’t count toward winning')}</div>
    <div class="orders ${ordKey?'key':'extra'}" style="grid-template-columns:repeat(${Math.max(3,P.orders.length+(selo?1:0))},1fr)">${P.orders.map(o=>{ const want=cur&&!cur.m&&matches(o,cur), ready=o.items.some(x=>!x.done&&have.has(x.l+x.n));
       const fq=o.flor?o.items.indexOf(florNow(o)):-1, oculto=j=>o.flor&&j>fq;
-      return `<button class="order${want?' want':''}${ready?' ready':''}${o.dada?' dada':''}${o.flor?' flor':''}" data-order="${o.id}" aria-label="${o.flor?tr(`Encomenda da Maria Flor, item ${fq+1} de 3`,`Maria Flor’s order, item ${fq+1} of 3`):tr(`Pedido de ${o.who}`,`${o.who}’s order`)}: ${o.items.filter((x,j)=>!oculto(j)&&!x.done).map(x=>item(x.l,x.n)[1]+tr(' nível ',', level ')+x.n).join(tr(' e ',' and '))}${o.flor?tr(` · +${FLOR_BONUS} turno por item`,` · +${FLOR_BONUS} turn per item`):''} · ${orderPay(o)} 🪙${o.dada?tr(` · ${o.ttl} turnos para atender · +${DADA_BONUS} turnos`,` · ${o.ttl} turns to serve · +${DADA_BONUS} turns`):''}">${o.dada?`<span class="ttl${o.ttl<=2?' low':''}">⏱️${o.ttl}</span>`:''}${o.flor?`<span class="ttl flr">${fq+1}/3</span>`:''}<span class="who">${fc(o.face)} ${o.dada?'Dadá':o.flor?'Flor':o.who}</span><span class="need">${o.items.map((x,j)=>oculto(j)?`<span class="no">❔</span>`:`<span class="${x.done?'ok':''}">${item(x.l,x.n)[0]}<sub style="--lc:${lc(x.l)}">${x.n}</sub></span>`).join('')}</span><span class="pay">🪙 ${orderPay(o)}${o.dada?` · ⏳+${DADA_BONUS}`:o.flor?` · ⏳+${FLOR_BONUS}`:''}</span></button>`; }).join('')}
+      return `<button class="order${want?' want':''}${ready?' ready':''}${o.dada?' dada':''}${o.flor?' flor':''}${o.troca?' troca':''}" data-order="${o.id}" aria-label="${o.flor?tr(`Encomenda da Maria Flor, item ${fq+1} de 3`,`Maria Flor’s order, item ${fq+1} of 3`):tr(`Pedido de ${o.who}`,`${o.who}’s order`)}: ${o.items.filter((x,j)=>!oculto(j)&&!x.done).map(x=>item(x.l,x.n)[1]+tr(' nível ',', level ')+x.n).join(tr(' e ',' and '))}${o.flor?tr(` · +${FLOR_BONUS} turno por item`,` · +${FLOR_BONUS} turn per item`):''}${o.troca?tr(' · troca: deixa um item de outra linha, 1 nível acima',' · swap: leaves an item from another line, 1 level up'):''} · ${orderPay(o)} 🪙${o.dada?tr(` · ${o.ttl} turnos para atender · +${DADA_BONUS} turnos`,` · ${o.ttl} turns to serve · +${DADA_BONUS} turns`):''}">${o.dada?`<span class="ttl${o.ttl<=2?' low':''}">⏱️${o.ttl}</span>`:''}${o.flor?`<span class="ttl flr">${fq+1}/3</span>`:''}${o.troca?`<span class="ttl trc">🔁</span>`:''}<span class="who">${fc(o.face)} ${o.dada?'Dadá':o.flor?'Flor':o.troca?'Cícero':o.who}</span><span class="need">${o.items.map((x,j)=>oculto(j)?`<span class="no">❔</span>`:`<span class="${x.done?'ok':''}">${item(x.l,x.n)[0]}<sub style="--lc:${lc(x.l)}">${x.n}</sub></span>`).join('')}</span><span class="pay">🪙 ${orderPay(o)}${o.dada?` · ⏳+${DADA_BONUS}`:o.flor?` · ⏳+${FLOR_BONUS}`:''}</span></button>`; }).join('')}
     ${selo?`<button class="order seal${cur&&cur.n===MAX&&!cur.m?' want':''}" data-seal="1" aria-label="${tr('Espaço do Selo: itens de nível 5','Seal slot: level 5 items')}"><span class="who">🏅 ${tr('Selo','Seal')}</span><span style="font-size:12px;line-height:1.5">${mLines(mOf(P.i)).map(k=>`${item(k,5)[0]}${Math.min(3,S.selo5[k]||0)}`).join(' ')}</span><span class="who">${tr('nível 5','level 5')}</span></button>`:''}</div>
    <div class="wrap" id="wrap"><div class="board" id="board">${P.board.map((x,i)=>{
       const fl=(flooded(i)?' flood':'')+(inSun(i)?(P.shade.includes(i)?' shade':' sun'):P.shade.includes(i)?' shade':'')
-        +(rodaS[i]?' roda'+(rodaS[i]<0?' ccw':'')+(cl===1?' logo':''):'')+(rodaC[i]?' rodac '+(rodaC[i]>0?'cw':'ccw'):'')+(bordaS&&bordaS.has(i)?' borda'+(gl0===1?' logo':''):'')+(girou.has(i)?' gira':''), ar=P.armed?' armed':'', ky=clrKey?' key':'';
+        +(rodaS[i]?' roda'+(rodaS[i]<0?' ccw':'')+(cl===1?' logo':''):'')+(rodaC[i]?' rodac '+(rodaC[i]>0?'cw':'ccw'):'')+(bordaS&&bordaS.has(i)?' borda'+(gl0===1?' logo':''):'')+(girou.has(i)?' gira':'')+(ventoS[i]?' vento'+(ventoS[i]<0?' vesq':'')+(vl===1?' logo':''):'')+(soprS.has(i)?' sopra'+(soprou.dir<0?' vesq':''):''), ar=P.armed?' armed':'', ky=clrKey?' key':'';
       if(!x) return `<button class="cell${fl}${ar}" data-cell="${i}" aria-label="${inSun(i)&&!P.shade.includes(i)?tr('Casa vazia no sol','Empty space in the sun'):tr('Casa vazia','Empty space')}"></button>`;
       if(x.o==='engr') return `<button class="cell engr${x.hp>1?'':' cracked'}${fl}${ar}${ky}" data-cell="${i}" aria-label="${tr('Engradado de coco','Coconut crate')}${x.hp>1?'':tr(', rachado',', cracked')}"></button>`;
       if(x.o==='crate') return `<button class="cell crate${P.cfg.ev?' gift':''}${fl}${ar}${ky}" data-cell="${i}" aria-label="${P.cfg.ev?tr('Presente embrulhado','Wrapped gift'):tr('Caixote','Crate')}"></button>`;
@@ -1681,10 +1821,11 @@ function fxHammer(r,em,color){
 // Caixote e mofo: quadros da arte em sequência sobre a casa (caixa quebrando; esponja esfregando o mofo).
 const OBS_FX={crate:['caixa',[2,3,4,5],70,1.5],mold:['mofo',[2,3,4],120,1.3],limpo:['mofo',[3,4],110,1.05],
  engr:['engradado',[3,4,5],80,1.5],gift:['presente',[2,3,4,5],90,1.6],racha:['engradado',[2],260,1.35],calor:['sol',[5],520,1.15],giro:['ciranda',[5],420,3.2]};
-const OBS_PRE=[]; for(const n of ['caixa','mofo','engradado','sol','ciranda','presente']) for(let k=1;k<=5;k++){ const im=new Image(); im.src=`obstaculos/${n}-${k}.webp`; OBS_PRE.push(im); }
+const OBS_PRE=[]; for(const n of ['caixa','mofo','engradado','sol','ciranda','presente','vento']) for(let k=1;k<=5;k++){ const im=new Image(); im.src=`obstaculos/${n}-${k}.webp`; OBS_PRE.push(im); }
 function fxObs(f){
   if(f.t==='saveiro') return fxSaveiro(f);
   if(f.t==='galo') return fxGalo();
+  if(f.t==='jangada') return fxJangada(f.dir);
   const c=cellEl(f.i); if(!c) return; const [nome,quadros,ms,esc]=OBS_FX[f.t==='crate'&&P&&P.cfg.ev?'gift':f.t], r=c.getBoundingClientRect(), [cx,cy]=ctr(r), s=r.width*esc;
   const d=document.createElement('div'); d.className='obsfx'; Object.assign(d.style,{left:cx+'px',top:cy+'px',width:s+'px',height:s+'px'});
   const q=k=>d.style.backgroundImage=`url(obstaculos/${nome}-${quadros[k]}.webp)`;
@@ -1706,6 +1847,14 @@ function fxGalo(){
   const im=document.createElement('img'); im.src='obstaculos/galo.webp'; im.alt=''; im.className='saveiro'; im.style.width=w+'px'; im.style.top=(r.top+w*.45)+'px'; im.style.left=r.left+'px'; document.body.appendChild(im);
   anim(im,[{transform:'translate(-60%,-50%)',opacity:0},{transform:`translate(calc(-50% + ${r.width*.25}px),-50%) rotate(-4deg)`,opacity:1,offset:.25},{transform:`translate(calc(-50% + ${r.width*.75}px),-50%) rotate(4deg)`,opacity:1,offset:.75},{transform:`translate(calc(-40% + ${r.width}px),-50%)`,opacity:0}],1900,'ease-in-out');
   setTimeout(()=>im.remove(),1950);
+}
+// Chefe de Fortaleza: as jangadas atravessam o tabuleiro no sentido do vento (a arte olha para a direita; espelha na volta).
+function fxJangada(dir){
+  const b=$('board'); if(!b) return; shake(b,2); if(RM()) return; const r=b.getBoundingClientRect(), w=Math.min(170,r.width*.55), d=dir<0?-1:1;
+  const im=document.createElement('img'); im.src='obstaculos/jangada.webp'; im.alt=''; im.className='saveiro'; im.style.width=w+'px'; im.style.top=(r.top+r.height*.5)+'px'; im.style.left=(d>0?r.left:r.right)+'px'; document.body.appendChild(im);
+  const f=d>0?'':' scaleX(-1)';
+  anim(im,[{transform:`translate(-50%,-50%)${f}`,opacity:0},{transform:`translate(calc(-50% + ${d*r.width*.3}px),-50%)${f}`,opacity:1,offset:.3},{transform:`translate(calc(-50% + ${d*r.width*.7}px),-50%)${f}`,opacity:1,offset:.7},{transform:`translate(calc(-50% + ${d*r.width}px),-50%)${f}`,opacity:0}],1800,'ease-in-out');
+  setTimeout(()=>im.remove(),1850);
 }
 // Caldeirão: sobe por baixo da casa, borbulha, e o item sai brilhando um nível acima.
 function fxPot(i){
@@ -1740,7 +1889,7 @@ document.addEventListener('click',e=>{
     else if(k==='lang') setLang(v);
     else if(k==='start'||k==='evstart'){ const i=+v, c=PHASES[i];
       if(k==='evstart'){ if(!evAtivo()||!unlocked(i)){ toast(tr('Este evento não está ativo agora.','This event is not on right now.')); return; } closeModal(); }
-      modal(`<div class="big">${c.boss?bossIc(c):mkt(i).ic}</div><h2>${ptitle(i)}</h2><ul>${c.goals.map(g=>`<li>${goalIcon(g)} ${goalFull(g)}</li>`).join('')}<li>⏳ ${c.turns} ${turnsW(c.turns)}</li>${c.crate?`<li>📦 ${c.crate} ${tr('caixotes','crates')}</li>`:''}${c.mold?`<li>🦠 ${c.mold} ${c.mold>1?tr('focos de mofo','mold patches'):tr('foco de mofo','mold patch')}</li>`:''}${c.engr?`<li>🥥 ${c.engr} ${c.engr>1?tr('engradados de coco','coconut crates'):tr('engradado de coco','coconut crate')}</li>`:''}${c.sun?`<li>☀️ ${c.sun.step?tr(`Sol que anda a cada ${c.sun.step} turnos`,`Sun that moves every ${c.sun.step} turns`):tr('Sol forte em 2 colunas','Strong sun on 2 columns')}</li>`:''}${c.dada?`<li>${fc('dada')} ${tr('Pedidos da Dona Dadá','Dona Dadá’s orders')}</li>`:''}${c.boss==='saveiro'?`<li>⛵ ${tr(`Saveiro a cada ${SAVEIRO_EVERY} turnos`,`Saveiro every ${SAVEIRO_EVERY} turns`)}</li>`:''}${c.ciranda?`<li>💃 ${c.ciranda.length>1?tr(`${c.ciranda.length} rodas de ciranda giram a cada ${CIRANDA_EVERY} turnos`,`${c.ciranda.length} ciranda circles turn every ${CIRANDA_EVERY} turns`):tr(`Roda de ciranda gira a cada ${CIRANDA_EVERY} turnos`,`Ciranda circle turns every ${CIRANDA_EVERY} turns`)}</li>`:''}${c.flor?`<li>${fc('flor')} ${tr('Encomendas da Maria Flor','Maria Flor’s orders')}</li>`:''}${c.boss==='galo'?`<li>🐓 ${tr(`Galo da Madrugada a cada ${GALO_EVERY} turnos`,`Galo da Madrugada every ${GALO_EVERY} turns`)}</li>`:''}</ul>
+      modal(`<div class="big">${c.boss?bossIc(c):mkt(i).ic}</div><h2>${ptitle(i)}</h2><ul>${c.goals.map(g=>`<li>${goalIcon(g)} ${goalFull(g)}</li>`).join('')}<li>⏳ ${c.turns} ${turnsW(c.turns)}</li>${c.crate?`<li>📦 ${c.crate} ${tr('caixotes','crates')}</li>`:''}${c.mold?`<li>🦠 ${c.mold} ${c.mold>1?tr('focos de mofo','mold patches'):tr('foco de mofo','mold patch')}</li>`:''}${c.engr?`<li>🥥 ${c.engr} ${c.engr>1?tr('engradados de coco','coconut crates'):tr('engradado de coco','coconut crate')}</li>`:''}${c.sun?`<li>☀️ ${c.sun.step?tr(`Sol que anda a cada ${c.sun.step} turnos`,`Sun that moves every ${c.sun.step} turns`):tr('Sol forte em 2 colunas','Strong sun on 2 columns')}</li>`:''}${c.dada?`<li>${fc('dada')} ${tr('Pedidos da Dona Dadá','Dona Dadá’s orders')}</li>`:''}${c.boss==='saveiro'?`<li>⛵ ${tr(`Saveiro a cada ${SAVEIRO_EVERY} turnos`,`Saveiro every ${SAVEIRO_EVERY} turns`)}</li>`:''}${c.ciranda?`<li>💃 ${c.ciranda.length>1?tr(`${c.ciranda.length} rodas de ciranda giram a cada ${CIRANDA_EVERY} turnos`,`${c.ciranda.length} ciranda circles turn every ${CIRANDA_EVERY} turns`):tr(`Roda de ciranda gira a cada ${CIRANDA_EVERY} turnos`,`Ciranda circle turns every ${CIRANDA_EVERY} turns`)}</li>`:''}${c.flor?`<li>${fc('flor')} ${tr('Encomendas da Maria Flor','Maria Flor’s orders')}</li>`:''}${c.boss==='galo'?`<li>🐓 ${tr(`Galo da Madrugada a cada ${GALO_EVERY} turnos`,`Galo da Madrugada every ${GALO_EVERY} turns`)}</li>`:''}${c.vento?`<li>🌬️ ${c.vento.length>1?tr(`${c.vento.length} faixas de vento sopram a cada ${VENTO_EVERY} turnos`,`${c.vento.length} wind strips blow every ${VENTO_EVERY} turns`):tr(`Faixa de vento sopra a cada ${VENTO_EVERY} turnos`,`Wind strip blows every ${VENTO_EVERY} turns`)}</li>`:''}${c.troca?`<li>${fc('cicero')} ${tr('Trocas do Seu Cícero','Seu Cícero’s swaps')}</li>`:''}${c.boss==='jangada'?`<li>⛵ ${tr(`Regata de jangadas a cada ${JANGADA_EVERY} turnos`,`Jangada regatta every ${JANGADA_EVERY} turns`)}</li>`:''}</ul>
        ${sealChecks()}
        <button class="btn" data-act="phase:${i}">${tr('Jogar','Play')}</button><button class="btn ghosty" data-act="mclose">${tr('Voltar','Back')}</button>`); }
     else if(k==='phase'){ closeModal(); startPhase(+v); }
