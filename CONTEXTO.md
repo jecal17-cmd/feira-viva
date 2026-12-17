@@ -8,7 +8,7 @@ Três jogos mobile em português, todos feitos em HTML5 de arquivo único e empa
 
 | Jogo | Repositório e pasta | Público e proposta | Receita | Estado |
 |---|---|---|---|---|
-| **Quitanda Zen** (Versão B da Feira Viva; nome internacional *Quitanda: Merge Across Brazil*) | `feira-viva` · `versao-b-quitanda-zen/` | Passatempo de juntar itens, sem derrota, viajando por 12 mercados do Brasil em voltas infinitas | Anúncios (AdMob) + compras (simuladas) | v1.1.0 (código 5) em teste fechado na Play Store |
+| **Quitanda Zen** (Versão B da Feira Viva; nome internacional *Quitanda: Merge Across Brazil*) | `feira-viva` · `versao-b-quitanda-zen/` | Passatempo de juntar itens, sem derrota, viajando por 12 mercados do Brasil em voltas infinitas | Anúncios (AdMob) + compras pela Google Play | v1.2.2 na Google Play desde 01/12/2026; materiais da loja e do Instagram revistos em 16/12/2026 |
 | **Rota das Feiras** (Versão A da Feira Viva) | `feira-viva` · `versao-a-rota-das-feiras/` | Puzzle de fusão com turnos contados, fases, estrelas e chefe | Compras (simuladas), sem anúncios | Protótipo de teste v0.4 (Ver-o-Peso, Manaus, Salvador e Recife), APK de teste |
 | **Ler Brincando** | `LerBrincando` (raiz) | Alfabetização pelo método fônico, 5 a 7 anos | Mundos 1 e 2 grátis; versão completa por compra na Play ou licença da escola (sem anúncios nem rastreadores) | v1.4.10 |
 

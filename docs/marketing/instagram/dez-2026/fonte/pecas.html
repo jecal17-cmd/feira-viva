@@ -42,6 +42,7 @@ body{font-family:Baloo,"Noto Color Emoji",sans-serif;background:#fff}
 .slot{position:absolute;border:5px dashed rgba(29,74,63,.38);border-radius:40px;display:grid;place-items:center;font:700 34px/1.2 Baloo;color:rgba(29,74,63,.6);text-align:center;padding:20px}
 .lb .slot{border-color:rgba(36,48,79,.38);color:rgba(36,48,79,.6)}
 .p{font:700 44px/1.22 Baloo}
+/* Selo de nível: na peça, use a cor da linha do jogo (COR_LINHA no index.html da Quitanda): pa #845A0F, fr #F3680F */
 .n{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--folha);color:#fff;font:800 32px Baloo}
 /* Ler Brincando */
 .lb{background:linear-gradient(180deg,var(--ceu) 0%,#BDEBFB 64%,var(--areia) 64.1%,#FFDF86 100%);color:var(--tinta)}
@@ -190,7 +191,7 @@ const F={...F0,...F1,
 'qz05-do-trigo-ao-bolo':()=>{const n=['Trigo','Pão de forma','Pão francês','Pão de queijo','Rosca','Bolo de fubá','Empadão','Bolo de festa'];
  return QZ(`<div class="c t" style="top:180px;font-size:120px">Do trigo</div><div class="c t" style="top:300px;font-size:120px;color:var(--toldo)">ao bolo de festa</div>
  <div class="c p" style="top:450px;font-size:42px">Junte 2 iguais e suba de nível. A linha da padaria tem 8.</div>
- <div class="abs" style="left:50px;top:540px;width:980px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:26px">${n.map((t,i)=>`<div style="text-align:center"><img src="${A('itens/pa-'+(i+1)+'.webp')}" style="width:170px;filter:drop-shadow(0 14px 12px rgba(29,74,63,.22))"><div><span class="n" style="width:46px;height:46px;font-size:26px">${i+1}</span></div><div style="font:800 32px/1.05 Baloo;margin-top:6px">${t}</div></div>`).join('')}</div>
+ <div class="abs" style="left:50px;top:540px;width:980px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:26px">${n.map((t,i)=>`<div style="text-align:center"><img src="${A('itens/pa-'+(i+1)+'.webp')}" style="width:170px;filter:drop-shadow(0 14px 12px rgba(29,74,63,.22))"><div><span class="n" style="width:46px;height:46px;font-size:26px;background:#845A0F">${i+1}</span></div><div style="font:800 32px/1.05 Baloo;margin-top:6px">${t}</div></div>`).join('')}</div>
  <div class="c" style="top:1185px;font:700 36px Baloo;color:var(--folha)">Qual linha você quer ver na próxima?</div>${ASQ()}`);},
 'qz07-2027-com-calma':()=>QZ(`
  <div class="c t" style="top:200px;font-size:170px;color:var(--toldo)">2027</div>
@@ -207,7 +208,7 @@ const F={...F0,...F1,
 'qz-r2-capa':()=>({c:'qz story',h:`<div class="toldo"></div>
  <div class="c t" style="top:320px;font-size:140px">Do limão</div><div class="c t" style="top:460px;font-size:140px;color:var(--toldo)">ao açaí</div>
  <div class="c" style="top:630px;font:800 66px Baloo;color:var(--folha)">em 15 segundos</div>
- <div class="abs" style="left:60px;top:780px;width:960px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:40px;align-items:end;text-align:center">${[1,2,3,4,5,6,7,8].map(i=>`<div><img src="${A('itens/fr-'+i+'.webp')}" style="width:${150+i*10}px;filter:drop-shadow(0 14px 12px rgba(29,74,63,.22))"><div><span class="n">${i}</span></div></div>`).join('')}</div>
+ <div class="abs" style="left:60px;top:780px;width:960px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:40px;align-items:end;text-align:center">${[1,2,3,4,5,6,7,8].map(i=>`<div><img src="${A('itens/fr-'+i+'.webp')}" style="width:${150+i*10}px;filter:drop-shadow(0 14px 12px rgba(29,74,63,.22))"><div><span class="n" style="background:#F3680F">${i}</span></div></div>`).join('')}</div>
  <div class="c" style="top:1700px;font:800 52px Baloo">Quitanda Zen</div>`}),
 'qz-s2-quiz':()=>({c:'qz story',h:`<div class="toldo"></div>
  <div class="c" style="top:250px"><span class="etq">Quiz da feira</span></div>

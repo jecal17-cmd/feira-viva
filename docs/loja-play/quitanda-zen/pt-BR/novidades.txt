@@ -1,6 +1,6 @@
-Novidades da versão 1.2:
-• Natal na Feira (10/12 a 06/01): calendário com uma janela por dia, metas de Natal e prêmios que ficam para sempre.
-• Escola da Feira do Seu Zé: um tutorial animado, com diploma e presentes.
-• Cada um dos 12 mercados ganhou a sua música.
-• Loja com kits e a opção de remover os anúncios.
-• Aviso no celular quando os cestos encherem e um resumo das novidades do dia.
+Novidades:
+• Cores novas e bem diferentes para cada linha de itens, mais fáceis de distinguir (também para quem tem daltonismo).
+• Os pedidos da freguesia variam mais: cada pedido mistura itens de linhas diferentes.
+• O Kit Quitanda Lendária passa a tirar os anúncios para sempre, e Restaurar compras devolve esse benefício.
+• Os botões do Natal na Feira abrem a janela certa no primeiro toque.
+• Natal na Feira até 06/01, com calendário diário e prêmios que ficam para sempre.

@@ -1,6 +1,6 @@
-What's new in version 1.2:
-• Christmas at the Market (Dec 10 to Jan 6): a daily advent calendar, Christmas goals and prizes you keep forever.
-• Seu Zé's Market School: an animated tutorial with a diploma and gifts.
-• Each of the 12 markets now has its own music.
-• Shop with bundles and an ad-free option.
-• Phone reminder when your baskets are full, plus a daily news summary.
+What's new:
+• New, clearly different colors for each item line, easier to tell apart (also for color-blind players).
+• Customer orders are more varied: each order mixes items from different lines.
+• The Legendary Quitanda kit now removes ads for good, and Restore purchases brings that back.
+• Christmas at the Market buttons open the right window on the first tap.
+• Christmas at the Market runs until Jan 6, with a daily calendar and prizes you keep forever.
