@@ -16,4 +16,4 @@ Preparo, na raiz do repositório: `npm i --no-save --no-package-lock playwright 
 - `raw/` não vai para o git. O R4 grava cerca de 1.200 quadros, uns 150 MB, então aponte `RAW` para um disco com espaço.
 - `monta_lb.py` é a montagem antiga com ffmpeg e ficou só como referência.
 - Gravação de 16/12/2026: Quitanda v1.2.2 e Ler Brincando v1.5.3. Se os jogos mudarem, confira os trechos (`TRECHOS` no r4.html e as marcas no r2.html) antes de montar.
-- Narração do reel dos mercados (pt): `python narracao.py "+0%" ../../audio/narr-mercados-pt.mp3` (voz Thalita, com `pip install edge-tts`). O texto usa "Ver-o-Pêso" para a voz dizer "pêso", com e fechado.
+- Narração do reel dos mercados: `python narracao.py pt ../../audio/narr-mercados-pt.mp3` (voz Thalita) e `python narracao.py en ../../audio/narr-mercados-en.mp3` (voz Jenny). Antes, rode `pip install edge-tts`. O nome do mercado vai escrito para a voz dizer "Ver-o-Pêso", com e fechado: com acento em pt e soletrado em en. Se mudar o texto, acerte as legendas em `mercados.html` com os tempos do `.json`.
