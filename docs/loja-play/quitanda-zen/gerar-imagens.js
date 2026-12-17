@@ -9,9 +9,10 @@ const fs = require('fs'), os = require('os'), path = require('path'), { execFile
 const RAIZ = path.resolve(__dirname, '..', '..', '..');
 const OUT = __dirname + '/';
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'quitanda-capturas-')) + '/';
-execFileSync('node', [path.join(RAIZ, 'app-android/scripts/copy-web.js')], { env: { ...process.env, PUBLICACAO: '1', VERSAO: '1.2.1' }, stdio: 'inherit' });
+execFileSync('node', [path.join(RAIZ, 'app-android/scripts/copy-web.js')], { env: { ...process.env, PUBLICACAO: '1', VERSAO: '1.2.2' }, stdio: 'inherit' });
 const JOGO = path.join(RAIZ, 'app-android/www/index.html');
 const NATAL = '&evento=natal26&evdia=2026-12-24';
+const FORA = '&evdia=2026-11-20';   // dia sem evento: as capturas normais saem sem a janela nem os enfeites do Natal
 const URL = (l, extra) => 'file://' + JOGO + '?intro=0&lang=' + l + (extra || '');
 const ARTE = path.join(RAIZ, 'docs/arte'), JOGO_DIR = path.join(RAIZ, 'versao-b-quitanda-zen');
 
@@ -25,8 +26,9 @@ function setup(stop){
   s.stats.merges=1840; s.stats.items=2310; s.stats.orders=420; s.stats.first=now-864e5*5;
   s.baskets={}; linesAt(stop).forEach((k,i)=>s.baskets[k]={c:[8,5,10,6][i],t:now});
   S.board=Array(s.cols*s.rows).fill(null);
-  for(let tent=0;tent<40;tent++){ S.orders=[]; while(S.orders.length<4) S.orders.push(newOrder());   // 4 fregueses diferentes
+  for(let tent=0;tent<2000;tent++){ S.orders=[]; while(S.orders.length<4) S.orders.push(newOrder());   // 4 fregueses diferentes
     if(new Set(S.orders.map(o=>o.who)).size===4) break; }
+  S.orders.forEach((o,i)=>{ if(i>0) delete o.rush; });   // no máximo um pedido relâmpago (o primeiro), para a tela ficar calma
   const ls=linesAt(stop), cells=[...Array(S.board.length).keys()];
   const put=(it)=>{ const i=cells.splice(Math.floor(Math.random()*cells.length),1)[0]; S.board[i]=it; };
   S.orders.slice(0,2).forEach(o=>o.items.forEach(x=>put({l:x.l,n:x.n})));   // os dois primeiros pedidos ficam prontos (borda verde)
@@ -60,7 +62,7 @@ const font='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?famil
     const shot=async (p,n)=>{ await p.waitForTimeout(700); await p.screenshot({path:TMP+`${lang}-${n}.png`}); };
     const folha=async (p,n,antes)=>{ await p.evaluate(([n,antes])=>{ if(antes) eval(antes); sheetName=n; document.getElementById('sheet').hidden=false; renderSheet(); document.getElementById('sheet').scrollTop=0; },[n,antes||'']); };
 
-    let p = await abre('', 4);
+    let p = await abre(FORA, 4);
     await shot(p,'tabuleiro');
     await p.evaluate(()=>{ homeOn=true; render(); }); await shot(p,'inicio');
     await p.evaluate(()=>{ homeOn=false; render(); });
@@ -74,7 +76,7 @@ const font='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?famil
     await p.evaluate(()=>{ evPopup(); }); await shot(p,'natal');
     await p.close();
 
-    p = await abre('', 2);      // feira concluída em Salvador: convite para viajar ao Mercado de São José (Recife), com a arte do mercado
+    p = await abre(FORA, 2);      // feira concluída em Salvador: convite para viajar ao Mercado de São José (Recife), com a arte do mercado
     await p.evaluate(()=>{ S.served=goal(S.stop); render(); travelAsk(); }); await shot(p,'mercados');
     await p.close();
   }

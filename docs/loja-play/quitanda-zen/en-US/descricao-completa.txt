@@ -26,9 +26,10 @@ In Quitanda you run a street-market stall. Drag an item onto a matching one to m
 • No losing and no failed levels: play for five minutes or a whole afternoon
 • Learn as you play at Seu Zé's Market School
 • Every market has its own calm music (you can turn it off)
+• Clearly different colors for each item line, also designed for color-blind players
 • Optional phone reminder when your baskets are full
 • Available in English and Portuguese
 
 The game is free, contains ads and offers optional in-app purchases. Some ads are optional and give rewards, such as refilling your baskets or doubling an order's payment. The shop sells bundles and an ad-free option; upgrades and decorations are bought only with in-game coins.
 
-Quitanda is a Bentevi Games title, made in Brazil.
+Quitanda is a Bentevi Apps game, made in Brazil.

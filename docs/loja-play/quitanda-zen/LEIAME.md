@@ -1,6 +1,6 @@
 # Quitanda Zen na Google Play: tudo para publicar
 
-Material da página da loja e respostas da Play Console para a **Quitanda Zen** (`com.feiraviva.quitanda`), versão **1.0.0**.
+Material da página da loja e respostas da Play Console para a **Quitanda Zen** (`com.feiraviva.quitanda`), versão **1.2.2** (na Google Play desde 01/12/2026). Imagens e textos revistos em 16/12/2026.
 
 ## Arquivos desta pasta
 
@@ -17,7 +17,7 @@ Material da página da loja e respostas da Play Console para a **Quitanda Zen** 
 | `*/descricao-completa.txt` | Descrição completa | até 4.000 caracteres |
 | `*/novidades.txt` | Notas da versão (na hora de lançar) | até 500 caracteres |
 
-As capturas mostram o jogo real, no modo de publicação (sem a Loja paga). Foram refeitas em 05/12/2026 com a arte atual (itens em 3D, mercados pintados, Natal na Feira), com Playwright, num estado de jogo avançado (nível 14, Mercado Central de Fortaleza), pelo script `gerar-imagens.js` desta pasta: `node docs/loja-play/quitanda-zen/gerar-imagens.js`. O mesmo script refaz os gráficos de destaque (normal e de Natal) e copia o ícone de `docs/arte/icones/quitanda-512.png`.
+As capturas mostram o jogo real, no modo de publicação (sem a Loja paga). Foram refeitas em 16/12/2026 com o jogo atual (cores novas das linhas, pedidos mais variados, itens em 3D, mercados pintados), com Playwright, num estado de jogo avançado (nível 14, Mercado Central de Fortaleza, 4 fregueses diferentes), pelo script `gerar-imagens.js` desta pasta: `node docs/loja-play/quitanda-zen/gerar-imagens.js`. As capturas normais simulam um dia sem evento (20/11), para servirem o ano todo; só a 7 mostra o Natal na Feira. Se o OneDrive travar um arquivo no fim (erro EPERM em `app-android/www`), as imagens já foram gravadas: rode `node app-android/scripts/copy-web.js` para devolver o `www` ao normal. O mesmo script refaz os gráficos de destaque (normal e de Natal) e copia o ícone de `docs/arte/icones/quitanda-512.png`.
 
 A política de privacidade fica em `versao-b-quitanda-zen/privacidade.html`. Depois do merge na `main`, o endereço público é:
 
@@ -128,17 +128,17 @@ Desde 03/12/2026 os IDs reais da Quitanda já estão gravados no workflow (`quit
 ### 3. Gerar o AAB
 
 **Actions → Quitanda · AAB para a Play Store → Run workflow**, informando:
-- **versao**: `1.0.0` (o que o jogador vê);
+- **versao**: a versão nova, maior que a última enviada (a 1.2.2), por exemplo `1.2.3` (o que o jogador vê);
 - **codigo**: deixe vazio (usa o número da execução) ou informe um número maior que o do último envio.
 
-No fim da execução, baixe o artefato `quitanda-aab-v1.0.0-N` (um .zip com o `.aab`). Se o nome tiver `NAO-ASSINADO`, faltam os segredos do passo 1.
+No fim da execução, baixe o artefato `quitanda-aab-v1.2.3-N` (um .zip com o `.aab`). Se o nome tiver `NAO-ASSINADO`, faltam os segredos do passo 1.
 
 Para compilar no computador: crie `app-android/android/keystore.properties` (já ignorado pelo git) com as mesmas chaves (`QUITANDA_KEYSTORE=caminho/do/arquivo.jks`, `QUITANDA_KEYSTORE_PASSWORD=...`, `QUITANDA_KEY_ALIAS=upload`, `QUITANDA_KEY_PASSWORD=...`) e rode:
 
 ```bash
 cd app-android
 npm ci
-PUBLICACAO=1 VERSAO=1.0.0 node scripts/copy-web.js && npx cap sync android
+PUBLICACAO=1 VERSAO=1.2.3 node scripts/copy-web.js && npx cap sync android
 cd android && ./gradlew bundleRelease
 ```
 
@@ -147,7 +147,7 @@ cd android && ./gradlew bundleRelease
 O `copy-web.js` com `PUBLICACAO=1` gera o jogo assim:
 - **Sem a Loja com dinheiro real.** As compras do protótipo são simuladas, e a Play proíbe vender itens digitais fora do Google Play Billing. O botão de moedas passa a abrir Melhorias. A loja volta quando a cobrança real for integrada.
 - **Sem ferramentas de teste** (os 5 toques na versão não fazem nada).
-- Versão exibida como "v1.0.0" em vez de "protótipo v0.5".
+- Versão exibida como "v1.2.3" (a informada) em vez de "protótipo v0.5".
 - **Ajustes** passa a mostrar o link da política de privacidade e, onde a lei exige, o botão "Privacidade dos anúncios".
 
 No navegador (GitHub Pages) e no APK de teste, nada muda.
@@ -162,6 +162,6 @@ No navegador (GitHub Pages) e no APK de teste, nada muda.
 
 ## Pendências conhecidas
 
-- O ícone da loja é uma ilustração pintada, enquanto os itens no jogo ainda são emojis. Quando a arte final dos itens chegar, refaça as imagens com `node docs/loja-play/quitanda-zen/gerar-imagens.js`.
+- Depois de qualquer mudança visível no jogo, refaça as imagens com `node docs/loja-play/quitanda-zen/gerar-imagens.js` e confira as 16 capturas antes de enviar.
 - Os nomes "Quitanda" e "Bentevi" ainda não foram verificados no INPI nem nas lojas.
 - Não há capturas para tablet (são opcionais). O jogo funciona em tablet, mas foi pensado para celular em pé.
