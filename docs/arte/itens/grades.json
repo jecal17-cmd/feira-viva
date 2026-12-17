@@ -362,5 +362,23 @@
   "rota/mi-4",
   "rota/mi-5",
   "rota/jangada"
+ ],
+ "rota-campo-grande": [
+  "rota/sb-1",
+  "rota/sb-2",
+  "rota/sb-3",
+  "rota/sb-4",
+  "rota/sb-5",
+  "rota/ch-1",
+  "rota/ch-2",
+  "rota/ch-3",
+  "rota/ch-4",
+  "rota/ch-5",
+  "rota/te-1",
+  "rota/te-2",
+  "rota/te-3",
+  "rota/te-4",
+  "rota/te-5",
+  "rota/chapeu"
  ]
 }
