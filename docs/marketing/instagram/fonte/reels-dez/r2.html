@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Reel R2 "Do limão ao açaí em 15 segundos" (Quitanda Zen, 30/12).
+     1) node grava_qz.js r2      -> raw/r2.webm e raw/r2.json (jogabilidade real e marcas de tempo)
+     2) node codificar.js r2.html ../../dez-2026/videos/r2-limao-ao-acai.mp4
+     Cada fusão é um trecho de 2,1 s a partir do início do arrasto, tocado a 1,4x; no fim, o açaí fica parado com a pergunta. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(../../bentevi-apps/fonte/assets/fontes/baloo-2-latin-800-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#E6F2EC}
+video{position:absolute;left:0;top:0;width:1080px;height:1920px;transform:scale(1.32);transform-origin:540px 860px}   /* aproxima o tabuleiro, como no Reel original */
+.l{position:absolute;left:60px;right:60px;bottom:330px;text-align:center;opacity:0}
+.l span{display:inline;background:#1B4A3F;color:#fff;font:800 78px/1.32 B;padding:8px 30px;border-radius:26px;box-shadow:0 10px 0 #0F3029;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+</style></head><body>
+<video id="v" src="raw/r2.webm" muted preload="auto"></video>
+<div class="l" id="l1"><span>Do limão...</span></div>
+<div class="l" id="l2"><span>...ao açaí! Até onde você chega?</span></div>
+<script>
+window.DUR = 15;
+window.SONS = [{ src: '../../audio/trilha-baiao-15s.mp3', em: 0, dur: 15, sai: 0.6 }];
+const VEL = 1.4, JAN = 2.1;
+let trechos = [];   // [início no Reel, início no bruto, fim no bruto, velocidade]
+async function prepara() {
+  const M = await (await fetch('raw/r2.json')).json(), d = M.drags;
+  let t = 0; const add = (a, b, v) => { trechos.push([t, a, b, v]); t += (b - a) / v; };
+  add(Math.max(0, M.fusoes - 1.6), d[0] - 0.2, 1);                            // o tabuleiro com os dois limões
+  for (let k = 0; k < d.length - 1; k++) add(d[k] - 0.2, d[k] - 0.2 + JAN, VEL);   // uma fusão por trecho
+  add(d[d.length - 1] - 0.2, M.fim, VEL);                                     // a última: nasce o açaí
+  trechos.fim = t;
+}
+const pronto = new Promise(r => { v.addEventListener('loadeddata', r, { once: true }); }).then(prepara);
+function fonte(t) {
+  for (const [ini, a, b, vel] of trechos) if (t >= ini && t < ini + (b - a) / vel) return a + (t - ini) * vel;
+  const u = trechos[trechos.length - 1]; return u[2] - 0.05;                     // depois do fim: quadro parado
+}
+const vis = (el, t, a, b, f = 0.25) => { el.style.opacity = t < a || t > b ? 0 : Math.min(1, (t - a) / f, (b - t) / f); };
+window.pose = async t => {
+  await pronto;
+  const alvo = fonte(t);
+  if (Math.abs(v.currentTime - alvo) > 0.001) { v.currentTime = alvo; await new Promise(r => v.addEventListener('seeked', r, { once: true })); }
+  vis(l1, t, 0.15, 2.6); vis(l2, t, 12.3, 15.5);
+};
+</script></body></html>

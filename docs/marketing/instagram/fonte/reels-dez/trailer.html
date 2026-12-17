@@ -1,0 +1,111 @@
+<!doctype html>
+<!-- Trailer "Sabe aquele cheirinho de feira?" (Quitanda Zen, Reel de 25/12, 30 s).
+     A base é o trailer de 10/12 (trailer/base-2026-12-10.mp4): a banca, a animação das fusões, "Sem pressa" e o
+     fechamento continuam dele, com a trilha e os efeitos originais. As cenas de 11 s a 17,3 s, que mostram telas
+     do jogo, são refeitas aqui com as capturas atuais (trailer/cap-*.jpg, saídas de gerar-imagens.js da Play):
+       11,0 a 14,7 s  fundo verde: celular sobe com o tabuleiro ("Atenda a freguesia"), troca para a Turma da Feira
+                      e quatro personagens aparecem em volta ("Faça amizade com a Turma da Feira")
+       14,7 a 17,3 s  fundo creme: os 12 mercados passam em cartões (0,2 s cada) sobre o Mapa das Feiras
+     Gerar: node codificar.js trailer.html ../../dez-2026/videos/2-trailer-cheirinho-30s.mp4 -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(../../bentevi-apps/fonte/assets/fontes/baloo-2-latin-800-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fffaea}
+#o{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.cena{position:absolute;inset:0;overflow:hidden;opacity:0}
+#A{background:radial-gradient(ellipse 120% 70% at 50% 42%,#3f9569 0%,#3e9469 55%,#2e7652 100%)}
+#A::after{content:"";position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(rgba(31,90,64,0),#1f5a40 85%)}
+#B{background:radial-gradient(ellipse 110% 80% at 50% 45%,#fffaea 0%,#fffaea 60%,#ece5d3 100%)}
+.veu{position:absolute;inset:0;background:#fffaea;opacity:0;z-index:9}
+.pilula{position:absolute;left:50%;transform:translateX(-50%);background:#fff;border-radius:42px;box-shadow:0 10px 24px rgba(0,0,0,.14);
+  color:#274a44;font:800 78px/1.06 B;text-align:center;padding:26px 46px 30px;white-space:nowrap;opacity:0}
+.cel{position:absolute;border-radius:64px;background:#14382f;padding:16px;box-shadow:0 34px 60px rgba(0,0,0,.32);z-index:2}
+.cel .tela{position:relative;width:100%;height:100%;border-radius:50px;overflow:hidden;background:#e6f2ec}
+.cel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.av{position:absolute;width:250px;height:250px;border-radius:50%;background:#f6eedc;border:9px solid #fff;overflow:hidden;
+  box-shadow:0 16px 30px rgba(0,0,0,.28);z-index:3;transform:scale(0)}
+.av img{position:absolute;left:-12%;top:-4%;width:124%}
+.cartao{position:absolute;left:50%;top:445px;width:850px;transform-origin:50% 0;background:#fff;padding:18px 18px 20px;border-radius:14px;
+  box-shadow:0 20px 40px rgba(60,40,10,.18);z-index:1}
+.cartao .img{width:100%;aspect-ratio:1.78;border-radius:6px;background-size:cover;background-position:center}
+.rot{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);background:#1f4a40;color:#fff;font:800 40px/1 B;padding:14px 30px 16px;border-radius:30px;white-space:nowrap}
+#toldo{position:absolute;left:0;top:0;z-index:20}
+</style></head><body>
+<video id="o" src="trailer/base-2026-12-10.mp4" muted preload="auto"></video>
+
+<div class="cena" id="A">
+  <div class="pilula" id="a1" style="top:146px">Atenda a freguesia</div>
+  <div class="pilula" id="a2" style="top:112px;font-size:70px">Faça amizade com<br>a Turma da Feira</div>
+  <div class="cel" id="celA" style="left:150px;top:405px;width:748px;height:1330px"><div class="tela">
+    <img src="trailer/cap-tabuleiro.jpg"><img id="turma" src="trailer/cap-turma.jpg" style="opacity:0"></div></div>
+  <div class="av" id="v-ze" style="left:12px;top:1480px"><img src="../../../../../versao-b-quitanda-zen/personagens/ze.webp"></div>
+  <div class="av" id="v-mingau" style="left:20px;top:1060px"><img src="../../../../../versao-b-quitanda-zen/personagens/mingau.webp"></div>
+  <div class="av" id="v-bia" style="left:812px;top:1420px"><img src="../../../../../versao-b-quitanda-zen/personagens/bia.webp"></div>
+  <div class="av" id="v-tonho" style="left:820px;top:980px"><img src="../../../../../versao-b-quitanda-zen/personagens/tonho.webp"></div>
+  <div class="veu" id="veuA"></div>
+</div>
+
+<div class="cena" id="B">
+  <div class="pilula" id="b1" style="top:112px;font-size:70px">Viaje por 12 mercados<br>do Brasil</div>
+  <div class="cartao" id="cart"><div class="img" id="mimg"></div><div class="rot" id="mrot"></div></div>
+  <div class="cel" id="celB" style="left:292px;top:1000px;width:464px;height:828px;padding:13px;border-radius:52px"><div class="tela" style="border-radius:40px">
+    <img src="trailer/cap-mapa.jpg"></div></div>
+</div>
+<canvas id="toldo" width="1080" height="74"></canvas>
+
+<script>
+window.DUR = 30;
+window.SONS = [{ src: 'trailer/base-2026-12-10.mp4', em: 0, dur: 30 }];   // trilha e efeitos do trailer original
+window.PICO = 0.95;
+const MERCADOS = [['Ver-o-Peso','Belém','01-ver-o-peso-belem'],['Mercado Adolpho Lisboa','Manaus','02-mercado-adolpho-lisboa-manaus'],
+ ['Feira de São Joaquim','Salvador','03-feira-de-sao-joaquim-salvador'],['Mercado de São José','Recife','04-mercado-de-sao-jose-recife'],
+ ['Mercado Central','Fortaleza','05-mercado-central-fortaleza'],['Feira Central','Campo Grande','06-feira-central-campo-grande'],
+ ['Mercadão','São Paulo','07-mercadao-sao-paulo'],['Mercado Central','Belo Horizonte','08-mercado-central-belo-horizonte'],
+ ['Feira de São Cristóvão','Rio de Janeiro','09-feira-de-sao-cristovao-rio-de-janeiro'],['Mercado Público','Porto Alegre','10-mercado-publico-porto-alegre'],
+ ['Mercado Público','Florianópolis','11-mercado-publico-florianopolis'],['Mercado Municipal','Curitiba','12-mercado-municipal-curitiba']];
+// pré-carrega as artes dos mercados
+const urlM = m => `../../../../../versao-b-quitanda-zen/mercados/${m}.webp`;
+const imgs = Promise.all(MERCADOS.map(m => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = urlM(m[2]); })));
+const A_INI = 10.97, B_INI = 14.72, B_FIM = 17.40, VOLTA = 0.08;   // em 17,40 s o original já está na banca
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), rampa = (t, a, b) => cl((t - a) / (b - a));
+const saida = x => 1 - Math.pow(1 - x, 3);
+const volta = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };   // passa um pouco e volta
+const pop = (t, a) => { const x = rampa(t, a, a + 0.26); return x <= 0 ? 0 : volta(x); };
+const pronto = Promise.all([new Promise(r => o.addEventListener('loadeddata', r, { once: true })), imgs]);
+const tctx = toldo.getContext('2d');
+let ultimoM = -1;
+
+window.pose = async t => {
+  await pronto;
+  if (Math.abs(o.currentTime - t) > 0.001) { o.currentTime = Math.min(t, o.duration - 0.02); await new Promise(r => o.addEventListener('seeked', r, { once: true })); }
+  const emA = t >= A_INI && t < B_INI, emB = t >= B_INI && t < B_FIM + VOLTA;
+  A.style.opacity = emA ? 1 : 0;
+  B.style.opacity = emB ? (t < B_FIM ? 1 : 1 - rampa(t, B_FIM, B_FIM + VOLTA)) : 0;
+  // o toldo do alto vem do vídeo original (mesmo desenho e mesmas transições)
+  tctx.clearRect(0, 0, 1080, 74); if (emA || emB) tctx.drawImage(o, 0, 0, 1080, 74, 0, 0, 1080, 74);
+  toldo.style.opacity = emB && t >= B_FIM ? 1 - rampa(t, B_FIM, B_FIM + VOLTA) : 1;
+
+  if (emA) {
+    veuA.style.opacity = 0.62 * (1 - rampa(t, A_INI, A_INI + 0.24));
+    const s = rampa(t, A_INI, A_INI + 0.30), y = t < A_INI + 0.30 ? (1 - volta(s)) * 1500 : 0;
+    celA.style.transform = `translateY(${y}px)`;
+    a1.style.opacity = rampa(t, 11.10, 11.28) * (1 - rampa(t, 12.95, 13.08));
+    a1.style.transform = `translateX(-50%) scale(${0.94 + 0.06 * saida(rampa(t, 11.10, 11.30))})`;
+    a2.style.opacity = rampa(t, 13.00, 13.20);
+    a2.style.transform = `translateX(-50%) scale(${0.94 + 0.06 * saida(rampa(t, 13.00, 13.22))})`;
+    turma.style.opacity = rampa(t, 12.95, 13.20);
+    [['v-ze', 13.30], ['v-mingau', 13.55], ['v-bia', 13.75], ['v-tonho', 13.95]].forEach(([id, a]) => {
+      document.getElementById(id).style.transform = `scale(${pop(t, a)})`; });
+  }
+  if (emB) {
+    const c = saida(rampa(t, B_INI, B_INI + 0.33)), z = 0.30 + 0.70 * c + 0.07 * rampa(t, B_INI + 0.33, B_FIM);
+    cart.style.transform = `translateX(-50%) scale(${z})`;
+    cart.style.opacity = rampa(t, B_INI, B_INI + 0.05);
+    const k = cl(Math.floor((t - 15.03) / 0.2), 0, 11);
+    if (k !== ultimoM) { ultimoM = k; const m = MERCADOS[k]; mimg.style.backgroundImage = `url(${urlM(m[2])})`; mrot.textContent = `${k + 1}. ${m[0]} · ${m[1]}`; }
+    mrot.style.opacity = rampa(t, 14.98, 15.06);
+    celB.style.transform = `translateY(${(1 - saida(rampa(t, 14.90, 15.10))) * 950}px)`;
+    b1.style.opacity = rampa(t, 14.82, 15.00);
+    b1.style.transform = `translateX(-50%) scale(${0.94 + 0.06 * saida(rampa(t, 14.82, 15.02))})`;
+  }
+};
+</script></body></html>
