@@ -14,7 +14,7 @@ Atualizado por `atualizar_status.py`. ✅ = imagem já no jogo · ⬜ = falta ge
 |---|---|---|
 | Mercados | 12 de 12 | 0 |
 | Itens do tabuleiro | 104 de 104 | 0 |
-| Itens da Rota das Feiras | 75 de 75 | 0 |
+| Itens da Rota das Feiras | 90 de 90 | 0 |
 | Personagens | 28 de 28 | 0 |
 | Decoração da banca | 12 de 12 | 0 |
 
@@ -251,7 +251,7 @@ Na versão em inglês, os nomes tipicamente brasileiros ficam em português e ga
 
 ## Itens da Rota das Feiras (15 linhas × 5 níveis = 75)
 
-A Versão A tem itens próprios do Ver-o-Peso, de Manaus, de Salvador, de Recife e de Fortaleza. Ficam em `versao-a-rota-das-feiras/itens/`; o código no jogo é o mesmo da coluna *Arquivo* (por exemplo, `ac-1`). Mesmo estilo 3D dos itens da Quitanda. Alguns reaproveitam imagens da Quitanda.
+A Versão A tem itens próprios do Ver-o-Peso, de Manaus, de Salvador, de Recife, de Fortaleza e de Campo Grande. Ficam em `versao-a-rota-das-feiras/itens/`; o código no jogo é o mesmo da coluna *Arquivo* (por exemplo, `ac-1`). Mesmo estilo 3D dos itens da Quitanda. Alguns reaproveitam imagens da Quitanda.
 
 ### Açaí (`ac`)
 
@@ -418,6 +418,40 @@ Arte própria, gerada em 17/12/2026 numa grade 4 × 4 com o Nano Banana pelo Gem
 | 3 | `rota/itens/mi-3.png` | Cuscuz | Cuscuz | ✅ |
 | 4 | `rota/itens/mi-4.png` | Pamonha | Pamonha | ✅ |
 | 5 | `rota/itens/mi-5.png` | Mungunzá | Mungunzá | ✅ |
+
+### Feira Central de Campo Grande
+
+Arte própria, gerada em 17/12/2026 numa grade 4 × 4 com o Nano Banana pelo Gemini, **em fundo magenta liso** para o recorte por cor (`referencias/grade-rota-campo-grande.png`, lote `rota-campo-grande` em `itens/grades.json`, prompt em `prompt-nano-banana-campo-grande.md`). A 16ª casa é um chapéu de peão (`itens/chapeu.webp`). A trilha e a poeira da comitiva (`comitiva-1..5`) e a boiada do chefe (`comitiva.webp`) ficam em `versao-a-rota-das-feiras/obstaculos/` (originais em `docs/arte/obstaculos/comitiva-original.png` e `boiada-original.png`).
+
+#### Sobá (`sb`)
+
+| Nível | Arquivo | Português | Inglês | Arte |
+|---|---|---|---|---|
+| 1 | `rota/itens/sb-1.png` | Ovos | Eggs | ✅ |
+| 2 | `rota/itens/sb-2.png` | Macarrão de sobá | Sobá noodles | ✅ |
+| 3 | `rota/itens/sb-3.png` | Omelete em tiras | Omelette strips | ✅ |
+| 4 | `rota/itens/sb-4.png` | Caldo de sobá | Sobá broth | ✅ |
+| 5 | `rota/itens/sb-5.png` | Tigela de sobá | Bowl of sobá | ✅ |
+
+#### Chipa (`ch`)
+
+| Nível | Arquivo | Português | Inglês | Arte |
+|---|---|---|---|---|
+| 1 | `rota/itens/ch-1.png` | Polvilho | Tapioca starch | ✅ |
+| 2 | `rota/itens/ch-2.png` | Queijo meia-cura | Semi-cured cheese | ✅ |
+| 3 | `rota/itens/ch-3.png` | Massa de chipa | Chipa dough | ✅ |
+| 4 | `rota/itens/ch-4.png` | Chipa | Chipa | ✅ |
+| 5 | `rota/itens/ch-5.png` | Cesta de chipas | Basket of chipas | ✅ |
+
+#### Tereré (`te`)
+
+| Nível | Arquivo | Português | Inglês | Arte |
+|---|---|---|---|---|
+| 1 | `rota/itens/te-1.png` | Folha de erva-mate | Yerba mate leaves | ✅ |
+| 2 | `rota/itens/te-2.png` | Erva para tereré | Ground yerba mate | ✅ |
+| 3 | `rota/itens/te-3.png` | Garrafa de água gelada | Jug of ice water | ✅ |
+| 4 | `rota/itens/te-4.png` | Guampa de tereré | Tereré horn cup | ✅ |
+| 5 | `rota/itens/te-5.png` | Roda de tereré | Tereré set | ✅ |
 
 ## Personagens (28)
 

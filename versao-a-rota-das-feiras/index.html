@@ -297,6 +297,21 @@ button.pill{cursor:pointer}
 .sub .tide.ventot{color:#2F7F8A}
 .order.troca{position:relative;border-color:#2F8A6B;background:color-mix(in srgb,#7FD1A8 16%,var(--panel));box-shadow:0 0 0 2px color-mix(in srgb,#7FD1A8 55%,transparent)}
 .order .ttl.trc{background:#2F8A6B}
+/* Campo Grande: fila impaciente (prazo em todo pedido), tigela da Dona Keiko e trilha/poeira da comitiva pantaneira */
+.order.keiko{position:relative;border-color:#B5452E;background:color-mix(in srgb,#F4A26B 16%,var(--panel));box-shadow:0 0 0 2px color-mix(in srgb,#F4A26B 55%,transparent)}
+.order .ttl.kei{background:#B5452E}
+.order.fila .ttl{background:#6C5BB5}.order.fila .ttl.low{background:#C8321E;animation:hint .9s ease-in-out infinite}
+.cell.trilha:not(.sun):not(.shade){background:var(--ob,none) center/var(--obz,100%) no-repeat,url(obstaculos/comitiva-1.webp) center/104% no-repeat,var(--hole)}
+.cell.trilha:not(.has):not(.crate):not(.sun):not(.shade){animation:trilha 1.4s steps(1) infinite}
+@keyframes trilha{0%{background-image:url(obstaculos/comitiva-1.webp)}50%{background-image:url(obstaculos/comitiva-2.webp)}}
+.cell.has.trilha:not(.sun):not(.shade){background:linear-gradient(color-mix(in srgb,var(--cell) 50%,transparent),color-mix(in srgb,var(--cell) 50%,transparent)),url(obstaculos/comitiva-1.webp) center/104% no-repeat,var(--hole)}
+.cell.trilha{box-shadow:inset 0 0 0 2px color-mix(in srgb,#9A6A3A 60%,transparent)}
+.cell.trilha.logo{animation:logot .9s ease-in-out infinite}
+@keyframes logot{50%{box-shadow:inset 0 0 0 3px #9A6A3A}}
+.cell.poeira{background:url(obstaculos/comitiva-4.webp) center/104% no-repeat,var(--hole)}
+.cell.has.poeira{background:linear-gradient(color-mix(in srgb,var(--cell) 40%,transparent),color-mix(in srgb,var(--cell) 40%,transparent)),url(obstaculos/comitiva-4.webp) center/104% no-repeat,var(--hole)}
+.cell.poeira::after{content:"🐂";position:absolute;left:4%;top:2%;font-size:calc(var(--cs)*.26);z-index:2}
+.sub .tide.filat{color:#6C5BB5}.sub .tide.boit{color:#8A5A2B}
 .order.flor{position:relative;border-color:#C33C7A;background:color-mix(in srgb,#F08DB6 14%,var(--panel));box-shadow:0 0 0 2px color-mix(in srgb,#F08DB6 50%,transparent)}
 .order .ttl.flr{background:#C33C7A}
 .order.flor .need{gap:5px;font-size:19px}
@@ -448,6 +463,10 @@ const CIRANDA_EVERY=3, FLOR_BONUS=1, GALO_EVERY=5, DESP_N=2;
 // em algo), troca do Seu Cícero (entrega 1 item e ele deixa no tabuleiro 1 item de outra linha, 1 nível acima, até TROCA_MAX)
 // e a Regata de jangadas do chefe (a cada JANGADA_EVERY turnos o vento sopra o tabuleiro inteiro, alternando o lado).
 const VENTO_EVERY=3, TROCA_MAX=4, JANGADA_EVERY=4;
+// Campo Grande (seção 3.20): fila impaciente (todo pedido comum tem prazo; se vence, o freguês vai embora e a fase perde
+// turnos), tigela da Dona Keiko (3 itens, um de cada linha, +KEIKO_BONUS turnos) e a comitiva pantaneira do chefe
+// (a cada COMITIVA_EVERY turnos a boiada passa numa coluna e a poeira prende os itens dali por POEIRA_LEN turnos).
+const KEIKO_BONUS=2, COMITIVA_EVERY=4, POEIRA_LEN=3, SOBA_PRAZO=1.5;
 // Linhas do Ver-o-Peso (documento de design, seção 3.2): [emoji provisório, nome pt, nome en]
 const LINES={
  ac:{name:['Açaí','Açaí'],hue:285,it:[['🍇','Cacho de açaí','Açaí bunch'],['🫐','Fruto','Açaí berries'],['🥣','Polpa','Açaí pulp'],['🥤','Açaí batido','Blended açaí'],['🍧','Tigela de açaí com tapioca','Açaí bowl with tapioca']]},
@@ -468,6 +487,10 @@ const LINES={
  // Mercado Central de Fortaleza. Arte própria (grade em docs/arte/referencias/grade-rota-fortaleza.png; prompts em docs/arte/prompt-nano-banana-fortaleza.md).
  cj:{name:['Caju','Cashew'],hue:15,it:[['🍎','Caju','Cashew apple'],['🥜','Castanha de caju','Raw cashew nuts'],['🥣','Castanha torrada','Roasted cashews'],['🍾','Cajuína','Cajuína'],['🍯','Doce de caju','Cashew apples in syrup']]},
  cg:{name:['Caranguejo','Crab'],hue:205,it:[['🦀','Caranguejo-uçá','Mangrove crab'],['🦀','Caranguejo cozido','Boiled crab'],['🐚','Casquinha de caranguejo','Stuffed crab shell'],['🍲','Caldo de caranguejo','Crab broth'],['🍽️','Caranguejada','Crab feast']]},
+ // Feira Central de Campo Grande. Arte própria (grade em docs/arte/referencias/grade-rota-campo-grande.png; prompts em docs/arte/prompt-nano-banana-campo-grande.md).
+ sb:{name:['Sobá','Sobá'],hue:40,it:[['🥚','Ovos','Eggs'],['🍜','Macarrão de sobá','Sobá noodles'],['🍳','Omelete em tiras','Omelette strips'],['🍲','Caldo de sobá','Sobá broth'],['🍜','Tigela de sobá','Bowl of sobá']]},
+ ch:{name:['Chipa','Chipa'],hue:30,it:[['🌾','Polvilho','Tapioca starch'],['🧀','Queijo meia-cura','Semi-cured cheese'],['🫓','Massa de chipa','Chipa dough'],['🥯','Chipa','Chipa'],['🧺','Cesta de chipas','Basket of chipas']]},
+ te:{name:['Tereré','Tereré'],hue:120,it:[['🌿','Folha de erva-mate','Yerba mate leaves'],['🍃','Erva para tereré','Ground yerba mate'],['🧊','Garrafa de água gelada','Jug of ice water'],['🥤','Guampa de tereré','Tereré horn cup'],['🧉','Roda de tereré','Tereré set']]},
  mi:{name:['Milho','Corn'],hue:50,it:[['🌽','Espiga de milho','Ear of corn'],['🌾','Flocão','Corn flakes'],['🍰','Cuscuz','Cuscuz'],['🫔','Pamonha','Pamonha'],['🥣','Mungunzá','Mungunzá']]}
 };
 // Explicações curtas (só em inglês) dos nomes mantidos em português. Chave: linha + nível.
@@ -481,7 +504,9 @@ const GLOSS={ac1:'berries of an Amazonian palm',pe5:'layered dish of shredded sa
  qc2:'clarified butter sold in bottles in the Northeast',qc3:'firm, squeaky cheese that grills without melting',qc4:'firm cooked cheese from the backlands, golden and creamy',qc5:'fried banana topped with grilled cheese, sugar and cinnamon',
  cn2:'solid block of raw cane sugar',cn3:'thick molasses from the old sugar mills',cn5:'rolled cake with paper-thin layers and guava paste',
  cj4:'clear, golden cashew-apple drink from Piauí and Ceará',cj5:'whole cashew apples slowly cooked in syrup',cg5:'a table full of boiled crabs, eaten with wooden mallets',
- mi2:'coarse corn flakes for steaming cuscuz',mi3:'Northeastern steamed corn cake, eaten with butter',mi4:'sweet corn paste cooked inside the corn husk',mi5:'white hominy cooked in sweet milk with cinnamon (called canjica in the South)'};
+ mi2:'coarse corn flakes for steaming cuscuz',mi3:'Northeastern steamed corn cake, eaten with butter',mi4:'sweet corn paste cooked inside the corn husk',mi5:'white hominy cooked in sweet milk with cinnamon (called canjica in the South)',
+ sb5:'noodle soup brought by Okinawan immigrants, a Campo Grande classic',ch3:'dough of tapioca starch, cheese, egg and fat',ch4:'baked cheese bread from the Paraguayan border, often ring-shaped',ch5:'a basket of chipas, sold warm at the market',
+ te4:'a cup made of cattle horn, for drinking tereré',te5:'tereré: yerba mate with ice-cold water, shared in a circle'};
 // Fases: 7 por mercado (6 normais + chefe), em sequência; m = mercado (índice em MARKETS). O índice global da fase é a
 // chave do progresso (S.best, S.cards, painel), então fases novas entram sempre no fim da lista.
 // goals: orders (entregar pedidos), make (criar item), clear (limpar obstáculos).
@@ -535,10 +560,20 @@ const PHASES=[
  {m:4,name:['Troca do Seu Cícero','Seu Cícero’s swap'],turns:16,lines:['cj','cg','mi'],items:9,lv:[2,3],two:.2,crate:2,mold:0,troca:{every:4,lv:[1,3],first:1},goals:[{t:'troca',n:2},{t:'orders',n:5}],tut:'troca'},
  {m:4,name:['Ventania','Gale'],turns:23,lines:['cj','cg','mi'],items:12,lv:[2,3],two:.2,crate:2,mold:0,vento:[{r:1,dir:1},{r:5,dir:-1}],goals:[{t:'make',l:'mi',lv:5,n:1}],tut:'ventos'},
  {m:4,name:['Sol na Beira-Mar','Sun on the Beira-Mar'],turns:23,lines:['cj','cg','mi'],items:12,lv:[2,4],two:.3,crate:5,mold:0,vento:[{r:3,dir:1}],sun:{w:2,x:0,step:4},troca:{every:6,lv:[2,4]},goals:[{t:'orders',n:7},{t:'clear',n:4}],tut:'cajuina'},
- {m:4,name:['Chefe: Regata de jangadas','Boss: Jangada regatta'],turns:21,lines:['cj','cg','mi'],items:12,lv:[2,4],two:.3,crate:3,mold:0,sun:{w:2,x:2,step:4},troca:{every:5,lv:[2,3]},goals:[{t:'orders',n:8},{t:'troca',n:2}],boss:'jangada',tut:'jangada'}
+ {m:4,name:['Chefe: Regata de jangadas','Boss: Jangada regatta'],turns:21,lines:['cj','cg','mi'],items:12,lv:[2,4],two:.3,crate:3,mold:0,sun:{w:2,x:2,step:4},troca:{every:5,lv:[2,3]},goals:[{t:'orders',n:8},{t:'troca',n:2}],boss:'jangada',tut:'jangada'},
+ // Feira Central de Campo Grande: abre ao vencer o chefe de Fortaleza. Linhas Sobá, Chipa e Tereré; selo Sobá.
+ // fila: fila impaciente (todo pedido comum tem prazo de ttl turnos; se vence, o freguês vai embora e a fase perde perda turnos).
+ // keiko: tigela da Dona Keiko (1 item de cada linha, de lv[0] a lv[1]; chega every turnos depois da anterior).
+ {m:5,name:['Bom dia, Campo Grande','Good morning, Campo Grande'],turns:16,lines:['sb','ch'],items:7,lv:[2,3],two:0,crate:2,mold:0,goals:[{t:'orders',n:5}],tut:'campogrande'},
+ {m:5,name:['Fila impaciente','The impatient line'],turns:18,lines:['sb','ch'],items:8,lv:[2,3],two:.1,crate:2,mold:0,fila:{ttl:8,perda:1},goals:[{t:'orders',n:6}],tut:'fila'},
+ {m:5,name:['Chegou o tereré','Here comes the tereré'],turns:18,lines:['sb','ch','te'],items:10,lv:[2,3],two:.15,crate:3,mold:0,fila:{ttl:8,perda:2},goals:[{t:'make',l:'te',lv:4,n:1}],tut:'terere'},
+ {m:5,name:['Tigela da Dona Keiko','Dona Keiko’s bowl'],turns:19,lines:['sb','ch','te'],items:10,lv:[2,3],two:.2,crate:2,mold:0,keiko:{every:5,lv:[1,3],first:1},goals:[{t:'keiko',n:2},{t:'orders',n:4}],tut:'keiko'},
+ {m:5,name:['Sobá na feira','Sobá at the market'],turns:23,lines:['sb','ch','te'],items:12,lv:[2,3],two:.2,crate:2,mold:0,fila:{ttl:9,perda:2},goals:[{t:'make',l:'sb',lv:5,n:1}]},
+ {m:5,name:['Feirona de sábado','Saturday market'],turns:26,lines:['sb','ch','te'],items:12,lv:[2,4],two:.3,crate:5,mold:0,fila:{ttl:8,perda:2},keiko:{every:7,lv:[2,3]},goals:[{t:'orders',n:7},{t:'clear',n:4}],tut:'soba'},
+ {m:5,name:['Chefe: Comitiva pantaneira','Boss: Pantanal cattle drive'],turns:26,lines:['sb','ch','te'],items:12,lv:[2,4],two:.3,crate:2,mold:0,fila:{ttl:9,perda:2},keiko:{every:6,lv:[2,3]},goals:[{t:'orders',n:7},{t:'keiko',n:1}],boss:'comitiva',tut:'comitiva'}
 ];
-const OPEN_M=5;                                                     // mercados jogáveis neste teste: Ver-o-Peso, Manaus, Salvador, Recife e Fortaleza
-const BOSS_IC={tide:'🌊',rios:'🌊',saveiro:'⛵',galo:'🐓',jangada:'🌬️'}, bossIc=c=>BOSS_IC[c.boss]||'🌊';
+const OPEN_M=6;                                                     // mercados jogáveis neste teste: Ver-o-Peso, Manaus, Salvador, Recife, Fortaleza e Campo Grande
+const BOSS_IC={tide:'🌊',rios:'🌊',saveiro:'⛵',galo:'🐓',jangada:'🌬️',comitiva:'🐂'}, bossIc=c=>BOSS_IC[c.boss]||'🌊';
 const SEAL_TUT=PHASES.findIndex(c=>c.tut==='seal');
 const mOf=i=>PHASES[i].m||0, phasesOf=m=>PHASES.map((_,i)=>i).filter(i=>mOf(i)===m), firstOf=m=>phasesOf(m)[0], bossOf=m=>phasesOf(m).find(i=>PHASES[i].boss);
 const mLines=m=>[...new Set(phasesOf(m).flatMap(i=>PHASES[i].lines))];
@@ -600,6 +635,18 @@ const TUT={
    'Now there are <b>two wind strips</b>, and one blows the opposite way (check the arrows). Both blow together every 3 turns.']],
  cajuina:['🍹',['Selo Cajuína','Cajuína Seal'],['Entregue 3 itens de nível 5 de cada linha de Fortaleza no espaço <b>🏅 Selo</b> e vença o chefe para ganhar o Selo <b>Cajuína</b>: no começo de cada fase, o <b>primeiro obstáculo</b> do tabuleiro some (o caixote abre e deixa o item).',
    'Deliver 3 level 5 items of each Fortaleza line to the <b>🏅 Seal</b> slot and beat the boss to earn the <b>Cajuína</b> Seal: at the start of every level, the <b>first obstacle</b> on the board disappears (the crate opens and leaves its item).']],
+ campogrande:['🐆',['Feira Central de Campo Grande','Feira Central de Campo Grande'],['Bem-vindo a Campo Grande! As linhas aqui são <b>Sobá</b>, <b>Chipa</b> e, a partir da fase 3, <b>Tereré</b>. Aqui o freguês tem pressa: logo vai aparecer a fila impaciente, e a Dona Keiko vai pedir tigelas completas.',
+   'Welcome to Campo Grande! The item lines here are <b>Sobá</b>, <b>Chipa</b> and, from level 3, <b>Tereré</b>. Customers here are in a hurry: the impatient line is coming soon, and Dona Keiko will ask for full bowls.']],
+ fila:['⏱️',['Fila impaciente','The impatient line'],['Agora <b>todo pedido tem prazo</b> (⏱️). A cada cesto, o prazo cai 1 turno. Se chegar a zero, o freguês <b>vai embora</b> e a fase <b>perde turnos</b> (o número aparece no topo). Atenda primeiro quem está com pressa.',
+   'Now <b>every order has a deadline</b> (⏱️). Each basket tap takes 1 turn off it. If it hits zero, the customer <b>leaves</b> and the level <b>loses turns</b> (the number shows at the top). Serve the most impatient first.']],
+ terere:['🧉',['Chegou o tereré','Here comes the tereré'],['O <b>Tereré</b> entra no mercado: erva-mate com água bem gelada, tomado numa guampa e passado de mão em mão. No calor de Mato Grosso do Sul, é a bebida da roda de conversa.',
+   '<b>Tereré</b> arrives at the market: yerba mate with ice-cold water, drunk from a horn cup and passed from hand to hand. In Mato Grosso do Sul’s heat, it’s the drink of every chat circle.']],
+ keiko:['🍜',['Tigela da Dona Keiko','Dona Keiko’s bowl'],['A Dona Keiko, do sobá, pede uma <b>tigela completa</b>: <b>1 item de cada linha</b>, todos de uma vez. Ela não tem pressa e não entra na fila. Completou a tigela? <b>+2 turnos</b> e moedas em dobro.',
+   'Dona Keiko, the sobá cook, asks for a <b>full bowl</b>: <b>1 item from each line</b>, all at once. She’s in no hurry and doesn’t join the line. Fill the bowl for <b>+2 turns</b> and double coins.']],
+ soba:['🍜',['Selo Sobá','Sobá Seal'],['Entregue 3 itens de nível 5 de cada linha de Campo Grande no espaço <b>🏅 Selo</b> e vença o chefe para ganhar o Selo <b>Sobá</b>: os pedidos com prazo (a fila impaciente e a Dona Dadá) esperam <b>50% mais</b>.',
+   'Deliver 3 level 5 items of each Campo Grande line to the <b>🏅 Seal</b> slot and beat the boss to earn the <b>Sobá</b> Seal: orders with a deadline (the impatient line and Dona Dadá) wait <b>50% longer</b>.']],
+ comitiva:['🐂',['Chefe: Comitiva pantaneira','Boss: Pantanal cattle drive'],['Uma comitiva vem do Pantanal tocando a boiada! A coluna com <b>pegadas</b> é o caminho: a cada 4 turnos o gado passa por ela e a <b>poeira prende os itens</b> dali por 3 turnos (não andam, não juntam e não são entregues). Depois, a comitiva escolhe outra coluna. E a fila continua impaciente.',
+   'A cattle drive is coming in from the Pantanal! The column with <b>hoofprints</b> is the trail: every 4 turns the herd goes through it and the <b>dust holds the items</b> there for 3 turns (they can’t move, merge or be delivered). Then the drive picks another column. And the line is still impatient.']],
  jangada:['🌬️',['Chefe: Regata de jangadas','Boss: Jangada regatta'],['É dia de regata na praia do Mucuripe! A cada 4 turnos as jangadas passam e <b>o vento sopra o tabuleiro inteiro</b>: todos os itens deslizam até encostar em algo. A direção <b>alterna</b>: primeiro para a direita, depois para a esquerda. O contador mostra para onde vai a próxima rajada.',
    'It’s regatta day on Mucuripe beach! Every 4 turns the jangadas sail by and <b>the wind blows across the whole board</b>: every item slides until it bumps into something. The direction <b>alternates</b>: first right, then left. The counter shows where the next gust goes.']]
 };
@@ -748,7 +795,36 @@ const CARDS=[
  {mk:4,em:'🌬️',t:['Regata de jangadas','Jangada regatta'],p:['Litoral do Ceará','Ceará’s coast'],
   f:['Corrida de jangadas a vela, com as velas brancas enchendo o horizonte.','A race of sailing jangadas, their white sails filling the horizon.'],
   m:['Em várias praias do Ceará, as colônias de pescadores organizam regatas que viram festa na areia. O jangadeiro lê o vento e as ondas para ganhar velocidade, o mesmo saber que usa para voltar do mar com o peixe.',
-   'On many of Ceará’s beaches, fishing communities hold regattas that turn into a party on the sand. The fisherman reads the wind and the waves to gain speed, the same skill he uses to get home from the sea with the catch.']}
+   'On many of Ceará’s beaches, fishing communities hold regattas that turn into a party on the sand. The fisherman reads the wind and the waves to gain speed, the same skill he uses to get home from the sea with the catch.']},
+ // Feira Central de Campo Grande. Textos a validar com pesquisa e revisão local antes de publicar.
+ {mk:5,em:'🐆',t:['Feira Central','Feira Central'],p:['Campo Grande (MS)','Campo Grande, Mato Grosso do Sul'],
+  f:['Feira coberta ao lado da antiga estação ferroviária, aberta do fim da tarde até a noite.','A covered market next to the old railway station, open from late afternoon into the night.'],
+  m:['Nasceu como feira livre nas primeiras décadas do século 20, perto dos trilhos, e mudou de lugar algumas vezes até ganhar prédio próprio. Hoje é ponto de encontro das famílias, com bancas de sobá, espetinho, artesanato e frutas.',
+   'It began as an open-air market in the early 20th century, near the tracks, and moved a few times before getting its own building. Today it’s where families meet, with stalls of sobá, skewers, crafts and fruit.']},
+ {mk:5,em:'⏱️',t:['Estrada de ferro','The railway'],p:['Campo Grande (MS)','Campo Grande, Mato Grosso do Sul'],
+  f:['A cidade cresceu com a chegada da Estrada de Ferro Noroeste do Brasil, no começo do século 20.','The city grew with the arrival of the Noroeste do Brasil railway in the early 20th century.'],
+  m:['Os trilhos ligavam o interior de São Paulo à fronteira com a Bolívia. Com o trem chegaram trabalhadores de muitos lugares, entre eles imigrantes japoneses de Okinawa, que trouxeram o sobá.',
+   'The tracks linked inland São Paulo to the Bolivian border. The train brought workers from many places, among them Japanese immigrants from Okinawa, who brought sobá with them.']},
+ {mk:5,em:'🧉',t:['Tereré','Tereré'],p:['Mato Grosso do Sul','Mato Grosso do Sul'],
+  f:['Erva-mate com água bem gelada, tomada numa guampa e passada de mão em mão.','Yerba mate with ice-cold water, drunk from a horn cup and passed from hand to hand.'],
+  m:['Vem dos povos guarani e é parte da vida na fronteira com o Paraguai. Na roda, quem serve enche a guampa para cada um; recusar é só dizer “obrigado”. No Paraguai, os saberes do tereré são Patrimônio Cultural Imaterial da Humanidade pela UNESCO.',
+   'It comes from the Guarani peoples and is part of life on the Paraguayan border. In the circle, the server refills the cup for each person; to pass, you just say “thank you”. In Paraguay, tereré traditions are on UNESCO’s list of Intangible Cultural Heritage.']},
+ {mk:5,em:'🍜',t:['Sobá','Sobá'],p:['Feira Central, Campo Grande (MS)','Feira Central, Campo Grande'],
+  f:['Macarrão em caldo quente com omelete em tiras, carne e cebolinha, servido em tigelas grandes.','Noodles in hot broth with omelette strips, meat and scallions, served in big bowls.'],
+  m:['Foi trazido por imigrantes de Okinawa e ganhou jeito sul-mato-grossense, com shoyu e pimenta à vontade. Na Feira Central, as barracas de sobá enchem as mesas toda noite, e o prato é patrimônio cultural de Campo Grande.',
+   'It was brought by immigrants from Okinawa and took on a local style, with soy sauce and chili to taste. At the Feira Central, sobá stalls fill the tables every night, and the dish is part of Campo Grande’s cultural heritage.']},
+ {mk:5,em:'🥯',t:['Chipa','Chipa'],p:['Fronteira com o Paraguai','Paraguayan border'],
+  f:['Pãozinho de polvilho e queijo, assado em forma de argola ou ferradura.','A little bread of tapioca starch and cheese, baked in a ring or horseshoe shape.'],
+  m:['É prima do pão de queijo e chegou a Mato Grosso do Sul pela fronteira com o Paraguai, onde é vendida quentinha em cestos por chipeiras nas ruas e nos ônibus.',
+   'It’s a cousin of pão de queijo and came to Mato Grosso do Sul across the Paraguayan border, where chipa sellers carry it warm in baskets through the streets and onto buses.']},
+ {mk:5,em:'🐊',t:['Pantanal','Pantanal'],p:['Mato Grosso do Sul e Mato Grosso','Mato Grosso do Sul and Mato Grosso'],
+  f:['A maior planície alagável do planeta, cheia de jacarés, tuiuiús, capivaras e onças.','The largest tropical wetland on the planet, full of caimans, jabiru storks, capybaras and jaguars.'],
+  m:['Na época das chuvas, os rios transbordam e cobrem os campos; na seca, a água recua e deixa pastos verdes. A vida das fazendas, do gado e dos peões segue esse vai e vem das águas.',
+   'In the rainy season, the rivers overflow and cover the fields; in the dry season, the water recedes and leaves green pastures. Life on the ranches, for the cattle and for the cowboys follows that ebb and flow.']},
+ {mk:5,em:'🐂',t:['Comitiva pantaneira','Pantanal cattle drive'],p:['Pantanal (MS)','Pantanal, Mato Grosso do Sul'],
+  f:['Grupo de peões a cavalo que leva o gado por dias de uma fazenda a outra.','A group of cowboys on horseback who drive cattle for days from one ranch to another.'],
+  m:['À frente vai o ponteiro, tocando o berrante, uma corneta de chifre que guia a boiada. À noite, a comitiva acampa, faz comida no fogo de chão e passa a guampa de tereré na roda.',
+   'Up front rides the lead hand, blowing the berrante, a horn trumpet that guides the herd. At night, the drive camps, cooks over a ground fire and passes the tereré cup around.']}
 ];
 // Cada cartão pertence a uma fase (ph = índice em PHASES). Os do Ver-o-Peso e de Manaus seguem a posição na lista; os
 // demais mercados seguem a ordem das suas fases (as do evento ficam no meio de PHASES e não têm cartão).
@@ -757,7 +833,7 @@ const cardOf=i=>CARDS.find(c=>c.ph===i);
 // Selos de Domínio (seção 3.5). Neste teste só o do Ver-o-Peso pode ser conquistado.
 const SELOS=[['🍇',['Força do Açaí','Açaí Power'],['+3 turnos em toda fase','+3 turns on every level']],['🥤',['Guaraná','Guaraná'],['a cada 10 fusões, +1 turno','+1 turn every 10 merges']],
  ['🌴',['Dendê','Dendê'],['a 1ª fusão de cada fase sobe +1 nível extra','the first merge of each level jumps 1 extra level']],['🥩',['Carne de Sol','Carne de Sol'],['despensa com 2 vagas fora do tabuleiro','a pantry with 2 spaces off the board']],
- ['🍹',['Cajuína','Cajuína'],['o 1º obstáculo de cada fase some no começo','the first obstacle of each level is gone from the start']],['🍜',['Sobá','Sobá'],['pedidos ganham +50% de prazo','orders get 50% more time']],
+ ['🍹',['Cajuína','Cajuína'],['o 1º obstáculo de cada fase some no começo','the first obstacle of each level is gone from the start']],['🍜',['Sobá','Sobá'],['pedidos com prazo esperam 50% mais','orders with a deadline wait 50% longer']],
  ['🥪',['Mortadela','Mortadella'],['25% de chance de item nível 2 grátis ao entregar','25% chance of a free level 2 item when delivering']],['🧀',['Queijo Minas','Queijo Minas'],['1 Caldeirão grátis por fase','1 free Cauldron per level']],
  ['🪗',['Forró','Forró'],['3 fusões seguidas sem colher devolvem 1 turno','3 merges in a row without picking give back 1 turn']],['🧉',['Chimarrão','Chimarrão'],['obstáculos congelados por 2 turnos no início','obstacles frozen for the first 2 turns']],
  ['🦪',['Pérola','Pearl'],['5% de chance de a fusão sair +1 nível','5% chance a merge goes up an extra level']],['🌰',['Pinhão','Pinhão'],['pedidos exigem 1 item a menos (mínimo 1)','orders need 1 item less (minimum 1)']]];
@@ -849,7 +925,23 @@ const INFO={
  mi2:['O flocão é o milho seco moído em flocos grossos. Molhado com água e sal, vai para o cuscuzeiro, uma panela com fundo furado que cozinha no vapor.','Flocão is dried corn ground into coarse flakes. Moistened with water and salt, it goes into the cuscuzeiro, a pot with a holed bottom that steams it.'],
  mi3:['O cuscuz nordestino sai do cuscuzeiro em forma de cúpula e é comido no café da manhã com manteiga, ovo, queijo coalho ou carne de sol.','Northeastern cuscuz comes out of the steamer as a dome and is eaten for breakfast with butter, egg, queijo coalho or carne de sol.'],
  mi4:['A massa de milho verde ralado é cozida dentro da própria palha, amarrada com tiras da folha. Pode ser doce ou salgada, com queijo.','A paste of grated green corn is cooked inside the husk itself, tied with strips of leaf. It can be sweet or savory, with cheese.'],
- mi5:['No Nordeste, mungunzá é o milho branco cozido no leite com açúcar, coco e canela. No Sul e no Sudeste, o mesmo doce se chama canjica.','In the Northeast, mungunzá is white hominy cooked in milk with sugar, coconut and cinnamon. In the South and Southeast, the same sweet is called canjica.']
+ mi5:['No Nordeste, mungunzá é o milho branco cozido no leite com açúcar, coco e canela. No Sul e no Sudeste, o mesmo doce se chama canjica.','In the Northeast, mungunzá is white hominy cooked in milk with sugar, coconut and cinnamon. In the South and Southeast, the same sweet is called canjica.'],
+ // Feira Central de Campo Grande. Textos a validar com pesquisa e revisão local.
+ sb1:['Os ovos viram uma omelete fininha, cortada em tiras, que vai por cima do sobá.','The eggs become a thin omelette, cut into strips, that goes on top of the sobá.'],
+ sb2:['O macarrão do sobá é de trigo, mais grosso que o lámen. Em Campo Grande, há fábricas que fazem o macarrão só para as barracas da feira.','Sobá noodles are made of wheat, thicker than ramen. In Campo Grande, some factories make noodles just for the market stalls.'],
+ sb3:['A omelete em tiras dá cor ao prato. Junto vão a carne de porco ou de boi e muita cebolinha.','The omelette strips add color to the dish. With them go pork or beef and plenty of scallions.'],
+ sb4:['O caldo ferve por horas com ossos e temperos. Na mesa, cada um põe shoyu, gengibre e pimenta a gosto.','The broth simmers for hours with bones and seasoning. At the table, everyone adds soy sauce, ginger and chili to taste.'],
+ sb5:['A tigela de sobá é o prato mais famoso da Feira Central: tem versão pequena, média e grande, e quem vai à cidade costuma provar.','The bowl of sobá is the Feira Central’s most famous dish: it comes small, medium and large, and visitors to the city usually try it.'],
+ ch1:['O polvilho é a goma da mandioca, seca e moída. É ele que deixa a chipa elástica por dentro.','Polvilho is cassava starch, dried and ground. It’s what makes chipa chewy inside.'],
+ ch2:['O queijo meia-cura, um pouco mais firme que o fresco, dá o sabor salgado e a casquinha dourada.','Semi-cured cheese, a little firmer than fresh, gives the salty flavor and the golden crust.'],
+ ch3:['A massa leva polvilho, queijo, ovo, leite e gordura, e é sovada até ficar lisa.','The dough takes tapioca starch, cheese, egg, milk and fat, and is kneaded until smooth.'],
+ ch4:['Assada em forma de argola, ferradura ou bolinha, a chipa é comida no café da manhã e no lanche, de preferência ainda quente.','Baked as a ring, a horseshoe or a little ball, chipa is eaten for breakfast or a snack, ideally still warm.'],
+ ch5:['Na fronteira, as chipeiras vendem chipa em cestos cobertos com pano, que guardam o calor por horas.','On the border, chipa sellers carry them in cloth-covered baskets that keep them warm for hours.'],
+ te1:['A erva-mate é uma árvore nativa da região sul da América do Sul. As folhas são colhidas, secas e moídas.','Yerba mate is a tree native to southern South America. Its leaves are picked, dried and ground.'],
+ te2:['A erva do tereré é moída mais grossa e muitas vezes misturada com ervas como hortelã ou capim-limão.','Yerba for tereré is ground coarser and is often mixed with herbs such as mint or lemongrass.'],
+ te3:['A garrafa térmica, muitas vezes forrada de couro, mantém a água bem gelada no calor do Mato Grosso do Sul.','The insulated jug, often covered in leather, keeps the water ice-cold in Mato Grosso do Sul’s heat.'],
+ te4:['A guampa é feita de chifre de boi, lixado e enfeitado. A bomba de metal tem um filtro na ponta para a erva não subir.','The guampa is made from cattle horn, sanded and decorated. The metal straw has a filter at the end so the leaves stay down.'],
+ te5:['A roda de tereré junta amigos e família: quem serve enche a guampa e passa para cada pessoa, sempre na mesma ordem.','A tereré circle brings friends and family together: the server fills the cup and passes it to each person, always in the same order.']
 };
 // Clientes (aba do Álbum): mercado de origem (índice de MARKETS, -1 = viaja com você), ocupação e frase. Mesmos personagens da Quitanda.
 const QUEM={
@@ -922,7 +1014,7 @@ const TOOLS={hammer:['🔨',['Martelo','Hammer'],['remove um item ou obstáculo'
 // Ferramentas que aparecem: o Toldo só depois de Salvador aberto (no mercado) e só nas fases com sol (na fase).
 const toolShow=(k,c)=>k!=='toldo'||(c?!!c.sun:mOpen(2)||(S.tools.toldo||0)>0);
 const toolEm=k=>k==='toldo'?'<img class="ii" src="itens/toldo.webp" alt="" draggable="false">':TOOLS[k][0];
-const MAX_CONT=2, ORDER_COIN=2; const orderPay=o=>o.items.reduce((a,x)=>a+ORDER_COIN*x.n,0)*(o.dada||o.flor||o.troca?2:1);                       // continuações por fase ao ficar sem turnos; moedas por nível de item entregue
+const MAX_CONT=2, ORDER_COIN=2; const orderPay=o=>o.items.reduce((a,x)=>a+ORDER_COIN*x.n,0)*(o.dada||o.flor||o.troca||o.keiko?2:1);                       // continuações por fase ao ficar sem turnos; moedas por nível de item entregue
 // Loja: compras com dinheiro real (simuladas neste protótipo), de US$ 0,50 a US$ 9,99. Selos e cartões nunca são vendidos.
 // UNIT é o valor de referência de cada coisa comprada avulsa; serve para calcular a economia dos kits.
 const UNIT={coins:.5/150,hammer:.33,pot:.33,turns:.5};
@@ -1190,14 +1282,16 @@ function setLang(l){ LANG=l; S.opts.lang=l; applyLang(); render(); }
 
 /* ===================== FASE ===================== */
 function newOrder(){
-  const c=P.cfg, f=pick(FACES.filter(x=>!(c.dada&&x[0]==='dada')&&!((c.flor||c.m===3)&&x[0]==='flor')&&!((c.troca||c.m===4)&&x[0]==='cicero'))), o={id:P.nextId++,face:f[0],who:f[1],items:[]}, k=Math.random()<c.two?2:1;
+  const c=P.cfg, f=pick(FACES.filter(x=>!(c.dada&&x[0]==='dada')&&!((c.flor||c.m===3)&&x[0]==='flor')&&!((c.troca||c.m===4)&&x[0]==='cicero')&&!((c.keiko||c.m===5)&&x[0]==='keiko'))), o={id:P.nextId++,face:f[0],who:f[1],items:[]}, k=Math.random()<c.two?2:1;
   if(S.met&&!S.met[f[0]]) S.met[f[0]]=1;   // o cliente entra no Álbum (aba Clientes)
   for(let j=0;j<k;j++) o.items.push({l:pick(c.lines),n:rint(c.lv[0],c.lv[1]),done:false});
+  if(c.fila){ o.fila=true; o.ttl=prazo(c.fila.ttl); }                  // Campo Grande: fila impaciente
   return o;
 }
 // Pedido da Dona Dadá: 2 itens de linhas diferentes, prazo de ttl turnos; vale +2 turnos e moedas em dobro.
+const prazo=t=>P&&P.soba?Math.round(t*SOBA_PRAZO):t;                     // Selo Sobá: prazos 50% maiores
 function newDada(){ const d=P.cfg.dada, ls=P.cfg.lines.slice().sort(()=>Math.random()-.5).slice(0,2);
-  return {id:P.nextId++,face:'dada',who:'Dona Dadá',dada:true,ttl:d.ttl,items:ls.map(l=>({l,n:rint(d.lv[0],d.lv[1]),done:false}))}; }
+  return {id:P.nextId++,face:'dada',who:'Dona Dadá',dada:true,ttl:prazo(d.ttl),items:ls.map(l=>({l,n:rint(d.lv[0],d.lv[1]),done:false}))}; }
 function addDada(){ // ocupa o lugar do pedido com menos itens já entregues
   const dn=o=>o.items.filter(x=>x.done).length, k=P.orders.reduce((b,o,j)=>b<0||dn(o)<dn(P.orders[b])?j:b,-1);
   P.orders[k]=newDada(); }
@@ -1216,6 +1310,10 @@ function newTroca(){ const d=P.cfg.troca; return {id:P.nextId++,face:'cicero',wh
 function addTroca(){ // ocupa o lugar do pedido comum com menos itens já entregues
   const dn=o=>o.items.filter(x=>x.done).length, k=P.orders.reduce((b,o,j)=>o.dada||o.flor?b:b<0||dn(o)<dn(P.orders[b])?j:b,-1);
   if(k>=0) P.orders[k]=newTroca(); }
+// Tigela da Dona Keiko (Campo Grande): 1 item de cada linha da fase, todos de uma vez; sem prazo; +KEIKO_BONUS turnos.
+function newKeiko(){ const d=P.cfg.keiko; return {id:P.nextId++,face:'keiko',who:'Dona Keiko',keiko:true,items:P.cfg.lines.map(l=>({l,n:rint(d.lv[0],d.lv[1]),done:false}))}; }
+function addKeiko(){ const dn=o=>o.items.filter(x=>x.done).length, k=P.orders.reduce((b,o,j)=>o.dada||o.flor||o.troca?b:b<0||dn(o)<dn(P.orders[b])?j:b,-1);
+  if(k>=0) P.orders[k]=newKeiko(); }
 function pagaTroca(it){ const ls=P.cfg.lines.filter(l=>l!==it.l), l=pick(ls.length?ls:P.cfg.lines), n=Math.min(TROCA_MAX,it.n+1), e=[];
   P.board.forEach((x,k)=>{ if(free(k)) e.push(k); });
   if(e.length){ const k=pick(e); P.board[k]={l,n}; popAt=k; return item(l,n)[1]; }
@@ -1226,13 +1324,14 @@ function startPhase(i){
   for(let k=0;k<(c.engr||0);k++) b[pick(free())]=engr(c,2);
   for(let k=0;k<c.mold;k++){ const e=free().filter(x=>x<COLS*(ROWS-1)&&(c.boss!=='rios'||(x%COLS&&x%COLS<COLS-1))); b[pick(e)]={o:'mold'}; }
   for(let k=0;k<c.items;k++) b[pick(free())]={l:pick(c.lines),n:Math.random()<.65?1:2};
-  const seal=sealOn(0), guar=sealOn(1), dende=sealOn(2), carne=sealOn(3), cajuina=sealOn(4); if(!c.ev) curM=mOf(i);
-  P={i,cfg:c,board:b,turns:c.turns+(seal?3:0),seal,guar,dende,dendeOk:false,carne,desp:carne?Array(DESP_N).fill(null):null,florAt:c.flor&&!c.flor.first?c.flor.every:0,cajuina,trocaAt:c.troca&&!c.troca.first?c.troca.every:0,soprou:null,girou:null,evOk:!!(c.ev&&evAtivo()),merges:0,used:0,goals:c.goals.map(g=>({...g,p:0})),orders:[],nextId:1,tide:0,shade:[],toolsUsed:0,cont:0,earned:0,armed:null,over:null};
+  const seal=sealOn(0), guar=sealOn(1), dende=sealOn(2), carne=sealOn(3), cajuina=sealOn(4), soba=sealOn(5); if(!c.ev) curM=mOf(i);
+  P={i,cfg:c,board:b,turns:c.turns+(seal?3:0),seal,guar,dende,dendeOk:false,carne,desp:carne?Array(DESP_N).fill(null):null,florAt:c.flor&&!c.flor.first?c.flor.every:0,cajuina,soba,keikoAt:c.keiko&&!c.keiko.first?c.keiko.every:0,boiCol:c.boss==='comitiva'?rint(1,COLS-2):-1,poeira:0,poeiraCol:-1,trocaAt:c.troca&&!c.troca.first?c.troca.every:0,soprou:null,girou:null,evOk:!!(c.ev&&evAtivo()),merges:0,used:0,goals:c.goals.map(g=>({...g,p:0})),orders:[],nextId:1,tide:0,shade:[],toolsUsed:0,cont:0,earned:0,armed:null,over:null};
   if(evDiaEsp('12-25')){ P.turns+=3; setTimeout(()=>toast(tr('🎄 Feliz Natal: +3 turnos hoje!','🎄 Merry Christmas: +3 turns today!')),400); }
   while(P.orders.length<3) P.orders.push(newOrder());
   if(c.dada&&c.dada.first) addDada();
   if(c.flor&&c.flor.first) addFlor();
   if(c.troca&&c.troca.first) addTroca();
+  if(c.keiko&&c.keiko.first) addKeiko();
   if(cajuina){ const k=b.findIndex(x=>x&&x.o);                         // Selo Cajuína: o 1º obstáculo do tabuleiro some
     if(k>=0){ const x=b[k]; b[k]=x.u?{...x.u}:null; setTimeout(()=>toast(tr('🍹 Selo Cajuína: um obstáculo a menos','🍹 Cajuína Seal: one obstacle fewer')),400); } }
   if(c.tut==='solanda'&&!S.seen.solanda) S.tools.toldo=(S.tools.toldo||0)+2;          // presente do tutorial do Toldo
@@ -1241,7 +1340,8 @@ function startPhase(i){
   render();
 }
 // Água dos chefes: a maré (Ver-o-Peso) alaga a fileira de baixo; o Encontro das Águas (Manaus), as duas colunas das pontas.
-const flooded=i=>P.tide>0&&(P.cfg.boss==='rios'?(i%COLS===0||i%COLS===COLS-1):i>=COLS*(ROWS-1));
+const flooded=i=>P.tide>0&&(P.cfg.boss==='rios'?(i%COLS===0||i%COLS===COLS-1):i>=COLS*(ROWS-1))||poeirento(i);
+const poeirento=i=>P.poeira>0&&i%COLS===P.poeiraCol;                         // Campo Grande: poeira da comitiva prende a coluna
 const waterBoss=c=>c.boss==='tide'||c.boss==='rios';
 // Engradado de coco: caixote reforçado (hp = fusões ao lado que faltam); guarda um Coco seco (ou um item da fase).
 const engr=(c,hp)=>({o:'engr',hp,u:c.lines.includes('cc')&&hp>1?{l:'cc',n:2}:{l:pick(c.lines),n:Math.random()<.7?1:2}});
@@ -1281,7 +1381,7 @@ function spawn(l){
   if(P.used%MOLD_EVERY===0){ const c=[]; P.board.forEach((x,k)=>{ if(x&&x.o==='mold') for(const j of nbrs(k)){ const y=P.board[j]; if(isItem(y)&&!y.m&&!c.includes(j)) c.push(j); } });
     if(c.length){ P.board[pick(c)].m=true; toast(tr('Um item ficou mofado 🦠','An item got moldy 🦠')); } }
   if(waterBoss(P.cfg)){ if(P.tide>0) P.tide--; else if(P.used%TIDE_EVERY===0){ P.tide=TIDE_LEN; toast(P.cfg.boss==='rios'?tr('Os rios subiram nas pontas! 🌊','The rivers rose at the edges! 🌊'):tr('A maré subiu! 🌊','The tide is in! 🌊')); } }
-  salvadorTick(); recifeTick(); fortalezaTick();
+  salvadorTick(); recifeTick(); fortalezaTick(); campoGrandeTick();
   sel=null; dsel=null; checkEnd();
 }
 // Um turno em Salvador: o sol anda e esquenta, a Dona Dadá espera (ou chega) e o saveiro descarrega.
@@ -1329,6 +1429,19 @@ function fortalezaTick(){
   if(mov.length) P.soprou={cells:mov,dir:lado};
   if(c.troca&&!P.orders.some(o=>o.troca)&&P.used>=P.trocaAt){ addTroca(); toast(tr('🔁 O Seu Cícero chegou propondo uma troca!','🔁 Seu Cícero is here with a swap!')); }
 }
+// Campo Grande: a fila impaciente perde paciência; a Dona Keiko chega; a comitiva passa na coluna da trilha e levanta poeira.
+function campoGrandeTick(){
+  const c=P.cfg;
+  if(c.fila){ let foi=0; P.orders.forEach((o,j)=>{ if(o.fila&&--o.ttl<=0){ P.orders[j]=newOrder(); foi++; } });
+    if(foi){ const p=Math.min(c.fila.perda*foi,Math.max(0,P.turns-P.used)); P.turns-=p; P.filaFx=p;
+      toast(tr(`⏱️ ${foi>1?`${foi} fregueses cansaram`:'Um freguês cansou'} de esperar e ${foi>1?'foram':'foi'} embora: −${p} ${turnsW(p)}`,`⏱️ ${foi>1?`${foi} customers`:'A customer'} got tired of waiting and left: −${p} ${turnsW(p)}`)); } }
+  if(c.keiko&&!P.orders.some(o=>o.keiko)&&P.used>=P.keikoAt){ addKeiko(); toast(tr('🍜 A Dona Keiko chegou pedindo uma tigela completa!','🍜 Dona Keiko is here for a full bowl!')); }
+  if(c.boss==='comitiva'){
+    if(P.poeira>0&&--P.poeira===0) P.poeiraCol=-1;
+    if(P.used%COMITIVA_EVERY===0){ P.poeira=POEIRA_LEN; P.poeiraCol=P.boiCol; obsQ.push({t:'comitiva',col:P.boiCol,d:0});
+      const ant=P.boiCol; do{ P.boiCol=rint(0,COLS-1); }while(Math.abs(P.boiCol-ant)<2);
+      toast(tr('🐂 A comitiva passou! A poeira prende a coluna por 3 turnos.','🐂 The cattle drive went by! The dust holds that column for 3 turns.')); } }
+}
 const matches=(o,it)=>{ if(o.flor){ const x=florNow(o); return x&&x.l===it.l&&x.n===it.n?x:undefined; } return o.items.find(x=>!x.done&&x.l===it.l&&x.n===it.n); };
 // Despensa (Selo Carne de Sol): vagas fora do tabuleiro. Posições da despensa são 'd0', 'd1'; as do tabuleiro, números.
 const atP=i=>typeof i==='string'?P.desp[+i.slice(1)]:P.board[i];
@@ -1347,6 +1460,7 @@ function deliver(i,id){
     if(nx) toast(tr(`🧵 Maria Flor: +${FLOR_BONUS} turno. Agora ela quer ${item(nx.l,nx.n)[1]}`,`🧵 Maria Flor: +${FLOR_BONUS} turn. Now she wants ${item(nx.l,nx.n)[1]}`)); }
   if(o.items.every(x=>x.done)){ if(!o.troca) progress('orders'); /* a troca do Seu Cícero não é venda: só conta como troca */ const co=orderPay(o); S.coins+=co; P.earned+=co; P.orders[P.orders.indexOf(o)]=newOrder(); Sfx.tocar('pedido');
     if(o.dada){ progress('dada'); P.turns+=DADA_BONUS; P.dadaFx=1; toast(tr(`👩🏾‍🍳 Dona Dadá: +${DADA_BONUS} turnos · +${co} 🪙`,`👩🏾‍🍳 Dona Dadá: +${DADA_BONUS} turns · +${co} 🪙`)); }
+    else if(o.keiko){ progress('keiko'); P.turns+=KEIKO_BONUS; P.keikoFx=1; P.keikoAt=P.used+P.cfg.keiko.every; toast(tr(`🍜 Tigela da Dona Keiko completa: +${KEIKO_BONUS} turnos · +${co} 🪙`,`🍜 Dona Keiko’s bowl is full: +${KEIKO_BONUS} turns · +${co} 🪙`)); }
     else if(o.troca){ progress('troca'); P.trocaAt=P.used+P.cfg.troca.every; const dado=pagaTroca(nd);
       toast(dado?tr(`🔁 Troca feita! O Seu Cícero deixou ${dado} · +${co} 🪙`,`🔁 Swap done! Seu Cícero left ${dado} · +${co} 🪙`):tr(`🔁 Troca feita! Sem espaço no tabuleiro: +1 turno · +${co} 🪙`,`🔁 Swap done! No room on the board: +1 turn · +${co} 🪙`)); }
     else if(o.flor){ progress('flor'); P.florAt=P.used+P.cfg.flor.every; toast(tr(`🧵 Encomenda da Maria Flor completa: +${co} 🪙`,`🧵 Maria Flor’s order complete: +${co} 🪙`)); }
@@ -1434,9 +1548,9 @@ function loseModal(){
    <button class="btn${can?' ghosty':''}" data-act="phase:${P.i}">${tr('Tentar de novo','Try again')}</button><button class="btn ghosty" data-act="go:market">${tr('Voltar ao mercado','Back to the market')}</button>
    <p class="note">${tr('Dica: gaste turnos só com o que falta para o objetivo 🎯 e junte três de uma vez quando puder.','Tip: spend turns only on what the goal 🎯 still needs, and merge three at once when you can.')}</p>`);
 }
-const goalFull=g=>g.t==='orders'?tr(`Entregar ${g.n} pedidos`,`Fill ${g.n} orders`):g.t==='troca'?(g.n>1?tr(`Fazer ${g.n} trocas com o Seu Cícero`,`Make ${g.n} swaps with Seu Cícero`):tr('Fazer a troca com o Seu Cícero','Make the swap with Seu Cícero')):g.t==='flor'?(g.n>1?tr(`Completar ${g.n} encomendas da Maria Flor`,`Complete ${g.n} of Maria Flor’s orders`):tr('Completar a encomenda da Maria Flor','Complete Maria Flor’s order')):g.t==='dada'?tr(`Atender ${g.n} pedidos da Dona Dadá`,`Serve ${g.n} of Dona Dadá’s orders`):g.t==='clear'?tr(`Limpar ${g.n} obstáculos`,`Clear ${g.n} obstacles`):tr(`Criar ${item(g.l,g.lv)[1]} (nível ${g.lv})`,`Make ${item(g.l,g.lv)[1]} (level ${g.lv})`);
-function goalText(g){ return g.t==='orders'?tr('Entregar pedidos','Fill orders'):g.t==='troca'?tr('Trocas do Seu Cícero','Seu Cícero’s swaps'):g.t==='flor'?tr('Encomendas da Maria Flor','Maria Flor’s orders'):g.t==='dada'?tr('Pedidos da Dona Dadá','Dona Dadá’s orders'):g.t==='clear'?tr('Limpar obstáculos','Clear obstacles'):tr('Criar ','Make ')+item(g.l,g.lv)[1]; }
-function goalIcon(g){ return g.t==='orders'?'🧺':g.t==='troca'?fc('cicero'):g.t==='flor'?fc('flor'):g.t==='dada'?fc('dada'):g.t==='clear'?'🧹':item(g.l,g.lv)[0]; }
+const goalFull=g=>g.t==='orders'?tr(`Entregar ${g.n} pedidos`,`Fill ${g.n} orders`):g.t==='keiko'?(g.n>1?tr(`Completar ${g.n} tigelas da Dona Keiko`,`Fill ${g.n} of Dona Keiko’s bowls`):tr('Completar a tigela da Dona Keiko','Fill Dona Keiko’s bowl')):g.t==='troca'?(g.n>1?tr(`Fazer ${g.n} trocas com o Seu Cícero`,`Make ${g.n} swaps with Seu Cícero`):tr('Fazer a troca com o Seu Cícero','Make the swap with Seu Cícero')):g.t==='flor'?(g.n>1?tr(`Completar ${g.n} encomendas da Maria Flor`,`Complete ${g.n} of Maria Flor’s orders`):tr('Completar a encomenda da Maria Flor','Complete Maria Flor’s order')):g.t==='dada'?tr(`Atender ${g.n} pedidos da Dona Dadá`,`Serve ${g.n} of Dona Dadá’s orders`):g.t==='clear'?tr(`Limpar ${g.n} obstáculos`,`Clear ${g.n} obstacles`):tr(`Criar ${item(g.l,g.lv)[1]} (nível ${g.lv})`,`Make ${item(g.l,g.lv)[1]} (level ${g.lv})`);
+function goalText(g){ return g.t==='orders'?tr('Entregar pedidos','Fill orders'):g.t==='troca'?tr('Trocas do Seu Cícero','Seu Cícero’s swaps'):g.t==='keiko'?tr('Tigelas da Dona Keiko','Dona Keiko’s bowls'):g.t==='flor'?tr('Encomendas da Maria Flor','Maria Flor’s orders'):g.t==='dada'?tr('Pedidos da Dona Dadá','Dona Dadá’s orders'):g.t==='clear'?tr('Limpar obstáculos','Clear obstacles'):tr('Criar ','Make ')+item(g.l,g.lv)[1]; }
+function goalIcon(g){ return g.t==='orders'?'🧺':g.t==='troca'?fc('cicero'):g.t==='keiko'?fc('keiko'):g.t==='flor'?fc('flor'):g.t==='dada'?fc('dada'):g.t==='clear'?'🧹':item(g.l,g.lv)[0]; }
 /* ---------- Loja (compras simuladas) ---------- */
 const usd=v=>LANG==='en'?'$'+v.toFixed(2):'US$ '+v.toFixed(2).replace('.',',');
 /* ===================== COMPRAS (mesmo código nos dois jogos) =====================
@@ -1573,6 +1687,7 @@ function render(){ if(S&&S.ev) evFab();
   if(obsQ.length){ const q=obsQ; obsQ=[]; if(screen==='game') requestAnimationFrame(()=>q.forEach(fxObs)); }
   if(screen==='game'&&P&&P.dadaFx){ P.dadaFx=0; requestAnimationFrame(()=>fxTurns(null,DADA_BONUS)); }
   if(screen==='game'&&P&&P.florFx){ P.florFx=0; requestAnimationFrame(()=>fxTurns(null,FLOR_BONUS)); }
+  if(screen==='game'&&P&&P.keikoFx){ P.keikoFx=0; requestAnimationFrame(()=>fxTurns(null,KEIKO_BONUS)); }
   save();
 }
 const ALB_CO=100;
@@ -1647,7 +1762,7 @@ function mapHtml(){
    <div class="map">${mapSvg()}<div class="legend">${REGN.map((r,i)=>`<span><i style="background:var(--r${i})"></i>${tx(r)}</span>`).join('')}</div></div>
     ${MARKETS.slice(0,OPEN_M).map((f,m)=>mOpen(m)?`<button class="row${m===([...Array(OPEN_M).keys()].reverse().find(mOpen)||0)?' cur':''}" data-act="mk:${m}">${tileHtml(f)}<div><b>${f.n}</b> · ${f.c} (${f.uf})<p>${starsM(m)}/${phasesOf(m).length*3} ⭐ · ${tr(`${phasesOf(m).length} fases com chefe`,`${phasesOf(m).length} levels with a boss`)}</p></div><span class="btn sm">${tr('Jogar','Play')}</span></button>`
       :`<button class="row lock" data-act="mlocked:${m}">${tileHtml(f,'lock')}<div><b>${f.n}</b> · ${f.c} (${f.uf})<p>${tr(`Abre ao vencer o chefe de ${MARKETS[m-1].n}.`,`Opens when you beat the ${MARKETS[m-1].n} boss.`)}</p></div></button>`).join('')}
-    ${MARKETS.slice(OPEN_M).map(f=>`<div class="row lock">${tileHtml(f,'lock')}<div><b>${f.n}</b> · ${f.c} (${f.uf})<p>${tr('Em breve. Neste teste estão abertos o Ver-o-Peso, Manaus, Salvador, Recife e Fortaleza.','Coming soon. Ver-o-Peso, Manaus, Salvador, Recife and Fortaleza are open in this test.')}</p></div></div>`).join('')}
+    ${MARKETS.slice(OPEN_M).map(f=>`<div class="row lock">${tileHtml(f,'lock')}<div><b>${f.n}</b> · ${f.c} (${f.uf})<p>${tr('Em breve. Neste teste estão abertos o Ver-o-Peso, Manaus, Salvador, Recife, Fortaleza e Campo Grande.','Coming soon. Ver-o-Peso, Manaus, Salvador, Recife, Fortaleza and Campo Grande are open in this test.')}</p></div></div>`).join('')}
    <p class="note">${tr('No jogo completo, sair do Norte vai pedir 30 ⭐ e cada mercado abre ao vencer o chefe do anterior.','In the full game, leaving the North will take 30 ⭐ and each market opens when you beat the previous boss.')}</p>`;
 }
 function marketHtml(){
@@ -1672,11 +1787,12 @@ function gameHtml(){
   const soprou=P.soprou, soprS=new Set(soprou?soprou.cells:[]); P.soprou=null;
   const vl=VENTO_EVERY-P.used%VENTO_EVERY, jl=JANGADA_EVERY-P.used%JANGADA_EVERY, jd=Math.floor((P.used+jl)/JANGADA_EVERY)%2?1:-1;
   const tr0=c.troca&&!P.orders.some(o=>o.troca)?Math.max(1,P.trocaAt-P.used):0;
+  const ke0=c.keiko&&!P.orders.some(o=>o.keiko)?Math.max(1,P.keikoAt-P.used):0, boi=c.boss==='comitiva', bl0=COMITIVA_EVERY-P.used%COMITIVA_EVERY;
   const dcur=dsel!=null&&P.desp?P.desp[dsel]:null;
   // O espaço do Selo só aparece a partir da fase que o explica (Pirarucu de casaca); antes era um quadro sem sentido.
   const selo=P.i>=SEAL_TUT||unlocked(SEAL_TUT);
   // O que falta para vencer ganha destaque: pedidos, obstáculos ou a linha do item a criar.
-  const ordKey=P.goals.some(g=>(g.t==='orders'||g.t==='dada'||g.t==='flor'||g.t==='troca')&&!goalDone(g)), clrKey=P.goals.some(g=>g.t==='clear'&&!goalDone(g)), mk=P.goals.find(g=>g.t==='make'&&!goalDone(g));
+  const ordKey=P.goals.some(g=>(g.t==='orders'||g.t==='dada'||g.t==='flor'||g.t==='troca'||g.t==='keiko')&&!goalDone(g)), clrKey=P.goals.some(g=>g.t==='clear'&&!goalDone(g)), mk=P.goals.find(g=>g.t==='make'&&!goalDone(g));
   const tl=TIDE_EVERY-P.used%TIDE_EVERY;
   const rios=c.boss==='rios', tide=waterBoss(c)?(P.tide>0?`<span class="tide">🌊 ${rios?tr('Rios cheios','Rivers up'):tr('Maré alta','High tide')}: ${P.tide} ${turnsW(P.tide)}</span>`:`<span class="tide">🌊 ${rios?tr(`Rios sobem em ${tl}`,`Rivers rise in ${tl}`):tr(`Maré sobe em ${tl}`,`Tide rises in ${tl}`)} ${turnsW(tl)}</span>`):'';
   const sl=c.sun&&c.sun.step?c.sun.step-P.used%c.sun.step:0, bl=SAVEIRO_EVERY-P.used%SAVEIRO_EVERY;
@@ -1686,7 +1802,10 @@ function gameHtml(){
     +(fl0?`<span class="tide rodat">🧵 ${tr(`Maria Flor em ${fl0}`,`Maria Flor in ${fl0}`)} ${turnsW(fl0)}</span>`:'')
     +(c.vento?`<span class="tide ventot">🌬️ ${tr(`Vento sopra em ${vl}`,`Wind blows in ${vl}`)} ${turnsW(vl)}</span>`:'')
     +(c.boss==='jangada'?`<span class="tide ventot">⛵ ${tr(`Regata em ${jl}`,`Regatta in ${jl}`)} ${turnsW(jl)} ${jd>0?'→':'←'}</span>`:'')
-    +(tr0?`<span class="tide ventot">🔁 ${tr(`Seu Cícero em ${tr0}`,`Seu Cícero in ${tr0}`)} ${turnsW(tr0)}</span>`:'');
+    +(tr0?`<span class="tide ventot">🔁 ${tr(`Seu Cícero em ${tr0}`,`Seu Cícero in ${tr0}`)} ${turnsW(tr0)}</span>`:'')
+    +(c.fila?`<span class="tide filat">⏱️ ${tr(`Fila: freguês que vai embora custa ${c.fila.perda} ${turnsW(c.fila.perda)}`,`Line: a customer who leaves costs ${c.fila.perda} ${turnsW(c.fila.perda)}`)}</span>`:'')
+    +(ke0?`<span class="tide filat">🍜 ${tr(`Dona Keiko em ${ke0}`,`Dona Keiko in ${ke0}`)} ${turnsW(ke0)}</span>`:'')
+    +(boi?`<span class="tide boit">🐂 ${P.poeira>0?tr(`Poeira: ${P.poeira} ${turnsW(P.poeira)}`,`Dust: ${P.poeira} ${turnsW(P.poeira)}`):tr(`Comitiva em ${bl0}`,`Cattle drive in ${bl0}`)+' '+turnsW(bl0)}</span>`:'');
   const gl=cur&&gloss(cur.l,cur.n);
   const info=dcur?`<p><b>${item(dcur.l,dcur.n)[1]}</b>: ${tr('toque numa casa vazia ou num pedido.','tap an empty space or an order.')}</p>`
     :P.armed?`<p>${toolEm(P.armed)} ${tr(`Toque numa casa para usar o <b>${tname(P.armed)}</b>.`,`Tap a space to use the <b>${tname(P.armed)}</b>.`)}</p><button class="btn sm ghosty" data-act="disarm">${tr('Cancelar','Cancel')}</button>`
@@ -1695,7 +1814,7 @@ function gameHtml(){
     :`<p>${tr('Cada cesto gasta 1 turno. Juntar e entregar são de graça.','Each basket tap costs 1 turn. Merging and delivering are free.')}</p>`;
   const desp=P.desp?`<div class="desp" role="group" aria-label="${tr('Despensa: guarde até 2 itens fora do tabuleiro','Pantry: keep up to 2 items off the board')}"><span class="dl" aria-hidden="true"></span>${P.desp.map((x,k)=>`<button class="dslot${x?' has':''}${dsel===k?' sel':''}${!x&&cur&&!flooded(sel)?' want':''}" data-desp="${k}" aria-label="${x?tr(`Despensa: ${item(x.l,x.n)[1]} nível ${x.n}`,`Pantry: ${item(x.l,x.n)[1]} level ${x.n}`):tr('Vaga livre na Despensa','Free Pantry space')}"${x?` style="--lc:${lc(x.l)}"`:''}>${x?`<span class="em">${item(x.l,x.n)[0]}</span><span class="lv">${x.n}</span>`:''}</button>`).join('')}</div>`:'';
   const gIcon=g=>goalDone(g)?'✅':g.t==='make'?`<span class="need"><span>${item(g.l,g.lv)[0]}<sub style="--lc:${lc(g.l)}">${g.lv}</sub></span></span>`:goalIcon(g);
-  return `<div class="head"><button class="icon" data-act="pause" aria-label="${tr('Pausar','Pause')}">⏸</button><div class="t"><b>${ptitle(P.i)}</b><small>${mkt(P.i).n}${P.seal?tr(' · 🏅 +3 turnos',' · 🏅 +3 turns'):''}${P.carne?tr(' · 🥩 Despensa',' · 🥩 Pantry'):''}${P.cajuina?' · 🍹':''}${P.guar?` · 🥤 ${P.merges%10}/10`:''}${P.dende?` · 🌴 ${P.dendeOk?'✓':tr('1ª fusão +1','1st merge +1')}`:''}</small></div>
+  return `<div class="head"><button class="icon" data-act="pause" aria-label="${tr('Pausar','Pause')}">⏸</button><div class="t"><b>${ptitle(P.i)}</b><small>${mkt(P.i).n}${P.seal?tr(' · 🏅 +3 turnos',' · 🏅 +3 turns'):''}${P.carne?tr(' · 🥩 Despensa',' · 🥩 Pantry'):''}${P.cajuina?' · 🍹':''}${P.soba?' · 🍜':''}${P.guar?` · 🥤 ${P.merges%10}/10`:''}${P.dende?` · 🌴 ${P.dendeOk?'✓':tr('1ª fusão +1','1st merge +1')}`:''}</small></div>
     <div class="turns${left<=3?' low':''}"><b>${left}</b><small>${turnsW(left)}</small></div></div>
    <div class="win"><h3>${tr('🎯 Para vencer a fase','🎯 To win this level')}</h3>
     <div class="goals">${P.goals.map(g=>`<div class="goal${goalDone(g)?' ok':''}"><span class="e">${gIcon(g)}</span><div>${goalText(g)}<div class="bar"><i style="width:${Math.min(100,g.p/g.n*100)}%"></i></div></div><span class="cnt">${Math.min(g.p,g.n)}/${g.n}</span></div>`).join('')}</div>
@@ -1703,11 +1822,11 @@ function gameHtml(){
    <div class="olab${ordKey?' key':''}">${ordKey?tr('🎯 Pedidos: contam para vencer','🎯 Orders: these count toward winning'):tr('Pedidos extras: só rendem moedas, não contam para vencer','Extra orders: coins only, they don’t count toward winning')}</div>
    <div class="orders ${ordKey?'key':'extra'}" style="grid-template-columns:repeat(${Math.max(3,P.orders.length+(selo?1:0))},1fr)">${P.orders.map(o=>{ const want=cur&&!cur.m&&matches(o,cur), ready=o.items.some(x=>!x.done&&have.has(x.l+x.n));
       const fq=o.flor?o.items.indexOf(florNow(o)):-1, oculto=j=>o.flor&&j>fq;
-      return `<button class="order${want?' want':''}${ready?' ready':''}${o.dada?' dada':''}${o.flor?' flor':''}${o.troca?' troca':''}" data-order="${o.id}" aria-label="${o.flor?tr(`Encomenda da Maria Flor, item ${fq+1} de 3`,`Maria Flor’s order, item ${fq+1} of 3`):tr(`Pedido de ${o.who}`,`${o.who}’s order`)}: ${o.items.filter((x,j)=>!oculto(j)&&!x.done).map(x=>item(x.l,x.n)[1]+tr(' nível ',', level ')+x.n).join(tr(' e ',' and '))}${o.flor?tr(` · +${FLOR_BONUS} turno por item`,` · +${FLOR_BONUS} turn per item`):''}${o.troca?tr(' · troca: deixa um item de outra linha, 1 nível acima',' · swap: leaves an item from another line, 1 level up'):''} · ${orderPay(o)} 🪙${o.dada?tr(` · ${o.ttl} turnos para atender · +${DADA_BONUS} turnos`,` · ${o.ttl} turns to serve · +${DADA_BONUS} turns`):''}">${o.dada?`<span class="ttl${o.ttl<=2?' low':''}">⏱️${o.ttl}</span>`:''}${o.flor?`<span class="ttl flr">${fq+1}/3</span>`:''}${o.troca?`<span class="ttl trc">🔁</span>`:''}<span class="who">${fc(o.face)} ${o.dada?'Dadá':o.flor?'Flor':o.troca?'Cícero':o.who}</span><span class="need">${o.items.map((x,j)=>oculto(j)?`<span class="no">❔</span>`:`<span class="${x.done?'ok':''}">${item(x.l,x.n)[0]}<sub style="--lc:${lc(x.l)}">${x.n}</sub></span>`).join('')}</span><span class="pay">🪙 ${orderPay(o)}${o.dada?` · ⏳+${DADA_BONUS}`:o.flor?` · ⏳+${FLOR_BONUS}`:''}</span></button>`; }).join('')}
+      return `<button class="order${want?' want':''}${ready?' ready':''}${o.dada?' dada':''}${o.flor?' flor':''}${o.troca?' troca':''}${o.keiko?' keiko':''}${o.fila?' fila':''}" data-order="${o.id}" aria-label="${o.flor?tr(`Encomenda da Maria Flor, item ${fq+1} de 3`,`Maria Flor’s order, item ${fq+1} of 3`):tr(`Pedido de ${o.who}`,`${o.who}’s order`)}: ${o.items.filter((x,j)=>!oculto(j)&&!x.done).map(x=>item(x.l,x.n)[1]+tr(' nível ',', level ')+x.n).join(tr(' e ',' and '))}${o.flor?tr(` · +${FLOR_BONUS} turno por item`,` · +${FLOR_BONUS} turn per item`):''}${o.troca?tr(' · troca: deixa um item de outra linha, 1 nível acima',' · swap: leaves an item from another line, 1 level up'):''} · ${orderPay(o)} 🪙${o.dada?tr(` · ${o.ttl} turnos para atender · +${DADA_BONUS} turnos`,` · ${o.ttl} turns to serve · +${DADA_BONUS} turns`):o.fila?tr(` · vai embora em ${o.ttl} turnos`,` · leaves in ${o.ttl} turns`):o.keiko?tr(` · tigela completa: +${KEIKO_BONUS} turnos`,` · full bowl: +${KEIKO_BONUS} turns`):''}">${o.ttl!=null?`<span class="ttl${o.ttl<=2?' low':''}">⏱️${o.ttl}</span>`:''}${o.flor?`<span class="ttl flr">${fq+1}/3</span>`:''}${o.troca?`<span class="ttl trc">🔁</span>`:''}${o.keiko?`<span class="ttl kei">🍜</span>`:''}<span class="who">${fc(o.face)} ${o.dada?'Dadá':o.flor?'Flor':o.troca?'Cícero':o.keiko?'Keiko':o.who}</span><span class="need">${o.items.map((x,j)=>oculto(j)?`<span class="no">❔</span>`:`<span class="${x.done?'ok':''}">${item(x.l,x.n)[0]}<sub style="--lc:${lc(x.l)}">${x.n}</sub></span>`).join('')}</span><span class="pay">🪙 ${orderPay(o)}${o.dada?` · ⏳+${DADA_BONUS}`:o.flor?` · ⏳+${FLOR_BONUS}`:''}</span></button>`; }).join('')}
     ${selo?`<button class="order seal${cur&&cur.n===MAX&&!cur.m?' want':''}" data-seal="1" aria-label="${tr('Espaço do Selo: itens de nível 5','Seal slot: level 5 items')}"><span class="who">🏅 ${tr('Selo','Seal')}</span><span style="font-size:12px;line-height:1.5">${mLines(mOf(P.i)).map(k=>`${item(k,5)[0]}${Math.min(3,S.selo5[k]||0)}`).join(' ')}</span><span class="who">${tr('nível 5','level 5')}</span></button>`:''}</div>
    <div class="wrap" id="wrap"><div class="board" id="board">${P.board.map((x,i)=>{
-      const fl=(flooded(i)?' flood':'')+(inSun(i)?(P.shade.includes(i)?' shade':' sun'):P.shade.includes(i)?' shade':'')
-        +(rodaS[i]?' roda'+(rodaS[i]<0?' ccw':'')+(cl===1?' logo':''):'')+(rodaC[i]?' rodac '+(rodaC[i]>0?'cw':'ccw'):'')+(bordaS&&bordaS.has(i)?' borda'+(gl0===1?' logo':''):'')+(girou.has(i)?' gira':'')+(ventoS[i]?' vento'+(ventoS[i]<0?' vesq':'')+(vl===1?' logo':''):'')+(soprS.has(i)?' sopra'+(soprou.dir<0?' vesq':''):''), ar=P.armed?' armed':'', ky=clrKey?' key':'';
+      const fl=(flooded(i)&&!poeirento(i)?' flood':'')+(inSun(i)?(P.shade.includes(i)?' shade':' sun'):P.shade.includes(i)?' shade':'')
+        +(rodaS[i]?' roda'+(rodaS[i]<0?' ccw':'')+(cl===1?' logo':''):'')+(rodaC[i]?' rodac '+(rodaC[i]>0?'cw':'ccw'):'')+(bordaS&&bordaS.has(i)?' borda'+(gl0===1?' logo':''):'')+(girou.has(i)?' gira':'')+(ventoS[i]?' vento'+(ventoS[i]<0?' vesq':'')+(vl===1?' logo':''):'')+(soprS.has(i)?' sopra'+(soprou.dir<0?' vesq':''):'')+(boi&&i%COLS===P.boiCol&&!poeirento(i)?' trilha'+(bl0===1?' logo':''):'')+(poeirento(i)?' poeira':''), ar=P.armed?' armed':'', ky=clrKey?' key':'';
       if(!x) return `<button class="cell${fl}${ar}" data-cell="${i}" aria-label="${inSun(i)&&!P.shade.includes(i)?tr('Casa vazia no sol','Empty space in the sun'):tr('Casa vazia','Empty space')}"></button>`;
       if(x.o==='engr') return `<button class="cell engr${x.hp>1?'':' cracked'}${fl}${ar}${ky}" data-cell="${i}" aria-label="${tr('Engradado de coco','Coconut crate')}${x.hp>1?'':tr(', rachado',', cracked')}"></button>`;
       if(x.o==='crate') return `<button class="cell crate${P.cfg.ev?' gift':''}${fl}${ar}${ky}" data-cell="${i}" aria-label="${P.cfg.ev?tr('Presente embrulhado','Wrapped gift'):tr('Caixote','Crate')}"></button>`;
@@ -1821,11 +1940,12 @@ function fxHammer(r,em,color){
 // Caixote e mofo: quadros da arte em sequência sobre a casa (caixa quebrando; esponja esfregando o mofo).
 const OBS_FX={crate:['caixa',[2,3,4,5],70,1.5],mold:['mofo',[2,3,4],120,1.3],limpo:['mofo',[3,4],110,1.05],
  engr:['engradado',[3,4,5],80,1.5],gift:['presente',[2,3,4,5],90,1.6],racha:['engradado',[2],260,1.35],calor:['sol',[5],520,1.15],giro:['ciranda',[5],420,3.2]};
-const OBS_PRE=[]; for(const n of ['caixa','mofo','engradado','sol','ciranda','presente','vento']) for(let k=1;k<=5;k++){ const im=new Image(); im.src=`obstaculos/${n}-${k}.webp`; OBS_PRE.push(im); }
+const OBS_PRE=[]; for(const n of ['caixa','mofo','engradado','sol','ciranda','presente','vento','comitiva']) for(let k=1;k<=5;k++){ const im=new Image(); im.src=`obstaculos/${n}-${k}.webp`; OBS_PRE.push(im); }
 function fxObs(f){
   if(f.t==='saveiro') return fxSaveiro(f);
   if(f.t==='galo') return fxGalo();
   if(f.t==='jangada') return fxJangada(f.dir);
+  if(f.t==='comitiva') return fxComitiva(f.col);
   const c=cellEl(f.i); if(!c) return; const [nome,quadros,ms,esc]=OBS_FX[f.t==='crate'&&P&&P.cfg.ev?'gift':f.t], r=c.getBoundingClientRect(), [cx,cy]=ctr(r), s=r.width*esc;
   const d=document.createElement('div'); d.className='obsfx'; Object.assign(d.style,{left:cx+'px',top:cy+'px',width:s+'px',height:s+'px'});
   const q=k=>d.style.backgroundImage=`url(obstaculos/${nome}-${quadros[k]}.webp)`;
@@ -1854,6 +1974,13 @@ function fxJangada(dir){
   const im=document.createElement('img'); im.src='obstaculos/jangada.webp'; im.alt=''; im.className='saveiro'; im.style.width=w+'px'; im.style.top=(r.top+r.height*.5)+'px'; im.style.left=(d>0?r.left:r.right)+'px'; document.body.appendChild(im);
   const f=d>0?'':' scaleX(-1)';
   anim(im,[{transform:`translate(-50%,-50%)${f}`,opacity:0},{transform:`translate(calc(-50% + ${d*r.width*.3}px),-50%)${f}`,opacity:1,offset:.3},{transform:`translate(calc(-50% + ${d*r.width*.7}px),-50%)${f}`,opacity:1,offset:.7},{transform:`translate(calc(-50% + ${d*r.width}px),-50%)${f}`,opacity:0}],1800,'ease-in-out');
+  setTimeout(()=>im.remove(),1850);
+}
+// Chefe de Campo Grande: a boiada desce pela coluna da trilha, de cima para baixo, levantando poeira.
+function fxComitiva(col){
+  const b=$('board'); if(!b) return; shake(b,2); if(RM()) return; const r=b.getBoundingClientRect(), cw=r.width/COLS, w=Math.min(150,r.width*.5), x=r.left+cw*(col+.5);
+  const im=document.createElement('img'); im.src='obstaculos/comitiva.webp'; im.alt=''; im.className='saveiro'; im.style.width=w+'px'; im.style.left=x+'px'; im.style.top=r.top+'px'; document.body.appendChild(im);
+  anim(im,[{transform:'translate(-50%,-80%)',opacity:0},{transform:`translate(-50%,calc(-50% + ${r.height*.3}px))`,opacity:1,offset:.3},{transform:`translate(-50%,calc(-50% + ${r.height*.7}px))`,opacity:1,offset:.7},{transform:`translate(-50%,calc(-20% + ${r.height}px))`,opacity:0}],1800,'ease-in-out');
   setTimeout(()=>im.remove(),1850);
 }
 // Caldeirão: sobe por baixo da casa, borbulha, e o item sai brilhando um nível acima.
@@ -1889,7 +2016,7 @@ document.addEventListener('click',e=>{
     else if(k==='lang') setLang(v);
     else if(k==='start'||k==='evstart'){ const i=+v, c=PHASES[i];
       if(k==='evstart'){ if(!evAtivo()||!unlocked(i)){ toast(tr('Este evento não está ativo agora.','This event is not on right now.')); return; } closeModal(); }
-      modal(`<div class="big">${c.boss?bossIc(c):mkt(i).ic}</div><h2>${ptitle(i)}</h2><ul>${c.goals.map(g=>`<li>${goalIcon(g)} ${goalFull(g)}</li>`).join('')}<li>⏳ ${c.turns} ${turnsW(c.turns)}</li>${c.crate?`<li>📦 ${c.crate} ${tr('caixotes','crates')}</li>`:''}${c.mold?`<li>🦠 ${c.mold} ${c.mold>1?tr('focos de mofo','mold patches'):tr('foco de mofo','mold patch')}</li>`:''}${c.engr?`<li>🥥 ${c.engr} ${c.engr>1?tr('engradados de coco','coconut crates'):tr('engradado de coco','coconut crate')}</li>`:''}${c.sun?`<li>☀️ ${c.sun.step?tr(`Sol que anda a cada ${c.sun.step} turnos`,`Sun that moves every ${c.sun.step} turns`):tr('Sol forte em 2 colunas','Strong sun on 2 columns')}</li>`:''}${c.dada?`<li>${fc('dada')} ${tr('Pedidos da Dona Dadá','Dona Dadá’s orders')}</li>`:''}${c.boss==='saveiro'?`<li>⛵ ${tr(`Saveiro a cada ${SAVEIRO_EVERY} turnos`,`Saveiro every ${SAVEIRO_EVERY} turns`)}</li>`:''}${c.ciranda?`<li>💃 ${c.ciranda.length>1?tr(`${c.ciranda.length} rodas de ciranda giram a cada ${CIRANDA_EVERY} turnos`,`${c.ciranda.length} ciranda circles turn every ${CIRANDA_EVERY} turns`):tr(`Roda de ciranda gira a cada ${CIRANDA_EVERY} turnos`,`Ciranda circle turns every ${CIRANDA_EVERY} turns`)}</li>`:''}${c.flor?`<li>${fc('flor')} ${tr('Encomendas da Maria Flor','Maria Flor’s orders')}</li>`:''}${c.boss==='galo'?`<li>🐓 ${tr(`Galo da Madrugada a cada ${GALO_EVERY} turnos`,`Galo da Madrugada every ${GALO_EVERY} turns`)}</li>`:''}${c.vento?`<li>🌬️ ${c.vento.length>1?tr(`${c.vento.length} faixas de vento sopram a cada ${VENTO_EVERY} turnos`,`${c.vento.length} wind strips blow every ${VENTO_EVERY} turns`):tr(`Faixa de vento sopra a cada ${VENTO_EVERY} turnos`,`Wind strip blows every ${VENTO_EVERY} turns`)}</li>`:''}${c.troca?`<li>${fc('cicero')} ${tr('Trocas do Seu Cícero','Seu Cícero’s swaps')}</li>`:''}${c.boss==='jangada'?`<li>⛵ ${tr(`Regata de jangadas a cada ${JANGADA_EVERY} turnos`,`Jangada regatta every ${JANGADA_EVERY} turns`)}</li>`:''}</ul>
+      modal(`<div class="big">${c.boss?bossIc(c):mkt(i).ic}</div><h2>${ptitle(i)}</h2><ul>${c.goals.map(g=>`<li>${goalIcon(g)} ${goalFull(g)}</li>`).join('')}<li>⏳ ${c.turns} ${turnsW(c.turns)}</li>${c.crate?`<li>📦 ${c.crate} ${tr('caixotes','crates')}</li>`:''}${c.mold?`<li>🦠 ${c.mold} ${c.mold>1?tr('focos de mofo','mold patches'):tr('foco de mofo','mold patch')}</li>`:''}${c.engr?`<li>🥥 ${c.engr} ${c.engr>1?tr('engradados de coco','coconut crates'):tr('engradado de coco','coconut crate')}</li>`:''}${c.sun?`<li>☀️ ${c.sun.step?tr(`Sol que anda a cada ${c.sun.step} turnos`,`Sun that moves every ${c.sun.step} turns`):tr('Sol forte em 2 colunas','Strong sun on 2 columns')}</li>`:''}${c.dada?`<li>${fc('dada')} ${tr('Pedidos da Dona Dadá','Dona Dadá’s orders')}</li>`:''}${c.boss==='saveiro'?`<li>⛵ ${tr(`Saveiro a cada ${SAVEIRO_EVERY} turnos`,`Saveiro every ${SAVEIRO_EVERY} turns`)}</li>`:''}${c.ciranda?`<li>💃 ${c.ciranda.length>1?tr(`${c.ciranda.length} rodas de ciranda giram a cada ${CIRANDA_EVERY} turnos`,`${c.ciranda.length} ciranda circles turn every ${CIRANDA_EVERY} turns`):tr(`Roda de ciranda gira a cada ${CIRANDA_EVERY} turnos`,`Ciranda circle turns every ${CIRANDA_EVERY} turns`)}</li>`:''}${c.flor?`<li>${fc('flor')} ${tr('Encomendas da Maria Flor','Maria Flor’s orders')}</li>`:''}${c.boss==='galo'?`<li>🐓 ${tr(`Galo da Madrugada a cada ${GALO_EVERY} turnos`,`Galo da Madrugada every ${GALO_EVERY} turns`)}</li>`:''}${c.vento?`<li>🌬️ ${c.vento.length>1?tr(`${c.vento.length} faixas de vento sopram a cada ${VENTO_EVERY} turnos`,`${c.vento.length} wind strips blow every ${VENTO_EVERY} turns`):tr(`Faixa de vento sopra a cada ${VENTO_EVERY} turnos`,`Wind strip blows every ${VENTO_EVERY} turns`)}</li>`:''}${c.troca?`<li>${fc('cicero')} ${tr('Trocas do Seu Cícero','Seu Cícero’s swaps')}</li>`:''}${c.boss==='jangada'?`<li>⛵ ${tr(`Regata de jangadas a cada ${JANGADA_EVERY} turnos`,`Jangada regatta every ${JANGADA_EVERY} turns`)}</li>`:''}${c.fila?`<li>⏱️ ${tr(`Fila impaciente: pedidos com prazo de ${c.fila.ttl} turnos`,`Impatient line: orders wait ${c.fila.ttl} turns`)}</li>`:''}${c.keiko?`<li>${fc('keiko')} ${tr('Tigelas da Dona Keiko','Dona Keiko’s bowls')}</li>`:''}${c.boss==='comitiva'?`<li>🐂 ${tr(`Comitiva pantaneira a cada ${COMITIVA_EVERY} turnos`,`Cattle drive every ${COMITIVA_EVERY} turns`)}</li>`:''}</ul>
        ${sealChecks()}
        <button class="btn" data-act="phase:${i}">${tr('Jogar','Play')}</button><button class="btn ghosty" data-act="mclose">${tr('Voltar','Back')}</button>`); }
     else if(k==='phase'){ closeModal(); startPhase(+v); }

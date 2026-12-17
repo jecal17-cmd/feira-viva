@@ -1,6 +1,6 @@
 # Contexto do projeto (para retomar o trabalho)
 
-Resumo do estado atual, das decisões tomadas e de como continuar. Atualizado em 17/12/2026 (Rota das Feiras v0.5: 5º mercado, Fortaleza).
+Resumo do estado atual, das decisões tomadas e de como continuar. Atualizado em 17/12/2026 (Rota das Feiras v0.6: 6º mercado, Campo Grande; arte com fundo magenta).
 
 ## O que é
 
@@ -9,7 +9,7 @@ Três jogos mobile em português, todos feitos em HTML5 de arquivo único e empa
 | Jogo | Repositório e pasta | Público e proposta | Receita | Estado |
 |---|---|---|---|---|
 | **Quitanda Zen** (Versão B da Feira Viva; nome internacional *Quitanda: Merge Across Brazil*) | `feira-viva` · `versao-b-quitanda-zen/` | Passatempo de juntar itens, sem derrota, viajando por 12 mercados do Brasil em voltas infinitas | Anúncios (AdMob) + compras pela Google Play | v1.2.2 na Google Play desde 01/12/2026; materiais da loja e do Instagram revistos em 16/12/2026 |
-| **Rota das Feiras** (Versão A da Feira Viva) | `feira-viva` · `versao-a-rota-das-feiras/` | Puzzle de fusão com turnos contados, fases, estrelas e chefe | Compras (simuladas), sem anúncios | Protótipo de teste v0.5 (Ver-o-Peso, Manaus, Salvador, Recife e Fortaleza), APK de teste |
+| **Rota das Feiras** (Versão A da Feira Viva) | `feira-viva` · `versao-a-rota-das-feiras/` | Puzzle de fusão com turnos contados, fases, estrelas e chefe | Compras (simuladas), sem anúncios | Protótipo de teste v0.6 (Ver-o-Peso, Manaus, Salvador, Recife, Fortaleza e Campo Grande), APK de teste |
 | **Ler Brincando** | `LerBrincando` (raiz) | Alfabetização pelo método fônico, 5 a 7 anos | Mundos 1 e 2 grátis; versão completa por compra na Play ou licença da escola (sem anúncios nem rastreadores) | v1.4.10 |
 
 A desenvolvedora se chama **Bentevi Apps** (antes, Bentevi Games). Desde 25/11/2026 a vinheta de abertura é a mesma em todos os apps (Quitanda, Rota, Ler Brincando e Teto): o bem-te-vi chega voando e batendo as asas, freia, pousa no galho e canta; embaixo do nome aparece "apps". A arte veio do Nano Banana e o código fica em `vinheta.montar`/`vinheta.quadro` (bloco `VINHETA_IMG` + motor, antes de `let introState`); fontes, recortes, prompts e o vídeo em `docs/arte/vinheta/`. O canto é uma gravação real (0,84 s), isolada de um vídeo com filtro de ruído espectral e embutida em base64 nos dois `index.html` (`CANTO`); se o aparelho não decodificar, volta o canto sintetizado (`birdSynth`). O bico e as letras "bem · te · vi" seguem o tempo das notas da gravação (`CALL`). Arquivos em `docs/arte/bentevi-canto.wav` e `.mp3`.
@@ -25,7 +25,7 @@ A desenvolvedora se chama **Bentevi Apps** (antes, Bentevi Games). Desde 25/11/2
 | `.github/workflows/android.yml` | Compila os dois APKs a cada push que mexa nos jogos ou nos apps; também por **Actions → Apps Android (APKs de teste) → Run workflow** |
 | `docs/design-de-jogo.md` | Documento de design das duas versões, com as revisões numeradas (seções 3.9 a 3.17, 4.8 a 4.15) |
 | `docs/avaliacoes/` | Relatórios de avaliação como usuário novo (um .docx por jogo; o do Ler Brincando fica no repositório LerBrincando, em `docs/`) |
-| `docs/arte/` | Lista de arte (`lista-de-arte.md/.csv`: 104 itens, 60 itens da Rota, 12 mercados, 28 personagens, 12 decorações, tudo pronto), prompts do Nano Banana, scripts de recorte, ícones e o canto do bem-te-vi |
+| `docs/arte/` | Lista de arte (`lista-de-arte.md/.csv`: 104 itens, 90 itens da Rota, 12 mercados, 28 personagens, 12 decorações, tudo pronto), prompts do Nano Banana, scripts de recorte, ícones e o canto do bem-te-vi |
 | `versao-*/personagens/`, `versao-b-quitanda-zen/decoracao/` | Arte dos personagens (WebP 192 px) e da decoração da banca (WebP 128 px) usada nos jogos |
 | `docs/expansao/quitanda-sugestao-de-expansao.pdf` | Proposta de 10 mercados novos, com linhas regionais, receitas, personagens e trilhas |
 | `docs/marketing/instagram/` | Material do Instagram da Bentevi (guia em `GUIA.md`) |
@@ -112,9 +112,11 @@ Os itens do tabuleiro com arte ficam em `versao-b-quitanda-zen/itens/<código>.w
 
 **Quinto mercado (v0.5, 17/12/2026): Mercado Central de Fortaleza**, aberto ao vencer o chefe do Recife. Fases nas posições 32 a 38 de `PHASES`; `OPEN_M=5`. Linhas Caju (`cj`), Caranguejo (`cg`) e Milho (`mi`; a Tapioca e a Rapadura previstas no design já existiam em Manaus e no Recife), com arte 3D própria gerada no Gemini pelo Chrome. Regras novas, todas de vento: **faixa de vento Aracati** (a cada 3 turnos, os itens da fileira marcada deslizam no sentido da seta até encostar em algo; `cfg.vento`, `soprar()`, `fortalezaTick`), **troca do Seu Cícero** (pede 1 item e deixa no tabuleiro 1 item de outra linha, 1 nível acima, até o 4; moedas em dobro; não conta como pedido comum; `cfg.troca`, `newTroca`, `pagaTroca`, meta `troca`), chefe **Regata de jangadas** (a cada 4 turnos o vento sopra o tabuleiro inteiro, alternando direita e esquerda; `fxJangada`) e o **Selo Cajuína** (o 1º obstáculo de cada fase some no começo). Robô de balanceamento guardado em `testes/robo-rota.js` (`node robo-rota.js 4 200`; não roda no `npm test`). Detalhes e números no `design-de-jogo.md`, seção 3.19; prompts e passo a passo da arte em `docs/arte/prompt-nano-banana-fortaleza.md`. **Tirar imagem do Gemini sem baixar arquivo:** desenhar a imagem num canvas 1:1 por cima da página e capturar a região pelo zoom do Claude in Chrome (o arquivo cai no disco da sessão).
 
+**Sexto mercado (v0.6, 17/12/2026): Feira Central de Campo Grande**, aberto ao vencer o chefe de Fortaleza. Fases nas posições 39 a 45 de `PHASES`; `OPEN_M=6`. Linhas Sobá (`sb`), Chipa (`ch`) e Tereré (`te`). Regras novas, todas de pressa: **fila impaciente** (todo pedido tem prazo; quem vai embora tira turnos da fase; `cfg.fila`, `prazo()`, `campoGrandeTick`), **tigela da Dona Keiko** (1 item de cada linha, +2 turnos e moedas em dobro; `cfg.keiko`, `newKeiko`, meta `keiko`), chefe **Comitiva pantaneira** (a cada 4 turnos a boiada desce pela coluna da trilha e a poeira prende os itens dali por 3 turnos; `poeirento()`, `fxComitiva`) e o **Selo Sobá** (prazos 50% maiores). Detalhes e números no `design-de-jogo.md`, seção 3.20. **Arte com fundo magenta:** desde Campo Grande, pedir ao Gemini fundo liso #FF00FF; `recortar_itens.py` e `recortar_obstaculos.py` detectam o fundo colorido e recortam por cor (contorno limpo, sem halo). Os itens de Fortaleza foram refeitos assim; os mercados anteriores ainda usam o recorte antigo (fundo branco).
+
 **Música e banca:** a Rota toca a trilha do mercado atual (`versao-a-rota-das-feiras/musica/01.ogg` a `05.ogg`, cópias das da Quitanda; o `copy-web.js` copia a pasta). A tela inicial mostra a banca da Quitanda (`bancaHtml()`, toldo verde-água, sem decorações), que enche com o Álbum, com o mesmo arranjo dinâmico da Quitanda (`arranjoBanca`).
 
-A Versão A usa as mesmas ilustrações dos 12 mercados (`versao-a-rota-das-feiras/mercados/`, campo `img` em `MARKETS`): no mapa (os mercados abertos coloridos, os demais em cinza com cadeado), na lista do mapa e no topo da tela de cada mercado. Os itens dela são próprios (5 níveis); a arte dos 60 fica em `versao-a-rota-das-feiras/itens/` e todos estão em `ITEM_ART`, com arte própria em todos os mercados. A lista de arte tem a seção "Itens da Rota das Feiras" (tipo `item-rota`). O botão **Álbum** da tela inicial mostra os 60 ingredientes, agrupados por mercado (`S.alb`, `S.albDone`); linha completa rende +100 moedas. Em Ajustes, **Trocar de aparelho** gera e restaura um código `RF1-…`, igual ao da Quitanda. Caixote e mofo têm arte em pixel art com animação de remoção (`versao-a-rota-das-feiras/obstaculos/`, `fxObs()`); todo caixote guarda um item, que fica na casa ao quebrar (`abrir()`, seção 3.14 do design). Os clientes dos pedidos são sorteados entre os 28 personagens (`FACES`, com ilustração por `fc()`). O `app-android-rota/scripts/copy-web.js` copia as pastas `mercados/`, `itens/`, `personagens/`, `musica/` e `obstaculos/` (caixote, mofo, engradado, sol, saveiro, roda de ciranda e Galo).
+A Versão A usa as mesmas ilustrações dos 12 mercados (`versao-a-rota-das-feiras/mercados/`, campo `img` em `MARKETS`): no mapa (os mercados abertos coloridos, os demais em cinza com cadeado), na lista do mapa e no topo da tela de cada mercado. Os itens dela são próprios (5 níveis); a arte dos 90 fica em `versao-a-rota-das-feiras/itens/` e todos estão em `ITEM_ART`, com arte própria em todos os mercados. A lista de arte tem a seção "Itens da Rota das Feiras" (tipo `item-rota`). O botão **Álbum** da tela inicial mostra os 90 ingredientes, agrupados por mercado (`S.alb`, `S.albDone`); linha completa rende +100 moedas. Em Ajustes, **Trocar de aparelho** gera e restaura um código `RF1-…`, igual ao da Quitanda. Caixote e mofo têm arte em pixel art com animação de remoção (`versao-a-rota-das-feiras/obstaculos/`, `fxObs()`); todo caixote guarda um item, que fica na casa ao quebrar (`abrir()`, seção 3.14 do design). Os clientes dos pedidos são sorteados entre os 28 personagens (`FACES`, com ilustração por `fc()`). O `app-android-rota/scripts/copy-web.js` copia as pastas `mercados/`, `itens/`, `personagens/`, `musica/` e `obstaculos/` (caixote, mofo, engradado, sol, saveiro, roda de ciranda, Galo, vento, jangada e comitiva).
 
 ## Eventos (Natal 2026) nos dois jogos
 
@@ -134,12 +136,13 @@ Bloco `EVENTOS` no `index.html` de cada jogo (mesmo código): lista de eventos c
 - Loja vende só o que economiza tempo (kits, moedas, Recarga, Junta-tudo, remover anúncios). Melhorias, ampliações e decorações são só por moedas do jogo.
 - Tutorial de 3 passos no tabuleiro (juntar, entregar, colher); vinheta inteira só na 1ª abertura do dia; música calma gerada no jogo.
 
-**Rota das Feiras (v0.5)**
+**Rota das Feiras (v0.6)**
 - Ver-o-Peso com 6 fases e o chefe Maré cheia; linhas Açaí, Peixe e Jambu/Tucupi com 5 níveis.
 - Manaus com 6 fases e o chefe Encontro das Águas; linhas Peixes do rio, Mandioca e Frutas; Selo Guaraná.
 - Salvador com 6 fases e o chefe Chegada do saveiro; linhas Fradinho, Camarão e Coco; sol forte (que anda), Toldo, engradado de coco, pedido da Dona Dadá; Selo Dendê.
 - Recife com 6 fases e o chefe Galo da Madrugada; linhas Carne de sol, Queijo coalho e Cana; roda de ciranda, encomenda da Maria Flor (um item de cada vez), borda que gira no chefe; Selo Carne de Sol (Despensa).
 - Fortaleza com 6 fases e o chefe Regata de jangadas; linhas Caju, Caranguejo e Milho; faixa de vento Aracati, troca do Seu Cícero, vento no tabuleiro inteiro no chefe; Selo Cajuína.
+- Campo Grande com 6 fases e o chefe Comitiva pantaneira; linhas Sobá, Chipa e Tereré; fila impaciente (prazo em todo pedido), tigela da Dona Keiko, poeira da boiada que prende uma coluna; Selo Sobá.
 - Cada toque no cesto gasta 1 turno; juntar e entregar são de graça. 3 ⭐ com metade dos turnos sobrando.
 - Caixote e mofo; Martelo, Caldeirão e +3 Turnos (máximo 2 ferramentas por fase); Diário com 7 cartões; Selo Força do Açaí.
 - Balanceamento inicial com robô: fases 1 a 5 quase sempre vencidas; fase 6 e chefe entre 55% e 65%.
@@ -158,7 +161,7 @@ Bloco `EVENTOS` no `index.html` de cada jogo (mesmo código): lista de eventos c
    - Falta: concluir os 14 dias do teste fechado com 12 testadores e pedir a produção; enviar à Play um AAB gerado depois de 03/12/2026 (o primeiro com anúncios reais). No AdMob: app-ads.txt verificado; falta publicar a mensagem de consentimento (GDPR) em Privacidade e mensagens. Há um segundo app "Zen" duplicado no AdMob (`~5606804957`, sem loja), que não é usado.
    - Compras (03/12/2026): perfil de pagamentos, os 14 produtos `qz_*`, chave de licença, classificação de conteúdo e testadores de licença feitos na Play Console; o AAB sai com a Loja ligada. Falta enviar esse AAB ao teste interno e testar com uma conta de testador (roteiro no fim de `docs/loja-play/compras-google-play.md`). Ainda não testado com a Google Play de verdade, só com uma simulada no navegador.
 3. **Rota das Feiras:**
-   - 35 fases (5 mercados), todas com arte própria.
+   - 42 fases (6 mercados), todas com arte própria.
    - Salvador, Recife e Fortaleza não foram testados com jogadores: vigiar se o sol que anda, o pedido da Dona Dadá, a roda de ciranda, a encomenda "um de cada vez" da Maria Flor, o vento e a troca do Seu Cícero ficam claros sem ler o tutorial. O chefe de Fortaleza é o mais difícil até agora (32% no robô; Recife 46% com o mesmo robô).
    - Casas do tabuleiro no celular pequeno: resolvido em 27/11 com o layout enxuto para telas de até ~780 dp de altura (360 × 640: de 24–31 px para 36–43 px; seção 3.17 do design). Em 320 × 568 ainda ficam entre 25 e 32 px.
    - Moedas com pouco uso (o Toldo de Salvador, só por moedas, é o primeiro uso novo).
@@ -187,7 +190,7 @@ Bloco `EVENTOS` no `index.html` de cada jogo (mesmo código): lista de eventos c
 - Itens e decoração: `fatiar_grade.py` corta a grade em casas e `recortar_itens.py` tira o fundo (rembg) e normaliza. Sem o rembg instalado, o script usa `mascara_fundo_branco` (branco ligado à borda e vãos grandes de branco puro viram fundo).
 - **Arte toda no estilo novo (16/11, fim da tarde):** tudo o que tinha entrado antes de 16/11 foi refeito com `prompt-nano-banana-3.md`: 52 itens da Quitanda em 4 grades (`grade-refazer-1..4.jpg`, lotes `refazer-1..4` no `grades.json`; a sardinha e o peixe também servem de `pe-1` e `pe-2` da Rota) e 9 mercados (todos menos 03, 05 e 06, que já eram de hoje), nas pastas `mercados/` dos dois jogos. O saleiro (`te-1`) foi recortado sem tirar os brancos internos.
 - Personagens: `fatiar_por_silhueta.py <grade> <colunas> <linhas> <chave>` recorta pela silhueta (não corta cabeças), trata branco ligado à borda e vãos fechados entre braços e objetos como fundo. Ajustes finos (Dona Geralda, Seu Giuseppe) foram feitos tapando vãos internos transparentes.
-- Status da lista: `python docs/arte/atualizar_status.py` (tudo pronto: 12/12 mercados, 104/104 itens, 60/60 da Rota, 28/28 personagens, 12/12 decorações).
+- Status da lista: `python docs/arte/atualizar_status.py` (tudo pronto: 12/12 mercados, 104/104 itens, 90/90 da Rota, 28/28 personagens, 12/12 decorações).
 - No jogo: personagens com `pf(c)` (Quitanda: pedidos, Turma da Feira, mapa, chegada, Seu Zé da tela inicial) e decorações com `de(i)` (banca e loja). Os scripts `copy-web.js` copiam `personagens/` e `decoracao/`.
 
 ## Ícones sem anel de cor

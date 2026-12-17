@@ -2,7 +2,8 @@
 
 Uso: python docs/arte/obstaculos/recortar_obstaculos.py [nomes...]   (sem nomes: mofo, caixa, engradado, sol e saveiro;
      os de Recife, quando chegarem: ciranda e galo)
-Entrada: docs/arte/obstaculos/{mofo,caixa,engradado,sol}-original.jpg (Fortaleza: vento e jangada) (2320x464, 5 quadros de 464 px)
+Entrada: docs/arte/obstaculos/{mofo,caixa,engradado,sol}-original.jpg (Fortaleza: vento e jangada;
+         Campo Grande: comitiva-original.png e boiada-original.png, em fundo magenta -> comitiva-1..5 e comitiva.webp) (2320x464, 5 quadros de 464 px)
 Saída:   versao-a-rota-das-feiras/obstaculos/{nome}-1..5.webp (192 px)
          e o saveiro do chefe de Salvador (saveiro-original.jpg -> saveiro.webp, 360 px de largura)
 
@@ -16,6 +17,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy import ndimage
+sys.path.insert(0, str(Path(__file__).parents[1] / 'itens'))
+from recortar_itens import cor_fundo                 # fundo magenta/verde (chroma): Campo Grande em diante
 
 AQUI = Path(__file__).parent
 SAIDA = AQUI.parents[2] / 'versao-a-rota-das-feiras' / 'obstaculos'
@@ -46,7 +49,9 @@ def recortar(quadro, miolos=True, limiar=175):
 SAIDA.mkdir(parents=True, exist_ok=True)
 nomes = sys.argv[1:] or ['mofo', 'caixa', 'engradado', 'sol', 'saveiro']
 for nome in nomes:
-    tira = Image.open(AQUI / f'{nome}-original.jpg')
+    orig = AQUI / f'{nome}-original.jpg'
+    if not orig.exists(): orig = AQUI / f'{nome}-original.png'     # artes novas (fundo magenta) vêm em PNG
+    tira = Image.open(orig)
     if nome == 'ciranda':                        # ladrilhos opacos com espaçamento irregular: acha cada um pelas colunas não brancas
         a = np.asarray(tira.convert('RGB')).astype(int); escuro = a.min(2) < 225
         col = escuro.sum(0) > 40; lin = np.where(escuro.sum(1) > 40)[0]; xs, on = [], False
@@ -73,6 +78,28 @@ for nome in nomes:
             if k < 2:                                # versão espelhada para o vento que sopra para a esquerda
                 q.transpose(Image.FLIP_LEFT_RIGHT).save(SAIDA / f'vento-{k + 1}i.webp', quality=88, method=6); print(f'vento-{k + 1}i.webp')
         continue
+    if nome == 'comitiva':                       # Campo Grande: ladrilhos de trilha opacos sobre fundo magenta (chroma)
+        a = np.asarray(tira.convert('RGB')).astype(float); k = cor_fundo(tira.convert('RGB'))
+        peca = np.sqrt(((a - k) ** 2).sum(2)) > 120
+        col = peca.sum(0) > peca.shape[0] * .35; xs, on = [], False
+        for x, v in enumerate(list(col) + [False]):
+            if v and not on: x0, on = x, True
+            elif not v and on: xs.append((x0, x)); on = False
+        xs = [q for q in xs if q[1] - q[0] > tira.width / 12][:5]; m = 10
+        for k_, (x0, x1) in enumerate(xs):
+            lin = np.where(peca[:, x0:x1].sum(1) > (x1 - x0) * .6)[0]
+            q = tira.convert('RGB').crop((x0 + m, lin.min() + m, x1 - m, lin.max() - m)).resize((TAM, TAM), Image.LANCZOS)
+            q.save(SAIDA / f'comitiva-{k_ + 1}.webp', quality=88, method=6); print(f'comitiva-{k_ + 1}.webp')
+        continue
+    if nome == 'boiada':                         # chefe de Campo Grande: figura sobre fundo magenta, recorte por cor
+        from recortar_itens import recortar as recortar_chroma
+        q = recortar_chroma(AQUI / 'boiada-original.png'); q = q.crop(q.getbbox())
+        a = np.asarray(q).astype(float); r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
+        rosa = np.clip(b - g, 0, None) * (r > g)          # poeira tingida de magenta: B acima de G (bege tem B < G)
+        a[..., 2] = np.minimum(b, g * .85); a[..., 0] = r - rosa * .6; a[..., 3] = al * np.clip(1 - rosa / 30, 0, 1)
+        q = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA')
+        q.resize((360, round(360 * q.height / q.width)), Image.LANCZOS).save(SAIDA / 'comitiva.webp', quality=88, method=6)
+        print('comitiva.webp'); continue
     if nome in ('saveiro', 'galo', 'jangada'):              # uma figura só (saveiro de Salvador, Galo de Recife): recorta e corta as sobras
         q = recortar(tira, miolos=False, limiar=238); q = q.crop(q.getbbox())
         q.resize((360, round(360 * q.height / q.width)), Image.LANCZOS).save(SAIDA / f'{nome}.webp', quality=88, method=6)

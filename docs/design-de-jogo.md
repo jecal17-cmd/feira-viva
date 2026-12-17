@@ -53,7 +53,7 @@ Duas versões do mesmo jogo de merge com tema de feiras brasileiras. Compartilha
 | Nordeste | Feira de São Joaquim (Salvador) | Feijão-fradinho, Camarão, Coco | Dendê: a 1ª fusão de cada fase sobe +1 nível extra |
 | Nordeste | Mercado de São José (Recife) | Carne de sol, Queijo coalho, Cana (implementado: seção 3.16) | Carne de Sol: Despensa com 2 vagas para guardar itens fora do tabuleiro |
 | Nordeste | Mercado Central de Fortaleza | Caju, Caranguejo, Milho (implementado: seção 3.19) | Cajuína: o 1º obstáculo de cada fase some no começo |
-| Centro-Oeste | Feira Central de Campo Grande | Sobá, Chipa, Tereré | Sobá: pedidos ganham +50% de prazo |
+| Centro-Oeste | Feira Central de Campo Grande | Sobá, Chipa, Tereré (implementado: seção 3.20) | Sobá: pedidos ganham +50% de prazo |
 | Sudeste | Mercadão de São Paulo | Mortadela, Pastel, Frutas | Mortadela: 25% de chance de gerar item nível 2 grátis ao entregar pedido |
 | Sudeste | Mercado Central de BH | Queijo minas, Doce de leite, Pão de queijo | Queijo Minas: 1 Caldeirão grátis por fase |
 | Sudeste | Feira de São Cristóvão (Rio) | Feijão, Carne-seca, Cuscuz | Forró: 3 fusões seguidas sem gerar devolvem 1 turno |
@@ -440,6 +440,47 @@ Como nos outros mercados, o robô vai mal nas metas de criar item (fases 2 e 5).
 **Diário:** 7 cartões novos (Mercado Central, Vento Aracati, Caju, Renda de bilro, Quinta do caranguejo, Jangadeiros, Regata de jangadas) e as curiosidades dos 15 ingredientes no Álbum, a validar com pesquisa e revisão local.
 
 **Arte e música:** itens 3D próprios (grade do Nano Banana, gerada pelo Gemini no Chrome), a casa do vento (pixel art em quadros, como a ciranda; espelhada para o vento que sopra à esquerda) e as jangadas do chefe (ilustração pintada, como o saveiro e o Galo). Prompts em `docs/arte/prompt-nano-banana-fortaleza.md`. A música é a do mercado 05 da Quitanda (baião com rabeca), em `versao-a-rota-das-feiras/musica/05.ogg`.
+
+### 3.20 Sexto mercado: Feira Central de Campo Grande (17/12/2026)
+
+Primeiro mercado do Centro-Oeste. Abre ao vencer o chefe de Fortaleza. Fases no fim de `PHASES` (posições 39 a 45); `OPEN_M` passou para 6.
+
+**Ideia central: a feira tem pressa.** Fortaleza era vento (onde os itens param). Campo Grande é tempo de espera: na fila impaciente **todo pedido tem prazo**, e quem vai embora leva turnos junto. O jogador aprende a escolher qual freguês atender primeiro.
+
+**Linhas novas (5 níveis, arte 3D própria):**
+
+| Nível | Sobá (`sb`) | Chipa (`ch`) | Tereré (`te`) |
+|---|---|---|---|
+| 1 | Ovos | Polvilho | Folha de erva-mate |
+| 2 | Macarrão de sobá | Queijo meia-cura | Erva para tereré |
+| 3 | Omelete em tiras | Massa de chipa | Garrafa de água gelada |
+| 4 | Caldo de sobá | Chipa | Guampa de tereré |
+| 5 | Tigela de sobá | Cesta de chipas | Roda de tereré |
+
+**Regras novas:**
+
+- **⏱️ Fila impaciente** (`fila:{ttl, perda}`): todo pedido comum nasce com prazo de `ttl` turnos (selo ⏱️ no cartão). Se o prazo acaba, o freguês vai embora, chega outro no lugar e a fase **perde `perda` turnos**. Diferença para a Dadá (seção 3.16): lá só um freguês tem pressa e só ele some; aqui é a fila toda, e a pena é em turnos.
+- **🍜 Tigela da Dona Keiko** (`keiko:{every, lv, first}`): a dona da barraca de sobá pede **3 itens, um de cada linha da fase** (níveis `lv`). Sem prazo. Ao completar, paga moedas em dobro e dá **+2 turnos** (`KEIKO_BONUS`). Uma por vez; a próxima vem `every` turnos depois (contador "🍜 Dona Keiko em N"). Ela entra no lugar do pedido comum menos adiantado e não aparece como freguesa comum.
+- **🐂 Chefe Comitiva pantaneira** (`boss:'comitiva'`): uma coluna tem a **trilha com pegadas** (onde a boiada vai passar). A cada 4 turnos (`COMITIVA_EVERY`) a comitiva desce por ela e a **poeira prende os itens dessa coluna por 3 turnos** (`POEIRA_LEN`): não andam, não juntam e não são entregues. Depois a trilha muda para outra coluna, a pelo menos 2 de distância. O contador mostra quando a boiada passa e quanto falta de poeira.
+- **🍜 Selo Sobá** (3 itens de nível 5 de cada linha + chefe vencido): pedidos com prazo esperam **50% mais** (`SOBA_PRAZO`), na fila impaciente e na Dadá.
+
+**Fases:**
+
+| Fase | Objetivo | Turnos | Linhas | Obstáculos e regras |
+|---|---|---|---|---|
+| 1 · Bom dia, Campo Grande | entregar 5 pedidos | 16 | Sobá, Chipa | 2 caixotes |
+| 2 · Fila impaciente | entregar 6 pedidos | 18 | Sobá, Chipa | fila (prazo 8, perde 1 turno) (tutorial) |
+| 3 · Chegou o tereré | criar Guampa de tereré (nível 4) | 18 | as três | 3 caixotes, fila (8, perde 2) |
+| 4 · Tigela da Dona Keiko | 2 tigelas + 4 pedidos | 19 | as três | Keiko a cada 5, níveis 1 a 3 (tutorial) |
+| 5 · Sobá na feira | criar Tigela de sobá (nível 5) | 23 | as três | fila (9, perde 2) |
+| 6 · Feirona de sábado | 7 pedidos + limpar 4 | 26 | as três | 5 caixotes, fila (8, perde 2), Keiko a cada 7; tutorial do Selo |
+| Chefe · Comitiva pantaneira | 7 pedidos + 1 tigela | 26 | as três | 2 caixotes, fila (9, perde 2), Keiko a cada 6, comitiva a cada 4 |
+
+**Balanceamento** (robô da seção 3.19, 200 partidas por fase; o robô ignora o prazo e a poeira): 100% · 100% · 10% · 74% · 1% · 30% · 32%. A fase 2 é fácil de propósito (tutorial da fila). Na primeira medição a fase 6 (24 turnos, prazo 7) dava 15% e o chefe (24 turnos, prazo 8) 21%; ganharam 2 turnos e 1 de prazo e ficaram no nível de Fortaleza. Vigiar com jogadores: se perder turnos com a fila parece justo e se a poeira fica clara na tela.
+
+**Diário:** 7 cartões novos (Feira Central, Estrada de ferro, Tereré, Sobá, Chipa, Pantanal, Comitiva pantaneira) e as curiosidades dos 15 ingredientes, a validar com pesquisa e revisão local.
+
+**Arte e música:** a partir deste mercado a arte é gerada no Gemini com **fundo magenta liso** (#FF00FF) e recortada por cor (`recortar_itens.py` e `recortar_obstaculos.py` detectam o fundo colorido sozinhos), o que deixa o contorno limpo. Os itens de Fortaleza foram refeitos assim. A trilha e a poeira são pixel art em quadros (`comitiva-1..5`); a boiada do chefe é ilustração pintada (`comitiva.webp`). Prompts em `docs/arte/prompt-nano-banana-campo-grande.md`. Música: a do mercado 06 da Quitanda, em `musica/06.ogg`.
 
 ## 4. Versão B — Quitanda Zen (passatempo, foco em anúncios)
 
