@@ -54,7 +54,7 @@ Duas versões do mesmo jogo de merge com tema de feiras brasileiras. Compartilha
 | Nordeste | Mercado de São José (Recife) | Carne de sol, Queijo coalho, Cana (implementado: seção 3.16) | Carne de Sol: Despensa com 2 vagas para guardar itens fora do tabuleiro |
 | Nordeste | Mercado Central de Fortaleza | Caju, Caranguejo, Milho (implementado: seção 3.19) | Cajuína: o 1º obstáculo de cada fase some no começo |
 | Centro-Oeste | Feira Central de Campo Grande | Sobá, Chipa, Tereré (implementado: seção 3.20) | Sobá: pedidos ganham +50% de prazo |
-| Sudeste | Mercadão de São Paulo | Mortadela, Pastel, Frutas | Mortadela: 25% de chance de gerar item nível 2 grátis ao entregar pedido |
+| Sudeste | Mercadão de São Paulo | Mortadela, Pastel, Frutas exóticas (implementado: seção 3.21) | Mortadela: 25% de chance de gerar item nível 2 grátis ao entregar pedido |
 | Sudeste | Mercado Central de BH | Queijo minas, Doce de leite, Pão de queijo | Queijo Minas: 1 Caldeirão grátis por fase |
 | Sudeste | Feira de São Cristóvão (Rio) | Feijão, Carne-seca, Cuscuz | Forró: 3 fusões seguidas sem gerar devolvem 1 turno |
 | Sul | Mercado Público de Porto Alegre | Erva-mate, Queijo colonial, Churrasco | Chimarrão: obstáculos congelados por 2 turnos no início da fase |
@@ -481,6 +481,47 @@ Primeiro mercado do Centro-Oeste. Abre ao vencer o chefe de Fortaleza. Fases no 
 **Diário:** 7 cartões novos (Feira Central, Estrada de ferro, Tereré, Sobá, Chipa, Pantanal, Comitiva pantaneira) e as curiosidades dos 15 ingredientes, a validar com pesquisa e revisão local.
 
 **Arte e música:** a partir deste mercado a arte é gerada no Gemini com **fundo magenta liso** (#FF00FF) e recortada por cor (`recortar_itens.py` e `recortar_obstaculos.py` detectam o fundo colorido sozinhos), o que deixa o contorno limpo. Os itens de Fortaleza foram refeitos assim. A trilha e a poeira são pixel art em quadros (`comitiva-1..5`); a boiada do chefe é ilustração pintada (`comitiva.webp`). Prompts em `docs/arte/prompt-nano-banana-campo-grande.md`. Música: a do mercado 06 da Quitanda, em `musica/06.ogg`.
+
+### 3.21 Sétimo mercado: Mercadão de São Paulo (17/12/2026)
+
+Primeiro mercado do Sudeste. Abre ao vencer o chefe de Campo Grande. Fases no fim de `PHASES` (posições 46 a 52); `OPEN_M` passou para 7.
+
+**Ideia central: a cidade grande lota.** Campo Grande era pressa (prazo). São Paulo é espaço: na hora do rush, sacolas esquecidas caem no tabuleiro e ocupam casas. O jogador aprende a deixar fusões perto das sacolas para tirá-las e a guardar espaço livre.
+
+**Linhas novas (5 níveis, arte 3D própria).** Manaus já tem a linha Frutas, então a terceira linha virou **Frutas exóticas** (`fe`), as das bancas de prova do Mercadão.
+
+| Nível | Mortadela (`mt`) | Pastel (`ps`) | Frutas exóticas (`fe`) |
+|---|---|---|---|
+| 1 | Pão francês | Farinha de trigo | Lichia |
+| 2 | Peça de mortadela | Massa de pastel | Caqui |
+| 3 | Fatias de mortadela | Bacalhau desfiado | Pitaia |
+| 4 | Sanduíche de mortadela | Pastel de bacalhau | Prova de frutas |
+| 5 | Sanduíche do Mercadão | Pastel com caldo de cana | Cesta de frutas |
+
+**Regras novas:**
+
+- **🛍️ Hora do rush** (`rush:{every}`): a cada `every` turnos cai uma **sacola esquecida** numa casa livre (contador "Sacola cai em N"). A sacola só ocupa espaço: some com uma fusão ao lado e conta para a meta de limpar. Na primeira versão a sacola guardava um item, como o caixote, e isso virava ajuda (fases mais fáceis com mais sacolas); passou a ser vazia.
+- **🥪 Encomenda do Seu Giuseppe** (`giuseppe:{every, lv, first}`): o dono da lanchonete pede **2 itens iguais** (mesma linha e nível). Sem prazo. Ao completar, moedas em dobro e **+2 turnos** (`GIUSEPPE_BONUS`). Uma por vez; a próxima vem `every` turnos depois. Ele não aparece como freguês comum em São Paulo. Diferença para a Keiko: ela pede variedade (uma de cada linha); ele pede repetição.
+- **🛍️ Chefe Domingo de pico** (`boss:'domingo'`): uma fileira listrada é o **corredor**. A cada 4 turnos (`DOMINGO_EVERY`) a multidão passa por ela e **deixa até 3 sacolas** (`DOMINGO_N`) nas casas livres dali; depois o corredor muda para outra fileira, a pelo menos 2 de distância.
+- **🥪 Selo Mortadela** (3 itens de nível 5 de cada linha + chefe vencido): ao completar um pedido, **25% de chance** (`MORTADELA_P`) de ganhar um item de nível 2 numa casa livre.
+
+**Fases:**
+
+| Fase | Objetivo | Turnos | Linhas | Obstáculos e regras |
+|---|---|---|---|---|
+| 1 · Bem-vindo ao Mercadão | entregar 5 pedidos | 16 | Mortadela, Pastel | 2 caixotes |
+| 2 · Hora do rush | criar Pastel de bacalhau (nível 4) | 18 | Mortadela, Pastel | 1 caixote, sacola a cada 3 (tutorial) |
+| 3 · Chegaram as frutas | entregar 6 pedidos | 18 | as três | 2 caixotes, sacola a cada 4 |
+| 4 · Encomenda do Seu Giuseppe | 2 encomendas + 4 pedidos | 18 | as três | Giuseppe a cada 4, níveis 1 a 3 (tutorial) |
+| 5 · Sanduíche do Mercadão | criar Sanduíche do Mercadão (nível 5) | 23 | as três | sacola a cada 4 |
+| 6 · Sábado no Mercadão | 7 pedidos + limpar 5 | 21 | as três | 3 caixotes, sacola a cada 3, Giuseppe a cada 7; tutorial do Selo |
+| Chefe · Domingo de pico | 8 pedidos + 1 encomenda | 22 | as três | 1 caixote, corredor a cada 4, Giuseppe a cada 6 |
+
+**Balanceamento** (robô da seção 3.19, 200 partidas por fase; o robô não liga para o corredor): 100% · 7% · 99% · 79% · 1% · 36% · 26%. O chefe ficou um pouco mais difícil que os de Fortaleza e Campo Grande (32%), como convém ao 7º mercado. Vigiar com jogadores: se as sacolas parecem castigo justo e se o corredor listrado é entendido.
+
+**Diário:** 7 cartões novos (Mercadão, Pastel de feira, Frutas do mundo, Bixiga e Mooca, Sanduíche de mortadela, Vitrais do Mercadão, Rua 25 de Março) e as curiosidades dos 15 ingredientes, a validar com pesquisa e revisão local.
+
+**Arte e música:** tudo gerado no Gemini em fundo magenta e recortado por cor: itens 3D (a 16ª casa é a sacola de compras, `itens/sacola.webp`), a sacola-obstáculo em pixel art com 5 quadros (`sacola-1..5`: parada, balançando, amassando, poeira, sumindo) e a multidão do chefe em ilustração pintada (`multidao.webp`). Prompts em `docs/arte/prompt-nano-banana-sao-paulo.md`. Música: a do mercado 07 da Quitanda (choro), em `musica/07.ogg`.
 
 ## 4. Versão B — Quitanda Zen (passatempo, foco em anúncios)
 
