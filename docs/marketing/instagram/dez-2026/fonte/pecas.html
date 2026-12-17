@@ -282,7 +282,7 @@ const F={...F0,...F1,
 'lb04-mundos-1':()=>LB(`
  <div class="c lbt" style="top:170px;font-size:110px">Os 8 mundos</div>
  <div class="c lbt" style="top:280px;font-size:110px">da Lili</div>
- <div class="c" style="top:410px;font:700 44px Baloo">93 fases, do primeiro som à primeira história</div>
+ <div class="c" style="top:410px;font:700 44px Baloo">95 fases, do primeiro som à primeira história</div>
  <div class="abs" style="left:60px;top:500px;width:960px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px">${[1,2,3,4,5,6,7,8].map(i=>`<img src="${A('mundos/mundo'+i+'.webp')}" style="width:100%;filter:drop-shadow(0 10px 10px rgba(36,48,79,.2))">`).join('')}</div>
  <div class="c" style="top:1120px;font:800 40px Baloo">Arraste para ver o que a criança aprende 👉</div>
  ${DOTS(5,0)}`),
@@ -326,6 +326,16 @@ const F={...F0,...F1,
  <div class="abs vidro" style="left:70px;top:320px;width:940px;padding:50px">${PASSOS(['Entrada protegida por uma pergunta que só adulto responde.','Limite de tempo por dia e pausa sugerida.','Até 4 crianças no mesmo aparelho, cada uma com seu progresso.'],'var(--acerto)')}</div>
  ${LI('feliz',380,880,320)}
  ${DOTS(3,2)}`),
+'lb09-silaba-por-silaba':()=>{ const T=x=>`<span class="vidro and" style="display:inline-grid;place-items:center;width:120px;height:110px;border-radius:30px;font:700 60px Andika;color:var(--tinta)">${x}</span>`;
+ return LB(`
+ <div class="c lbt" style="top:180px;font-size:88px">Sílaba por sílaba,</div>
+ <div class="c lbt" style="top:290px;font-size:88px;color:var(--acerto)">a palavra aparece.</div>
+ <div class="abs" style="left:82px;top:412px;width:446px;height:776px;border-radius:44px;border:8px solid #fff;overflow:hidden;box-shadow:0 24px 50px rgba(36,48,79,.18)"><img src="${A('cap/celular-5-trem-das-silabas.png')}" style="position:absolute;width:626px;left:-104px;top:-300px"></div>
+ <div class="abs" style="left:580px;top:450px;display:flex;align-items:center;gap:10px;font:800 50px Baloo;color:var(--lb)">${T('ME')}+${T('NI')}+${T('NO')}</div>
+ <div class="abs" style="left:580px;top:600px;width:420px;text-align:center;font:800 76px Baloo;color:var(--acerto)">= MENINO</div>
+ <div class="abs p" style="left:588px;top:730px;width:420px;font-size:40px">A criança ouve a palavra e põe cada sílaba no vagão certo.</div>
+ <div class="abs p" style="left:588px;top:920px;width:420px;font-size:40px">Errou? A Lili repete mais devagar.</div>
+ ${ASL()}`,'alto'); },
 'lb08-meta-2027':()=>LB(`
  <div class="c" style="top:170px"><span class="chip am" style="font-size:48px">Meta de 2027</span></div>
  <div class="c lbt" style="top:300px;font-size:150px">10 minutos</div>
