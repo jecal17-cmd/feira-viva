@@ -252,7 +252,19 @@ h1{font-size:26px;line-height:1.1} h2{font-size:18px;margin-top:6px}
 .evprize .evimg{width:34px;height:34px}.calj .evimg{width:22px;height:22px}.big .evimg{width:84px;height:84px}
 .evban{margin:-6px -6px 8px;border-radius:14px;overflow:hidden;aspect-ratio:16/8;background:#1d2a4a}.evban img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
 .cena .evb img.evimg{width:1.6em;height:1.6em;display:inline-block}
-.evarv{position:absolute;right:3%;bottom:27%;width:17%;z-index:34;pointer-events:none;filter:drop-shadow(0 2px 2px #0004)}.evarv img{width:100%;display:block}
+.evcanto{flex:none;height:44px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;background:linear-gradient(#24563A,#1B4430);font-size:24px;line-height:1;pointer-events:none}
+.evcanto span{display:flex;filter:drop-shadow(0 1px 1px #0006)}.evcanto .evimg{width:32px;height:32px;display:block}.evcanto .evarv .evimg{width:38px;height:38px}
+.stall.comcanto{max-height:calc(min(100vw - 32px,420px) * 1.12 + 106px)}
+.novb{background:linear-gradient(90deg,#E8547A,#F5A623);color:#fff;font-weight:800;border-radius:14px;padding:9px 12px;font-size:14px;animation:pulso 2.2s ease-in-out infinite}
+@keyframes pulso{50%{transform:scale(1.025)}}
+.maisj{display:flex;align-items:center;gap:6px;background:var(--panel);border-radius:14px;padding:6px 10px;font-weight:800;font-size:12.5px;text-align:left}
+.maisj img{width:26px;height:26px;border-radius:7px;object-fit:cover}.maisj span{margin-left:4px}
+.jogo .jic{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:none}
+.tag.st-teste{background:#E8F5E9;color:#1B5E20}.tag.st-breve{background:#FFF3CD;color:#7A5600}.tag.st-dev{background:#E3E7FF;color:#2A2AB8}
+.tag.novo{background:#E8547A;color:#fff}.tag.n2{background:var(--sun);color:#3A2A00}
+.node .nv rect{fill:#E8547A;stroke:#fff;stroke-width:1.5}.node .nv text{font:800 8px var(--text);fill:#fff}
+.node.prox{opacity:.4}.node.prox image{filter:grayscale(1)}.node.casa circle{stroke:var(--accent);stroke-dasharray:4 3}
+.creditos{font-size:11px}
 /* Controle de volume (Ajustes): barra deslizante de 0 a 100% abaixo da descrição */
 .vbar{display:flex;align-items:center;gap:8px;margin-top:6px}.vbar input{flex:1;min-width:0;accent-color:var(--accent);height:28px}.vbar output{font-weight:800;font-size:12px;min-width:38px;text-align:right;font-variant-numeric:tabular-nums}.vbar span{font-size:16px}
 .row>div{flex:1;min-width:0}
@@ -499,7 +511,11 @@ const LINES={
  la:{name:['Laticínios','Dairy'],hue:215,it:[['🥛','Leite','Milk'],['🧈','Manteiga','Butter'],['🧀','Queijo minas','Queijo minas'],['🍶','Requeijão','Requeijão'],['🧇','Queijo coalho','Queijo coalho'],['🍨','Doce de leite','Doce de leite'],['🍰','Romeu e Julieta','Romeu e Julieta'],['🍮','Pudim','Pudim']]},
  ln:{name:['Lanches','Snacks'],hue:15,it:[['🥟','Pastel','Pastel'],['🫓','Tapioca','Tapioca'],['🥪','Sanduíche de mortadela','Mortadella sandwich'],['🍤','Coxinha','Coxinha'],['🧆','Acarajé','Acarajé'],['🍔','X-tudo','X-tudo'],['🌮','Tapioca recheada','Filled tapioca'],['🍱','Marmita','Marmita']]},
  pa:{name:['Padaria','Bakery'],hue:35,it:[['🌾','Trigo','Wheat'],['🍞','Pão de forma','Sandwich loaf'],['🥖','Pão francês','Pão francês'],['🥯','Pão de queijo','Pão de queijo'],['🥨','Rosca','Sweet bread ring'],['🥞','Bolo de fubá','Bolo de fubá'],['🥧','Empadão','Empadão'],['🎂','Bolo de festa','Party cake']]},
- fl:{name:['Flores','Flowers'],hue:300,it:[['🌱','Muda','Seedling'],['🌼','Margarida','Daisy'],['🌷','Orquídea','Orchid'],['🌻','Girassol','Sunflower'],['🌹','Bromélia','Bromeliad'],['🌺','Hibisco','Hibiscus'],['🌳','Ipê-amarelo','Ipê-amarelo'],['💐','Buquê tropical','Tropical bouquet']]}
+ fl:{name:['Flores','Flowers'],hue:300,it:[['🌱','Muda','Seedling'],['🌼','Margarida','Daisy'],['🌷','Orquídea','Orchid'],['🌻','Girassol','Sunflower'],['🌹','Bromélia','Bromeliad'],['🌺','Hibisco','Hibiscus'],['🌳','Ipê-amarelo','Ipê-amarelo'],['💐','Buquê tropical','Tropical bouquet']]},
+ ac:{name:['Sabores do Acre','Flavors of Acre'],hue:140,it:[['🟠','Tucumã','Tucumã'],['🥥','Cupuaçu','Cupuaçu'],['🌾','Farinha de Cruzeiro do Sul','Cruzeiro do Sul cassava flour'],['🍌','Banana frita','Fried plantain'],['🍳','Baixaria','Baixaria'],['🥣','Tacacá','Tacacá'],['🍲','Rabada no tucupi','Oxtail in tucupi'],['🧺','Mesa da floresta','Rainforest feast']]},
+ jn:{name:['Festa Junina','Festa Junina'],hue:50,it:[['🌽','Milho verde','Sweet corn'],['🫔','Pamonha','Pamonha'],['🥣','Canjica','Canjica'],['🍚','Mungunzá','Mungunzá'],['🥜','Pé de moleque','Pé de moleque'],['🍰','Bolo de milho','Corn cake'],['🍎','Maçã do amor','Candy apple'],['🎉','Mesa de São João','São João feast']]},
+ cr:{name:['Cerrado','Cerrado'],hue:240,it:[['🟡','Pequi','Pequi'],['🌿','Guariroba','Guariroba'],['🌰','Baru','Baru nut'],['🍐','Mangaba','Mangaba'],['🍛','Arroz com pequi','Rice with pequi'],['🍗','Galinhada','Galinhada'],['🥘','Chica doida','Chica doida'],['🍽️','Mesa goiana','Goiás feast']]},
+ pl:{name:['Doces de Pelotas','Pelotas sweets'],hue:345,it:[['🍬','Açúcar','Sugar'],['🥚','Ovos moles','Ovos moles'],['🍪','Bem-casado','Bem-casado'],['👁️','Olho de sogra','Olho de sogra'],['🌰','Camafeu','Camafeu'],['🪺','Ninho','Ninho'],['🥟','Pastel de Santa Clara','Santa Clara pastry'],['🎁','Bandeja de doces finos','Tray of fine sweets']]}
 };
 // Explicações curtas (só na versão em inglês) dos nomes mantidos em português. Chave: linha + nível.
 const GLOSS={fr6:'cashew fruit: the juicy part that grows above the nut',fr7:'grape-like berry that grows right on the tree trunk',fr8:'frozen Amazonian berry purée, eaten with a spoon',
@@ -513,7 +529,7 @@ const GLOSS={fr6:'cashew fruit: the juicy part that grows above the nut',fr7:'gr
  ca3:'crispy pork crackling',ca4:'Brazilian pork sausage',ca5:'salted, sun-cured beef',ca7:'street-food skewer grilled on charcoal',ca8:'black bean and pork stew, a national favorite',
  la3:'mild fresh cheese from Minas Gerais',la4:'creamy spreadable cheese',la5:'firm cheese grilled on a stick',la6:'slow-cooked milk caramel',la7:'cheese with guava paste, a classic pairing',la8:'Brazilian caramel flan made with condensed milk',
  ln1:'crispy fried pastry, the classic street-market snack',ln2:'crepe made from cassava starch',ln4:'teardrop-shaped chicken croquette',ln5:'black-eyed pea fritter fried in dendê oil',ln6:'“cheese-everything”: a fully loaded burger',ln8:'home-style packed lunch',
- pa3:'crusty bread roll eaten every morning in Brazil',pa4:'chewy little cheese bread',pa6:'cornmeal cake',pa7:'savory pot pie',fl7:'tree that bursts into yellow bloom'};
+ pa3:'crusty bread roll eaten every morning in Brazil',pa4:'chewy little cheese bread',pa6:'cornmeal cake',pa7:'savory pot pie',fl7:'tree that bursts into yellow bloom',ac1:'orange fruit of an Amazon palm',ac2:'Amazon fruit related to cacao, with fragrant white pulp',ac5:'Rio Branco breakfast: corn couscous with ground beef and a fried egg',ac6:'Amazon soup of tucupi broth, tapioca starch, jambu leaves and dried shrimp',jn2:'fresh corn paste cooked inside the husk',jn3:'creamy sweet corn pudding (Northeastern name)',jn4:'white hominy cooked with coconut milk',jn5:'in Pernambuco, a dense cassava and cashew cake',cr1:'strongly scented Cerrado fruit with spines inside the stone',cr2:'bitter palm heart from the Cerrado',cr4:'small Cerrado fruit with sweet milky pulp',cr6:'rice cooked with chicken and turmeric',cr7:'baked corn cream with sausage, palm heart and cheese',pl2:'sweet egg-yolk cream of Portuguese origin',pl3:'two little cakes joined with dulce de leche, a wedding favour',pl4:'prune stuffed with coconut and egg sweet',pl5:'walnut sweet coated in fondant, named after a cameo brooch',pl6:'nest of sweet egg threads'};
 const UFMAP={"ac":"M31 238L29 238L29 235L26 230L13 229L16 224L17 222L8 212L6 207L4 206L5 203L0 200L1 197L5 196L4 193L21 200L57 209L84 223L115 237L108 242L105 243L100 246L99 249L93 249L90 253L82 256L82 254L72 253L64 252L58 255L55 253L53 254L53 231L55 229L43 238Z","al":"M562 231L559 229L559 227L563 225L566 220L567 221L570 221L574 225L578 227L588 226L593 220L598 221L602 220L606 221L604 226L587 246L587 245L579 240L578 238L569 234Z","ap":"M345 100L339 100L336 96L334 88L331 85L329 85L328 82L326 76L326 71L322 68L321 63L318 60L314 60L308 55L301 55L301 47L300 44L302 44L302 46L311 49L316 45L320 47L323 46L324 48L330 48L335 43L338 33L347 20L351 18L352 21L351 14L355 18L357 22L358 22L359 34L364 49L368 54L372 54L376 56L377 62L373 63L376 63L376 64L368 72L363 79L360 80L354 86L352 90L348 94L348 98L345 100ZM369 53L367 50L369 49L370 52L369 53ZM371 71L371 70L372 69L375 68L374 70L371 71ZM375 68L374 67L376 66L375 68ZM367 49L367 48L369 48L367 49Z","am":"M166 48L168 49L170 48L171 51L174 51L177 52L175 57L178 61L181 70L179 71L180 74L179 78L179 83L182 87L183 91L182 93L180 93L180 94L187 100L190 104L194 104L195 93L200 90L204 91L207 95L209 95L214 93L213 89L218 79L236 79L237 87L239 89L238 92L243 95L244 98L255 107L264 110L270 116L271 117L274 116L275 119L246 183L243 186L244 190L247 192L248 196L247 198L247 201L244 204L245 208L243 218L242 218L194 219L192 217L189 220L186 219L185 216L183 216L182 212L179 211L176 208L174 207L164 207L162 209L160 210L161 211L158 212L157 213L158 215L154 218L155 222L151 221L147 223L144 222L142 223L142 226L140 229L138 229L137 226L131 229L129 231L126 229L119 229L119 230L117 232L112 235L84 223L57 209L21 200L4 193L4 189L10 184L13 184L14 181L12 177L17 170L18 162L24 159L26 156L33 152L45 150L48 150L51 146L54 147L58 146L60 149L63 149L64 148L72 103L72 98L69 94L69 90L62 85L62 73L66 73L71 71L74 72L76 72L76 69L74 66L65 66L65 56L70 54L73 55L92 55L90 53L91 51L95 55L103 49L104 49L108 57L108 64L112 63L121 71L123 71L129 67L132 67L133 68L132 71L133 72L136 68L138 68L139 64L144 62L146 63L150 59L152 59L155 58L156 52L166 49Z","ba":"M528 366L528 362L523 359L523 356L522 356L523 348L527 347L527 343L532 339L533 336L532 334L528 331L516 328L513 330L510 330L510 326L503 319L499 320L482 312L477 314L471 313L470 311L472 307L465 305L460 307L455 311L449 313L447 316L444 316L441 320L438 320L436 321L437 318L437 315L439 313L438 310L439 308L435 304L434 301L433 296L434 292L436 291L434 289L436 285L434 282L435 277L432 276L432 275L432 271L436 268L433 266L436 263L431 262L428 259L431 253L434 252L433 250L440 245L441 243L443 243L448 250L452 252L456 252L457 250L462 247L466 248L469 245L473 239L473 235L471 229L474 228L478 228L479 229L482 228L486 231L492 230L495 227L499 226L502 226L504 225L504 222L508 221L510 218L517 220L518 225L520 226L519 229L521 230L526 228L527 224L532 223L533 220L541 215L544 218L550 219L552 222L553 220L554 220L554 222L557 224L559 229L562 230L562 234L566 240L565 245L566 248L562 250L559 249L558 252L562 257L563 260L567 263L571 263L567 271L557 285L554 286L554 281L552 281L551 279L550 283L549 283L549 280L548 282L549 283L551 284L547 292L546 292L545 294L546 294L547 297L546 299L547 303L545 304L546 304L547 303L547 300L548 300L545 312L549 332L543 353L544 361L542 364L539 365L536 371L528 366ZM550 288L550 286L552 284L553 285L550 288ZM548 294L546 292L548 292L548 294Z","ce":"M574 157L567 161L560 174L558 177L555 176L553 180L553 181L554 182L552 186L553 187L551 191L552 194L554 196L551 201L549 202L547 204L545 204L541 200L537 197L523 197L522 194L525 188L524 187L520 186L519 183L516 167L515 166L517 163L515 158L516 151L509 135L512 127L524 125L531 126L554 140L568 153L574 156Z","df":"M417 334L402 334L402 331L403 325L415 325L417 327L416 333Z","es":"M502 412L502 404L504 402L510 402L513 393L516 390L516 385L514 381L512 380L517 379L516 377L515 376L515 373L513 371L516 368L519 368L517 365L524 364L527 365L536 371L535 377L536 387L534 393L531 395L527 403L526 403L525 404L527 404L525 409L521 413L519 413L516 420L504 417L504 412Z","go":"M417 334L416 333L417 327L415 325L403 325L402 331L402 334L417 334L417 337L415 342L418 344L419 349L414 355L413 357L417 359L416 363L417 367L407 374L402 371L394 372L392 371L385 376L381 375L378 376L375 376L370 377L366 384L364 384L362 387L361 390L358 387L346 383L336 378L330 377L332 373L327 372L326 361L325 358L325 354L328 350L328 348L334 342L337 335L340 332L346 330L348 325L349 320L353 317L355 318L358 316L360 310L360 305L362 302L361 297L366 290L368 281L371 277L369 283L378 285L385 288L387 282L390 278L392 282L394 288L395 288L396 286L404 286L403 288L410 290L411 287L414 290L418 287L424 286L434 282L436 285L434 289L436 291L434 292L433 297L435 304L439 307L438 310L438 313L436 316L433 316L429 313L428 314L428 319L424 318L423 321L424 322L423 326L424 331L418 334Z","ma":"M459 129L456 132L456 133L462 128L463 121L464 121L468 120L466 124L463 125L464 126L466 125L465 127L470 122L477 121L477 119L485 120L492 124L496 126L500 126L500 125L502 125L502 126L503 128L500 132L496 136L492 136L484 148L486 152L485 156L486 159L487 164L483 169L482 172L483 176L487 180L485 186L484 187L478 188L473 186L468 187L463 193L458 196L448 200L445 202L443 210L438 221L441 229L438 243L435 241L432 241L430 236L427 234L429 230L425 228L424 224L420 223L423 219L424 214L430 213L430 206L428 205L422 207L415 199L414 199L414 195L410 194L414 191L416 180L414 168L409 166L408 164L404 164L401 162L398 163L394 165L409 153L413 153L416 148L417 145L420 143L423 135L427 130L428 126L427 125L431 121L431 117L433 116L434 112L434 111L432 109L434 108L435 102L438 99L439 102L441 102L441 100L442 103L443 103L443 102L446 102L446 103L445 105L446 106L448 103L447 109L449 108L449 107L450 105L454 105L455 104L454 107L456 107L458 110L460 111L461 114L458 118L462 115L463 118L459 122L458 129L459 129ZM459 130L460 126L461 124L461 128L459 130ZM453 104L453 102L455 102L453 104ZM457 108L458 106L458 108L457 108ZM442 103L443 100L442 103Z","mt":"M207 296L213 292L215 286L218 284L221 279L221 271L219 268L218 268L217 264L220 260L219 256L213 255L212 254L195 254L196 245L194 240L196 232L194 227L196 221L194 219L242 218L243 218L245 208L244 204L247 201L247 198L248 196L252 201L255 211L256 218L264 223L265 226L268 226L269 229L308 232L371 236L366 249L363 261L365 263L364 266L365 268L365 279L366 282L367 284L366 286L366 290L361 297L362 302L360 305L360 310L356 317L353 317L349 320L348 325L346 330L340 332L337 335L333 344L328 348L325 358L327 366L316 366L313 365L314 361L316 360L318 354L316 354L311 360L306 361L304 358L302 358L299 360L294 361L289 358L288 356L279 353L274 355L270 355L264 362L258 364L254 361L254 359L252 357L250 358L244 354L243 344L245 342L245 338L243 339L216 338L215 325L210 319L215 319L214 311L211 304L213 301L211 298L208 297Z","ms":"M359 400L359 403L355 404L350 409L350 413L346 418L346 421L343 425L343 427L338 434L328 440L326 444L319 447L317 454L313 456L311 465L309 467L303 462L298 465L294 466L290 465L287 446L287 443L286 442L285 439L284 437L278 437L275 433L274 433L271 436L268 437L250 434L251 424L252 421L253 415L252 411L251 410L251 411L248 402L252 398L248 395L254 383L255 383L254 381L258 369L254 363L254 362L258 364L264 362L270 355L274 355L279 353L288 356L289 358L294 361L299 360L302 358L304 358L306 361L311 360L316 354L318 354L316 360L314 361L313 365L316 366L327 366L328 372L332 373L330 377L336 378L346 383L358 387L361 390L359 394L360 397Z","mg":"M528 366L524 364L517 365L519 368L516 368L513 371L515 373L515 376L516 377L517 379L512 380L514 381L516 385L516 390L513 393L510 402L504 402L502 404L502 412L498 415L498 415L494 425L495 427L483 433L479 432L477 433L472 433L465 436L462 436L452 440L447 443L442 443L443 442L442 442L442 445L439 447L432 447L430 443L431 443L431 441L427 439L427 429L429 423L426 421L422 422L418 414L420 409L417 406L418 402L415 398L412 399L408 399L408 401L405 401L402 399L401 401L393 401L392 406L391 405L390 401L387 404L386 399L382 397L377 398L370 397L367 395L359 400L360 390L362 390L362 387L363 385L366 384L370 377L375 376L378 376L381 375L385 376L392 371L394 372L402 371L407 374L417 367L416 363L417 359L413 357L414 355L419 349L418 344L415 342L417 337L417 334L424 331L423 326L424 322L423 321L424 318L428 319L428 314L429 313L433 316L436 316L437 315L437 318L436 321L439 319L441 320L444 316L447 316L449 313L464 305L472 307L470 311L471 313L477 314L482 312L499 320L503 319L510 326L510 329L518 328L528 331L532 334L533 336L532 339L527 343L527 347L524 348L522 352L521 356L523 356L523 359L528 362L527 365Z","pa":"M371 236L274 230L271 228L269 229L268 226L265 226L264 223L256 218L255 211L252 201L247 196L247 192L244 190L243 186L246 183L275 119L274 116L271 117L269 116L264 110L255 107L249 102L244 98L243 95L238 92L239 89L237 87L235 62L237 64L239 62L242 62L243 61L242 60L245 58L250 59L250 57L254 56L257 56L260 52L264 51L268 53L274 52L282 54L283 50L279 47L282 43L286 45L297 43L299 44L301 45L301 55L308 55L314 60L318 60L321 63L322 68L326 71L326 76L328 82L329 85L331 85L334 88L336 96L339 100L345 100L345 103L344 104L340 103L333 107L339 106L340 107L340 108L340 108L355 101L359 98L359 97L362 97L362 103L365 110L362 112L357 110L354 108L351 114L352 117L353 118L352 114L354 110L357 111L359 114L358 116L359 120L362 121L359 118L360 114L360 113L362 114L364 117L362 113L364 110L368 111L368 112L375 110L377 112L381 111L385 109L386 109L383 117L383 122L388 112L391 111L395 105L397 105L399 108L400 105L403 105L399 105L399 102L401 103L402 99L401 97L405 93L407 94L410 92L410 94L413 92L416 95L415 91L417 91L421 94L422 93L422 96L424 93L425 95L428 95L428 98L434 97L433 100L435 99L436 101L435 102L434 108L432 109L434 111L433 115L431 117L431 121L427 125L428 126L427 130L423 135L420 143L417 145L416 148L413 153L409 153L394 165L400 166L404 169L403 171L401 171L403 174L402 177L399 178L399 181L396 184L396 186L387 190L388 195L385 199L388 203L386 213L382 219L379 221L374 227L371 236ZM392 105L388 107L383 107L380 110L379 108L378 110L374 109L369 111L366 110L362 103L363 100L366 99L364 99L362 97L363 92L364 91L366 93L364 92L364 90L365 86L370 84L380 86L388 84L400 86L400 88L398 96L396 97L392 105ZM345 105L344 105L346 100L349 99L350 94L353 91L356 90L357 93L355 98L352 101L345 105ZM374 82L369 82L369 79L379 77L381 78L376 83L375 83L374 82ZM379 82L382 81L384 82L385 83L380 85L377 84L379 82ZM362 87L359 86L360 84L364 82L366 83L362 87ZM371 77L370 74L374 72L375 74L371 77ZM357 97L358 93L362 91L362 93L357 97ZM368 79L367 79L369 73L370 77L368 79ZM353 90L356 85L358 84L357 87L353 90ZM367 83L365 80L366 79L368 80L368 82L367 83ZM362 113L359 113L357 110L361 112L362 113ZM341 108L341 105L343 104L345 106L341 108ZM353 101L356 95L356 100L353 101ZM360 91L361 88L363 88L362 90L360 91ZM391 110L390 109L392 107L391 110ZM358 91L357 88L359 87L360 88L359 88L358 91ZM360 96L359 98L357 99L360 96ZM337 106L337 105L341 103L341 104L337 106ZM401 101L399 100L400 99L401 99L401 101ZM363 82L360 83L362 81L363 82ZM358 91L358 89L361 88L360 90L358 91ZM360 95L361 93L362 93L362 95L360 95ZM388 111L390 109L390 110L388 111ZM362 88L361 87L363 86L363 87L362 88ZM429 98L430 96L430 98L429 98Z","pb":"M611 199L608 197L605 197L599 202L585 205L583 207L583 208L578 211L576 209L576 206L572 206L575 203L575 200L578 198L577 197L574 195L570 197L563 203L558 204L557 202L553 203L551 200L554 196L552 194L551 191L553 187L552 186L554 181L560 183L565 180L566 178L574 176L575 177L570 184L570 186L573 186L574 188L577 187L581 187L582 191L585 189L585 185L586 185L586 181L587 180L589 180L590 182L594 183L610 183L611 190L611 193L612 191L612 194L612 199Z","pr":"M397 500L389 500L383 504L376 500L370 501L366 500L362 504L358 504L356 505L355 508L356 511L353 512L352 510L344 510L341 508L331 506L326 506L323 504L318 505L315 499L314 494L311 491L305 494L303 493L303 490L306 485L305 483L309 472L307 468L311 465L313 456L317 454L319 447L329 442L340 442L342 441L350 443L355 443L361 446L362 447L372 448L375 447L381 453L380 457L382 461L382 463L387 472L386 475L386 477L397 477L399 479L397 483L398 484L400 481L403 481L403 486L405 487L405 488L403 491L403 489L404 488L400 488L399 491L395 490L395 491L400 493L398 496L394 498L397 498L397 499Z","pe":"M559 227L557 223L554 221L554 220L553 220L552 222L550 219L544 218L541 215L533 220L532 223L529 224L527 223L526 228L521 230L519 229L520 226L518 225L517 220L514 218L510 218L518 212L522 208L523 204L521 202L520 198L537 197L541 200L545 204L547 204L549 202L551 201L554 203L557 202L558 204L563 203L570 197L574 195L577 197L578 198L575 200L575 203L572 206L576 206L576 209L578 211L583 208L583 207L585 205L599 202L605 197L608 197L612 200L612 201L611 204L612 206L607 221L602 220L598 221L593 220L588 226L578 227L574 225L570 221L567 221L566 220L563 225L560 226Z","pi":"M506 127L510 128L512 129L509 135L516 151L515 158L517 163L515 166L516 167L517 175L520 186L524 187L525 188L522 194L523 197L520 198L521 202L523 204L522 208L518 212L510 218L508 221L504 222L504 224L502 226L499 226L495 227L492 230L489 231L485 230L485 229L482 228L479 229L476 227L471 229L473 235L473 238L469 245L465 248L462 247L460 248L456 252L452 252L448 250L443 243L438 243L441 229L438 221L444 210L446 202L448 200L458 196L463 193L468 187L473 186L478 188L484 187L485 186L487 180L483 176L482 172L483 169L487 164L486 159L485 156L486 152L484 148L492 136L496 135L502 129L502 125L505 127Z","rj":"M469 451L469 449L475 449L472 448L468 448L466 450L463 447L458 451L458 453L461 454L460 455L457 455L455 452L456 449L460 447L464 446L466 444L465 442L459 442L456 439L456 438L462 436L465 436L472 433L476 433L479 432L483 433L496 427L494 425L498 415L498 415L502 412L504 412L505 417L516 420L515 425L516 432L504 438L500 442L499 447L483 448L482 447L484 444L483 443L480 445L482 447L481 449L469 451ZM464 453L463 452L465 450L467 452L464 453Z","rn":"M610 183L594 183L590 182L589 180L587 180L586 181L586 185L585 185L585 189L582 191L581 187L577 187L574 188L573 186L570 186L570 184L575 177L575 176L566 178L565 180L560 183L555 181L553 181L554 177L558 177L560 174L567 161L574 157L575 159L580 159L583 161L594 161L602 162L606 169L609 182Z","rs":"M322 639L320 637L320 628L327 620L319 615L318 610L314 606L308 603L305 601L303 597L300 596L293 593L290 588L288 586L284 590L281 590L281 585L269 572L265 572L262 576L257 575L256 574L261 570L261 567L265 565L270 559L272 555L275 554L277 549L280 546L283 541L286 542L286 540L285 539L290 536L292 533L297 532L300 527L302 527L308 525L312 521L315 520L319 521L322 519L324 520L331 521L333 522L340 522L344 524L345 526L349 526L358 532L365 542L379 543L380 545L376 547L375 553L372 556L372 558L374 559L374 557L376 556L380 558L374 567L370 579L364 589L358 596L352 602L346 605L343 610L343 606L342 603L346 604L349 602L353 598L355 597L357 594L357 590L360 591L360 587L364 584L364 579L366 579L367 575L365 574L364 576L361 576L360 578L358 575L357 575L355 571L354 573L356 578L355 581L355 585L354 582L352 587L352 589L349 592L344 594L343 601L340 602L341 606L340 608L342 610L340 611L338 616L334 627L324 637Z","ro":"M188 291L186 288L182 288L177 285L176 286L172 283L171 280L167 281L162 277L160 277L158 278L151 277L149 275L148 273L145 272L144 270L141 269L140 266L139 265L138 266L138 263L136 262L135 258L136 254L134 245L136 241L136 235L135 233L134 233L132 235L124 234L115 237L112 235L117 232L119 230L119 229L126 229L129 231L131 229L137 226L138 229L140 229L142 226L142 223L144 222L147 223L151 221L155 222L154 218L158 215L157 213L158 212L161 211L160 210L162 209L164 207L174 207L176 208L179 211L182 212L183 216L185 216L186 219L189 220L190 218L193 218L196 221L194 227L196 232L194 240L196 245L195 254L212 254L213 255L219 256L220 260L217 264L218 268L219 268L221 271L221 277L218 283L215 286L213 292L207 296L203 293L191 294L190 293Z","rr":"M235 62L236 79L218 79L213 89L214 93L209 95L207 95L204 91L200 90L195 93L194 104L190 104L187 100L180 94L180 93L182 93L183 91L182 87L179 83L179 78L180 74L179 71L181 70L178 61L175 57L177 52L174 51L171 51L170 48L167 48L166 45L156 44L157 40L153 33L153 26L147 21L144 17L145 16L147 18L154 18L156 22L162 21L164 22L165 21L167 21L174 27L176 25L176 20L178 19L181 17L185 19L190 18L191 16L195 16L195 14L198 12L203 12L205 9L208 8L210 5L209 2L207 1L214 1L216 0L217 1L219 4L218 9L217 12L224 14L223 17L226 22L221 27L222 30L219 35L219 40L221 45L223 47L223 53L225 54L224 55L227 56L231 61Z","sc":"M380 558L376 556L374 557L374 559L372 558L372 556L375 553L376 547L380 545L379 543L365 542L358 532L349 526L345 526L344 524L340 522L333 522L331 521L324 520L322 519L319 521L315 520L317 515L317 506L318 505L323 504L326 506L331 506L341 508L344 510L352 510L353 512L356 510L355 507L356 505L358 504L362 504L366 500L370 501L376 500L383 504L389 500L397 500L397 503L396 504L394 501L394 505L397 508L395 512L397 519L398 519L398 521L396 521L396 529L397 532L396 539L394 543L393 541L393 543L394 544L393 546L384 552L380 558ZM397 532L398 525L400 524L400 528L397 532ZM397 507L395 505L398 503L399 504L397 507Z","sp":"M405 488L405 487L403 486L403 481L400 481L398 484L397 484L398 480L399 479L397 477L386 477L386 475L387 472L382 463L382 461L380 457L381 453L375 447L372 448L362 447L361 446L355 443L350 443L342 441L340 442L329 442L326 444L328 440L338 434L343 427L343 425L346 421L346 418L350 413L350 409L355 404L359 403L360 399L364 397L366 396L368 395L370 397L377 398L382 397L386 399L387 404L390 401L391 405L392 406L393 401L401 401L402 399L405 401L408 401L408 399L412 399L415 398L418 402L417 406L420 408L420 409L418 414L422 422L426 421L429 423L427 429L426 437L427 439L431 441L431 443L430 443L432 447L441 446L442 442L443 442L443 443L447 443L456 439L459 442L465 442L466 444L463 446L457 448L455 452L457 455L454 455L452 457L447 459L447 463L439 462L436 463L433 466L431 463L431 466L423 470L418 475L406 483L405 484L408 484L408 485L405 488ZM449 465L446 464L448 461L449 462L449 465Z","se":"M570 262L567 263L563 260L562 257L558 252L559 249L562 250L566 248L565 245L566 239L562 234L562 231L578 238L579 240L587 245L587 246L580 250L578 253L576 250L575 250L576 251L577 251L577 253L575 255L574 254L575 255L575 257L572 261L573 257L572 257L571 261Z","to":"M434 282L424 286L418 287L414 290L411 287L410 290L403 288L404 286L396 286L395 288L394 288L392 282L390 278L387 282L385 288L378 285L369 283L371 277L367 283L365 279L365 268L364 266L365 263L363 261L366 249L374 227L379 221L382 219L387 207L388 203L385 199L388 195L387 190L396 186L396 184L399 181L399 178L402 177L403 174L402 171L404 171L404 169L400 166L395 165L400 162L404 164L408 164L409 166L414 168L416 179L414 191L410 194L414 195L415 199L415 199L422 207L428 205L430 206L430 213L424 214L423 219L420 223L424 224L425 228L429 230L428 234L430 236L432 241L441 243L440 245L433 250L434 252L431 253L428 259L431 262L436 263L433 266L436 268L432 272L432 276L435 278L434 281Z"};
 const UFLAB={"ac":[71,236,17],"al":[586,235,8],"ap":[346,63,22],"am":[139,145,66],"ba":[502,272,43],"ce":[540,159,23],"df":[408,330,4],"es":[525,383,9],"go":[375,345,30],"ma":[446,164,31],"mt":[289,291,60],"ms":[302,403,38],"mg":[467,362,47],"pa":[320,167,59],"pb":[594,193,10],"pr":[343,475,33],"pe":[534,208,10],"pi":[487,209,20],"rj":[505,427,9],"rn":[595,172,10],"rs":[318,562,37],"ro":[165,250,28],"rr":[203,63,23],"sc":[374,521,19],"sp":[397,432,26],"se":[573,244,7],"to":[400,246,30]};
 const REGS=['Norte','Nordeste','Centro-Oeste','Sudeste','Sul'], REGUF={ac:0,am:0,ap:0,pa:0,ro:0,rr:0,to:0,al:1,ba:1,ce:1,ma:1,pb:1,pe:1,pi:1,rn:1,se:1,df:2,go:2,mt:2,ms:2,es:3,mg:3,rj:3,sp:3,pr:4,rs:4,sc:4};
@@ -531,7 +547,11 @@ const FEIRAS=[
  {n:'Feira de São Cristóvão',c:'Rio de Janeiro',img:'09-feira-de-sao-cristovao-rio-de-janeiro',uf:'RJ',reg:'Sudeste',ic:'🪗',lon:-43.2,lat:-22.9,lines:['gr','ca','ln','te'],txt:['Tradições nordestinas no Rio.','Northeastern Brazilian traditions in Rio.']},
  {n:'Mercado Público',c:'Porto Alegre',img:'10-mercado-publico-porto-alegre',uf:'RS',reg:'Sul',ic:'🧉',lon:-51.2,lat:-30,lines:['be','ca','la','ve'],txt:['No centro histórico da cidade.','In the heart of the historic center.']},
  {n:'Mercado Público',c:'Florianópolis',img:'11-mercado-publico-florianopolis',uf:'SC',reg:'Sul',ic:'🏝️',lon:-48.55,lat:-27.6,lines:['pe','ve','pa','fl'],txt:['Frutos do mar perto do cais.','Fresh seafood near the waterfront.']},
- {n:'Mercado Municipal',c:'Curitiba',img:'12-mercado-municipal-curitiba',uf:'PR',reg:'Sul',ic:'🌲',lon:-49.3,lat:-25.4,lines:['gr','pa','fl','do'],txt:['Bancas com produtos de muitas origens.','Stalls with goods from many origins.']}
+ {n:'Mercado Municipal',c:'Curitiba',img:'12-mercado-municipal-curitiba',uf:'PR',reg:'Sul',ic:'🌲',lon:-49.3,lat:-25.4,lines:['gr','pa','fl','do'],txt:['Bancas com produtos de muitas origens.','Stalls with goods from many origins.']},
+ {n:'Mercado Velho',c:'Rio Branco',img:'13-mercado-velho-rio-branco',uf:'AC',reg:'Norte',ic:'🌉',lon:-67.81,lat:-9.97,lines:['ac','pe','be','gr'],apos:1,volta:2,txt:['Mercado histórico à beira do rio Acre.','Historic market on the banks of the Acre River.']},
+ {n:'Feira de Caruaru',c:'Caruaru',img:'14-feira-de-caruaru',uf:'PE',reg:'Nordeste',ic:'🪈',lon:-35.98,lat:-8.28,lines:['jn','ar','ca','do'],apos:3,volta:2,txt:['Feira enorme no agreste, terra do forró e do barro.','A huge open-air market, home of forró and clay art.']},
+ {n:'Mercado Central',c:'Goiânia',img:'15-mercado-central-goiania',uf:'GO',reg:'Centro-Oeste',ic:'🌳',lon:-49.25,lat:-16.68,lines:['cr','ca','la','ve'],apos:5,volta:2,txt:['Pequi, pamonha e sabores do cerrado.','Pequi, pamonha and the flavours of the Cerrado.']},
+ {n:'Mercado Central',c:'Pelotas',img:'16-mercado-central-pelotas',uf:'RS',reg:'Sul',ic:'🍬',lon:-52.34,lat:-31.77,lines:['pl','be','la','pa'],apos:9,volta:2,txt:['A capital nacional do doce.','Brazil’s capital of sweets.']}
 ];
 // Turma da Feira: at = índice da feira (-1 = viaja com você). fav = linha preferida.
 const CAST=[
@@ -562,7 +582,15 @@ const CAST=[
  {id:'dico',f:'🧑🏼‍🦰',n:'Dico',role:['pescador','fisherman'],q:['O mar hoje tava bom demais.','The sea was wonderful today.'],fav:'pe',at:10},
  {id:'zulma',f:'👩🏼‍🦳',n:'Dona Zulma',role:['florista','florist'],q:['Flor fresca alegra a casa.','Fresh flowers brighten a home.'],fav:'fl',at:10},
  {id:'halina',f:'👩🏼‍🍳',n:'Dona Halina',role:['cozinheira','cook'],q:['Receita da minha avó.','My grandmother’s recipe.'],fav:'pa',at:11},
- {id:'estanislau',f:'👨🏻‍🦳',n:'Seu Estanislau',role:['vendedor do armazém','general store keeper'],q:['Leva um pouco mais, vai esfriar.','Take a little extra, it’s getting cold.'],fav:'gr',at:11}
+ {id:'estanislau',f:'👨🏻‍🦳',n:'Seu Estanislau',role:['vendedor do armazém','general store keeper'],q:['Leva um pouco mais, vai esfriar.','Take a little extra, it’s getting cold.'],fav:'gr',at:11},
+ {id:'socorro',f:'👩🏽‍🦱',n:'Dona Socorro',role:['vendedora de tacacá','tacacá seller'],q:['Tacacá quentinho, pra suar e sorrir!','Piping-hot tacacá: you sweat and you smile!'],fav:'ac',at:12},
+ {id:'kaua',f:'🧑🏽',n:'Kauã',role:['vendedor de castanha','Brazil nut seller'],q:['Castanha do Acre, quebrada na hora.','Acre Brazil nuts, cracked fresh.'],fav:'gr',at:12},
+ {id:'severina',f:'👵🏽',n:'Dona Severina',role:['louceira','clay pot maker'],q:['Panela de barro deixa tudo mais gostoso.','A clay pot makes everything tastier.'],fav:'ar',at:13},
+ {id:'toinho',f:'👨🏾',n:'Toinho do Pífano',role:['tocador de pífano','fife player'],q:['Escuta o pífano, que a festa começou!','Hear the fife? The party has started!'],fav:'jn',at:13},
+ {id:'cida',f:'👩🏻',n:'Dona Cida',role:['pamonheira','pamonha maker'],q:['Pamonha de sal ou de doce, sô?','Savoury or sweet pamonha, sô?'],fav:'cr',at:14},
+ {id:'valdir',f:'🤠',n:'Seu Valdir',role:['catireiro','catira dancer'],q:['Bate o pé e bate a mão, é catira!','Stamp your feet, clap your hands: catira!'],fav:'ca',at:14},
+ {id:'lourdes',f:'👵🏻',n:'Dona Lourdes',role:['doceira','sweet maker'],q:['Doce fino se faz com calma e gema.','Fine sweets need patience and egg yolks.'],fav:'pl',at:15},
+ {id:'tiago',f:'🧑🏼‍🍳',n:'Tiago',role:['confeiteiro','pastry cook'],q:['Já provou um camafeu, tchê?','Ever tried a camafeu, tchê?'],fav:'pa',at:15}
 ];
 const RECIPES=[
  {name:['Laranjada','Laranjada'],it:[['fr',2],['be',1]],note:['Suco de laranja com água.','Orange juice cut with water.']},
@@ -589,7 +617,18 @@ const RECIPES=[
  {name:['Curau de milho','Curau'],it:[['ve',5],['la',1]],note:['Creme de milho-verde com leite.','Sweet corn custard made with milk.']},
  {name:['Peixe com legumes','Fish with vegetables'],it:[['pe',3],['ve',3]],note:['Peixe assado com cenoura.','Fish roasted with carrots.']},
  {name:['Bolo de cenoura','Bolo de cenoura'],it:[['ve',3],['pa',1]],note:['Massa de cenoura com farinha de trigo.','Brazilian carrot cake.']},
- {name:['Pão doce','Sweet bread'],it:[['pa',2],['do',1]],note:['Pão macio adoçado com rapadura.','Soft bread sweetened with rapadura.']}
+ {name:['Pão doce','Sweet bread'],it:[['pa',2],['do',1]],note:['Pão macio adoçado com rapadura.','Soft bread sweetened with rapadura.']},
+ {name:['Suco de cupuaçu','Cupuaçu juice'],it:[['ac',2],['be',1]],note:['Polpa de cupuaçu batida com água.','Cupuaçu pulp blended with water.']},
+ {name:['Peixe com farinha','Fish with cassava flour'],it:[['pe',3],['ac',3]],note:['Peixe frito com farinha de Cruzeiro do Sul.','Fried fish with Cruzeiro do Sul cassava flour.']},
+ {name:['Café com banana frita','Coffee and fried plantain'],it:[['be',4],['ac',4]],note:['O café da manhã acreano.','Breakfast the Acre way.']},
+ {name:['Mungunzá salgado','Savoury mungunzá'],it:[['jn',4],['ca',4]],note:['Milho branco cozido com linguiça.','White hominy cooked with sausage.']},
+ {name:['Pamonha doce','Sweet pamonha'],it:[['jn',2],['do',1]],note:['Pamonha adoçada com rapadura.','Pamonha sweetened with rapadura.']},
+ {name:['Frango com pequi','Chicken with pequi'],it:[['cr',1],['ca',2]],note:['Frango cozido com pequi.','Chicken stewed with pequi.']},
+ {name:['Torta de guariroba','Guariroba pie'],it:[['cr',2],['la',3]],note:['Guariroba com queijo minas no forno.','Palm heart baked with Minas cheese.']},
+ {name:['Sorvete de mangaba','Mangaba ice cream'],it:[['cr',4],['la',1]],note:['Mangaba batida com leite e gelada.','Mangaba blended with milk and frozen.']},
+ {name:['Café com bem-casado','Coffee and bem-casado'],it:[['be',4],['pl',3]],note:['O cafezinho da tarde em Pelotas.','Afternoon coffee in Pelotas.']},
+ {name:['Rosca com ovos moles','Sweet ring with ovos moles'],it:[['pa',5],['pl',2]],note:['Rosca macia com creme de gemas.','Soft sweet bread with egg-yolk cream.']},
+ {name:['Chimarrão com camafeu','Chimarrão and camafeu'],it:[['be',6],['pl',5]],note:['O amargo do mate com o doce de nozes.','Bitter mate with a walnut sweet.']}
 ];
 // Curiosidades dos ingredientes (pop-up do Caderno de Receitas). Chave: linha + nível. [português, inglês]
 const INFO={
@@ -696,7 +735,39 @@ const INFO={
  fl5:['A bromélia guarda água entre as folhas, e ali vivem pererecas e insetos. O abacaxi também é uma bromélia.','The bromeliad holds water between its leaves, where tree frogs and insects live. The pineapple is a bromeliad too.'],
  fl6:['Muitas flores de hibisco duram um dia só: abrem de manhã e murcham à noite. As pétalas secas viram chá.','Many hibiscus flowers last just one day: they open in the morning and wilt at night. The dried petals make tea.'],
  fl7:['O ipê-amarelo floresce no fim do inverno, depois de perder as folhas. A árvore inteira fica amarela.','The yellow ipê blooms at the end of winter, after dropping its leaves. The whole tree turns yellow.'],
- fl8:['O buquê tropical junta flores do Brasil, como helicônias, alpínias e antúrios, de cores fortes e que duram muitos dias.','A tropical bouquet brings together Brazilian flowers like heliconias, alpinias and anthuriums, bright and long-lasting.']
+ fl8:['O buquê tropical junta flores do Brasil, como helicônias, alpínias e antúrios, de cores fortes e que duram muitos dias.','A tropical bouquet brings together Brazilian flowers like heliconias, alpinias and anthuriums, bright and long-lasting.'],
+ ac1:['O tucumã é o fruto de uma palmeira cheia de espinhos. A polpa laranja vai na tapioca e no pão com queijo.','Tucumã is the fruit of a spiny palm. Its orange pulp goes into tapioca and into bread with cheese.'],
+ ac2:['O cupuaçu é primo do cacau. Da polpa perfumada se faz suco, creme e sorvete; das sementes, um chocolate chamado cupulate.','Cupuaçu is a cousin of cacao. Its fragrant pulp becomes juice, mousse and ice cream; its seeds make a chocolate called cupulate.'],
+ ac3:['A farinha de Cruzeiro do Sul, do Vale do Juruá, é amarelinha e bem fina. Ela tem selo de Indicação Geográfica.','Cassava flour from Cruzeiro do Sul, in the Juruá Valley, is fine and golden. It carries a Geographical Indication seal.'],
+ ac4:['No Acre, banana-comprida frita acompanha o café da manhã, o peixe e até a feijoada.','In Acre, fried plantain comes with breakfast, with fish and even with feijoada.'],
+ ac5:['Baixaria é o café da manhã raiz de Rio Branco: cuscuz de milho com carne moída, ovo frito e cheiro-verde.','Baixaria is Rio Branco’s classic breakfast: corn couscous with ground beef, a fried egg and fresh herbs.'],
+ ac6:['O tacacá vem na cuia: caldo de tucupi, goma de tapioca, camarão seco e jambu, a folha que faz a boca tremer.','Tacacá is served in a gourd bowl: tucupi broth, tapioca starch, dried shrimp and jambu, the leaf that makes your mouth tingle.'],
+ ac7:['A rabada no tucupi cozinha devagar até a carne soltar do osso. É prato de almoço de domingo no Acre.','Oxtail in tucupi simmers slowly until the meat falls off the bone. It is a Sunday lunch dish in Acre.'],
+ ac8:['A mesa acreana junta rio e floresta: peixe, farinha, castanha, banana e as frutas da mata.','An Acre table brings river and forest together: fish, cassava flour, Brazil nuts, plantain and forest fruits.'],
+ jn1:['O milho verde é colhido em junho, bem na época das festas de São João. Vai cozido, assado na brasa ou ralado.','Sweet corn is harvested in June, right in time for the São João festivals. It is boiled, grilled or grated.'],
+ jn2:['A pamonha é feita de milho verde ralado e cozida dentro da própria palha, amarrada com um laço.','Pamonha is made from grated sweet corn and cooked inside its own husk, tied with a strip of leaf.'],
+ jn3:['No Nordeste, canjica é o creme doce de milho verde com leite e canela. No Sudeste, esse mesmo doce se chama curau.','In the Northeast, canjica is a sweet corn cream with milk and cinnamon. In the Southeast the same dessert is called curau.'],
+ jn4:['Mungunzá é milho branco cozido devagar com leite de coco e açúcar. Também existe a versão salgada, com carne.','Mungunzá is white hominy slowly cooked with coconut milk and sugar. There is also a savoury version with meat.'],
+ jn5:['Em Pernambuco, o pé de moleque é um bolo de massa de mandioca com castanha de caju, e não o doce de amendoim.','In Pernambuco, pé de moleque is a cassava cake with cashew nuts, not the peanut brittle known elsewhere.'],
+ jn6:['O bolo de milho de festa junina é feito com o milho verde batido no liquidificador, às vezes com coco.','The festa junina corn cake is made with blended fresh corn, sometimes with coconut.'],
+ jn7:['A maçã do amor é uma maçã inteira coberta de calda vermelha que endurece. É doce de barraca de quermesse.','The candy apple is a whole apple coated in hard red syrup, a classic fair-stall treat.'],
+ jn8:['Caruaru disputa com Campina Grande o título de maior São João do mundo, com quadrilhas, forró e muita comida de milho.','Caruaru and Campina Grande both claim the world’s biggest São João festival, with square dances, forró and plenty of corn food.'],
+ cr1:['O pequi tem um perfume forte e espinhos por dentro do caroço. Por isso se rói a polpa com cuidado, sem morder.','Pequi has a strong scent and spines inside its stone, so you nibble the pulp carefully instead of biting.'],
+ cr2:['A guariroba é um palmito amargo do cerrado. Vai no empadão, no frango e na chica doida.','Guariroba is a bitter palm heart from the Cerrado. It goes into pies, chicken stews and chica doida.'],
+ cr3:['O baru é a castanha de uma árvore do cerrado. Torrado, tem gosto parecido com o do amendoim.','Baru is the nut of a Cerrado tree. Roasted, it tastes a little like peanuts.'],
+ cr4:['A mangaba é pequena e solta um leite branco quando é colhida. Vira suco, doce e sorvete.','Mangaba is a small fruit that oozes white sap when picked. It becomes juice, jam and ice cream.'],
+ cr5:['O arroz com pequi é o prato símbolo de Goiás: o arroz fica amarelo e perfumado com o fruto.','Rice with pequi is Goiás’s signature dish: the fruit turns the rice yellow and fragrant.'],
+ cr6:['A galinhada é arroz cozido junto com frango e açafrão-da-terra, o que deixa tudo dourado.','Galinhada is rice cooked together with chicken and turmeric, which turns it golden.'],
+ cr7:['A chica doida nasceu em Quirinópolis, em Goiás: creme de milho verde com linguiça, guariroba e queijo, gratinado no forno.','Chica doida comes from Quirinópolis, Goiás: sweet corn cream with sausage, palm heart and cheese, browned in the oven.'],
+ cr8:['A mesa goiana junta pequi, pamonha, galinhada e doces de frutas do cerrado.','A Goiás table brings together pequi, pamonha, galinhada and Cerrado fruit sweets.'],
+ pl1:['No século XIX, Pelotas enriqueceu com o charque. O açúcar e as receitas dos conventos portugueses viraram tradição na cidade.','In the 19th century Pelotas grew rich on dried beef. Sugar and Portuguese convent recipes became a local tradition.'],
+ pl2:['Ovos moles são um creme de gemas e açúcar, de origem portuguesa, que recheia muitos doces de Pelotas.','Ovos moles is a Portuguese cream of egg yolks and sugar that fills many Pelotas sweets.'],
+ pl3:['O bem-casado são dois bolinhos unidos por um recheio doce. Ele é dado nos casamentos para desejar uma união feliz.','Bem-casado is two little cakes joined by a sweet filling, handed out at weddings to wish the couple well.'],
+ pl4:['O olho de sogra é uma ameixa recheada com doce de coco e ovos. O recheio aparece como um olho.','Olho de sogra is a prune stuffed with coconut and egg sweet; the filling peeks out like an eye.'],
+ pl5:['O camafeu é um doce de nozes coberto com fondant. O nome vem de um tipo de joia antiga.','Camafeu is a walnut sweet coated in fondant, named after a kind of antique brooch.'],
+ pl6:['O ninho é feito de fios de ovos, finos como linha, arrumados como um ninho de passarinho.','The ninho is made of sweet egg threads, thin as yarn, shaped like a bird’s nest.'],
+ pl7:['O pastel de Santa Clara tem massa fininha e recheio de doce de ovos. A receita veio dos conventos de Portugal.','The Santa Clara pastry has a paper-thin crust and an egg-sweet filling, a recipe from Portuguese convents.'],
+ pl8:['Os doces de Pelotas têm selo de Indicação de Procedência, e a cidade faz todo ano a Fenadoce, uma feira só de doces.','Pelotas sweets carry a Geographical Indication seal, and the city holds Fenadoce, a fair devoted to sweets, every year.']
 };
 // Curiosidades das receitas, na ordem de RECIPES.
 const REC_INFO=[
@@ -724,7 +795,18 @@ const REC_INFO=[
  ['Leva canela por cima e não falta na festa junina. No Nordeste, o mesmo creme se chama canjica.','It’s topped with cinnamon and served at every June festival. In the Northeast, the same cream is called canjica.'],
  ['Peixe assado com legumes num tabuleiro só é prato fácil para o almoço de domingo.','Fish roasted with vegetables in a single tray is an easy Sunday lunch.'],
  ['O bolo de cenoura com cobertura de chocolate é invenção bem brasileira, feito no liquidificador.','Carrot cake with chocolate frosting is a very Brazilian invention, mixed in the blender.'],
- ['Pão doce com coco ou creme é a vitrine mais colorida da padaria.','Sweet bread with coconut or custard is the most colorful display in the bakery.']
+ ['Pão doce com coco ou creme é a vitrine mais colorida da padaria.','Sweet bread with coconut or custard is the most colorful display in the bakery.'],
+ ['O suco de cupuaçu é grosso e azedinho. Muita gente bate com leite para ficar cremoso.','Cupuaçu juice is thick and tangy. Many people blend it with milk to make it creamy.'],
+ ['Na beira do rio, a farinha acompanha quase todo peixe. Ela absorve o caldo e dá crocância.','By the river, cassava flour goes with almost every fish. It soaks up the juices and adds crunch.'],
+ ['Café coado e banana frita: assim começa o dia em muitas casas de Rio Branco.','Filter coffee and fried plantain: that is how many days start in Rio Branco.'],
+ ['O mungunzá salgado é comida de festa de São João, servido bem quente na panela.','Savoury mungunzá is São João party food, served piping hot from the pot.'],
+ ['A pamonha doce leva açúcar ou rapadura na massa. A salgada pode levar queijo.','Sweet pamonha has sugar or rapadura in the dough; the savoury kind may have cheese.'],
+ ['O pequi dá cor amarela e perfume ao caldo do frango. Quem gosta, pede mais um.','Pequi gives the chicken broth a yellow colour and a strong aroma. Fans always ask for more.'],
+ ['O empadão goiano leva guariroba, frango, linguiça e queijo dentro de uma massa podre.','The Goiás pie holds palm heart, chicken, sausage and cheese in a crumbly crust.'],
+ ['O sorvete de mangaba é um dos sabores mais pedidos nas sorveterias do cerrado.','Mangaba ice cream is one of the most popular flavours in Cerrado ice cream shops.'],
+ ['Nas confeitarias de Pelotas, o doce acompanha o cafezinho da tarde.','In Pelotas pastry shops, a sweet always comes with afternoon coffee.'],
+ ['Ovos moles também recheiam bolos e tortas. É uma receita que chegou com os portugueses.','Ovos moles also fill cakes and tarts, a recipe brought by the Portuguese.'],
+ ['No Sul, o chimarrão é amargo, então um docinho ao lado cai muito bem.','In the South, chimarrão is bitter, so a little sweet on the side goes down well.']
 ];
 // Fichas dos personagens (pop-up do álbum): o que a profissão faz e uma curiosidade. Mesmo texto nos dois jogos.
 const BIO={
@@ -755,13 +837,21 @@ const BIO={
  dico:['O pescador artesanal de Florianópolis segue uma tradição trazida pelos açorianos. Na época da tainha, os olheiros avisam do alto do morro quando o cardume chega.','The artisanal fishermen of Florianópolis keep a tradition brought by settlers from the Azores. In mullet season, lookouts on the hills signal when a school of fish arrives.'],
  zulma:['A florista monta buquês, cuida das mudas e sabe qual flor aguenta sol ou sombra. Na banca dela, cada flor tem um significado.','The florist arranges bouquets, looks after the seedlings and knows which flower likes sun or shade. At her stall, every flower has a meaning.'],
  halina:['Dona Halina cozinha as receitas da avó polonesa, como o pierogi, um pastelzinho cozido. Curitiba recebeu muitos imigrantes da Polônia, da Ucrânia e da Itália.','Dona Halina cooks her Polish grandmother’s recipes, like pierogi, small boiled dumplings. Curitiba welcomed many immigrants from Poland, Ukraine and Italy.'],
- estanislau:['O vendedor do armazém vende a granel: grãos, farinhas, temperos e conservas pesados na hora. Os antigos armazéns de “secos e molhados” vendiam de tudo um pouco.','The general store keeper sells in bulk: grains, flours, spices and preserves weighed on the spot. The old “secos e molhados” stores sold a bit of everything.']
+ estanislau:['O vendedor do armazém vende a granel: grãos, farinhas, temperos e conservas pesados na hora. Os antigos armazéns de “secos e molhados” vendiam de tudo um pouco.','The general store keeper sells in bulk: grains, flours, spices and preserves weighed on the spot. The old “secos e molhados” stores sold a bit of everything.'],
+ socorro:['No Acre, o tacacá é vendido no fim da tarde em barracas, e cada vendedora tem seu ponto e sua freguesia. Dona Socorro serve na cuia e conhece cada cliente pelo nome.','In Acre, tacacá is sold in the late afternoon from street stalls, and each seller has her own spot and regulars. Dona Socorro serves it in a gourd and knows every customer by name.'],
+ kaua:['A castanha-do-brasil é colhida no chão da floresta, quando os ouriços caem das árvores. Kauã vende a castanha que a família coleta nos meses de chuva.','Brazil nuts are gathered from the forest floor when the pods fall from the trees. Kauã sells the nuts his family collects during the rainy months.'],
+ severina:['Louceira é quem faz panelas, potes e moringas de barro. Em Caruaru, o barro também vira bonequinhos, uma arte famosa no Brasil todo.','A louceira makes clay pots, jars and water jugs. In Caruaru, clay also becomes little figurines, an art known across Brazil.'],
+ toinho:['As bandas de pífano tocam com flautas de taquara, zabumba e pratos. Elas abrem as festas e procissões do agreste.','Fife bands play bamboo flutes, a bass drum and cymbals. They open the festivals and processions of the agreste.'],
+ cida:['Em Goiás, a pamonharia é ponto de encontro. Dona Cida rala o milho cedo e enche a panela antes do sol esquentar.','In Goiás, the pamonha shop is a meeting place. Dona Cida grates the corn early and fills the pot before the sun gets hot.'],
+ valdir:['A catira é uma dança do interior em que os dançarinos batem os pés e as mãos no ritmo da viola. Seu Valdir aprendeu com o pai.','Catira is a countryside dance where dancers stamp and clap to the beat of the viola. Seu Valdir learned it from his father.'],
+ lourdes:['As doceiras de Pelotas guardam receitas de família, muitas com mais de cem anos. Dona Lourdes faz tudo com gema, açúcar e paciência.','Pelotas sweet makers keep family recipes, many over a century old. Dona Lourdes makes everything with egg yolks, sugar and patience.'],
+ tiago:['O confeiteiro dá o acabamento: cobre, enfeita e embala cada doce. Tiago aprendeu com a avó e hoje ensina na confeitaria.','The pastry cook does the finishing: coating, decorating and wrapping each sweet. Tiago learned from his grandmother and now teaches at the shop.']
 };
 const DECOR=[['⛱️',['Toldo listrado','Striped awning'],150],['🪴',['Vasos de ervas','Herb pots'],250],['🪑',['Banco de madeira','Wooden bench'],400],['📋',['Lousa de preços','Price chalkboard'],600],['⚖️',['Balança antiga','Vintage scale'],900],['✨',['Luzinhas','String lights'],1300],['📻',['Rádio de pilha','Transistor radio'],1800],['🚲',['Bicicleta de entrega','Delivery bike'],2500],['🛒',['Carrinho de feira','Market trolley'],3400],['🕰️',['Relógio de parede','Wall clock'],4500],['🎊',['Bandeirinhas','Bandeirinhas (festa junina flags)'],6000],['🐈',['Caminha do Mingau','Mingau’s cat bed'],8000]];
 const EXPS=[{cols:6,rows:8,cost:300,lvl:5},{cols:7,rows:8,cost:1500,lvl:12},{cols:7,rows:9,cost:6000,lvl:20}];
 const UPS={far:{ic:'🧺',bd:'2',n:['Cestos fartos','Bountiful baskets'],d:['Cada toque no cesto tem mais chance de já colher o item no nível 2 ou 3, o que poupa fusões.','Each basket tap is more likely to give a level 2 or 3 item, which saves you merges.'],base:80,k:1.7,max:10},
-           cap:{ic:'🧺',bd:'+',n:['Cestos maiores','Bigger baskets'],d:['Cada cesto guarda mais cargas, então acumula mais enquanto você está fora.','Each basket holds more charges, so more pile up while you’re away.'],base:60,k:1.6,max:10},
-           spd:{ic:'⏱️',bd:'',n:['Recarga rápida','Quick refill'],d:['As cargas dos cestos chegam mais rápido.','Basket charges arrive faster.'],base:100,k:1.8,max:8}};
+           cap:{ic:'🧺',bd:'+',n:['Cestos maiores','Bigger baskets'],d:['Cada cesto guarda mais cargas, então acumula mais enquanto você está fora.','Each basket holds more charges, so more pile up while you’re away.'],base:60,k:1.6,max:10,max2:15,base2:5000,k2:1.12},
+           spd:{ic:'⏱️',bd:'',n:['Recarga rápida','Quick refill'],d:['As cargas dos cestos chegam mais rápido.','Basket charges arrive faster.'],base:100,k:1.8,max:8,max2:10,base2:7000,k2:1.18}};
 const MTYPES={merges:[['Faça {n} fusões','Make {n} merges'],20],orders:[['Atenda {n} pedidos','Fill {n} orders'],5],spawn:[['Colha {n} itens dos cestos','Pick {n} items from baskets'],30],big:[['Crie {n} itens de nível 5 ou mais','Make {n} items of level 5+'],2],triple:[['Faça {n} fusões triplas','Make {n} triple merges'],3],sell:[['Venda {n} itens','Sell {n} items'],6]};
 /* Versão publicada (app da Play Store). O script app-android/scripts/copy-web.js troca esta linha quando gera o AAB:
    loja: mostra a Loja com dinheiro real (simulada enquanto não houver Google Play Billing);
@@ -807,6 +897,15 @@ const UI={
   tripDouble:v=>`▶ Dobrar o prêmio da viagem (+${v} moedas)`, tripDoubled:v=>`Prêmio da viagem dobrado: +${v} moedas`,
   emptyT:'Cesto vazio', emptyP:(n,p,nx)=>`Cada cesto ganha 1 carga a cada ${p}, mesmo com o jogo fechado. Próxima carga de ${n}: ${nx}.`,
   adFill:(g,a,m)=>`▶ Anúncio: +${g} cargas em todos os cestos (${a}/${m} hoje)`, adLimit:'Você já viu todos os anúncios de cargas de hoje.', useRec:n=>`⚡ Usar Recarga (${n})`, wait:'Esperar',
+  up2:'Nível 2', up2Lock:'O nível 2 desta melhoria abre na 2ª volta, bem mais caro.', visit:'Visitar', visitQ:n=>`Voltar ao ${n}?`, visitGo:'Ir para lá',
+  visitP:(n,r)=>`Sua banca na rota fica guardada do jeito que está. Atenda ${n} clientes aqui e ganhe 🪙 ${r} e um selo 🎫 do mercado.`,
+  visitWelcome:c=>`De volta a ${c}!`, visitGoal:(n,r)=>`Atenda ${n} clientes para ganhar 🪙 ${r} e um selo 🎫.`, visitDone:'Visita completa!',
+  visitDoneP:(n,r,k)=>`Você atendeu a freguesia do ${n} e ganhou 🪙 ${r}. Selos deste mercado: 🎫 ${k}.`, backRoute:'Voltar à rota', stayHere:'Ficar mais um pouco',
+  backHome:(c,v)=>`De volta à sua banca em ${c}.${v>0?` A banca da visita rendeu 🪙 ${v}.`:''}`, visiting:'Visita', visitBlock:'Volte à rota pelo mapa antes de viajar.',
+  novo:'NOVO', newMk:n=>`Feiras novas nesta volta: ${n}.`, tier2Open:'Cestos maiores e Recarga rápida ganharam o nível 2 em Melhorias.',
+  novB:n=>`✨ ${n} feiras novas na rota · ver`, novT:'Novidades na rota', novP:'Mercados novos entraram na rota, cada um com dois personagens e ingredientes da região. No mapa você também pode voltar a qualquer mercado por onde já passou e ganhar selos 🎫.',
+  mapNext:(v,n)=>`Na ${v}ª volta entram feiras novas: ${n}.`, maisJogos:'Mais jogos da Bentevi Apps', jogosNote:'Outros jogos feitos pela mesma equipe do Quitanda Zen.',
+  credFotos:'As artes dos mercados de Rio Branco, Caruaru, Goiânia e Pelotas foram feitas a partir de fotos do Wikimedia Commons: Filipe Mesquita de Oliveira (CC BY-SA 3.0), Antonino Junior PE (CC BY-SA 4.0), Eugenio Hansen, OFS (CC BY-SA 4.0) e Rafa Marin / Prefeitura de Pelotas (domínio público).',
   nowNext:(a,b)=>`Agora: ${a}<br>Depois: ${b}`, nowMax:a=>`Agora: ${a} (máximo)`,
   farV:(a,b)=>`${a}% nível 2 · ${b}% nível 3`, capV:n=>`${n} cargas`, spdV:x=>`1 carga a cada ${x}`,
   boardV:(c,r)=>`${c}×${r} (${c*r} casas)`, boardD:'Mais casas no tabuleiro para guardar e juntar itens.', opensAt:l=>`Abre no nível ${l}.`,
@@ -866,7 +965,7 @@ const UI={
   homeLine:(l,s,p)=>`Nível ${l} · ⭐ ${s} feiras concluídas · ${'Volta '+p}`, ready:'pronto para viajar',
   st:['Tempo de jogo','XP por minuto','Fusões','Itens colhidos','Pedidos atendidos','Feiras concluídas','Anúncios com recompensa','Anúncios de tela cheia','Compras simuladas'], waiting:'aguardando',
   mapAria:'Mapa do Brasil com as feiras da viagem',
-  T:{shop:'Loja',help:'Como jogar',map:'Mapa das Feiras',turma:'Turma da Feira',miss:'Missões',rec:'Caderno de Receitas',up:'Melhorias',cfg:'Ajustes'},
+  T:{shop:'Loja',help:'Como jogar',map:'Mapa das Feiras',turma:'Turma da Feira',miss:'Missões',rec:'Caderno de Receitas',up:'Melhorias',cfg:'Ajustes',jogos:'Mais jogos'},
   mapNote:(p,s,b)=>`Volta ${p} pelo Brasil · ⭐ ${s} feiras concluídas${b?` · bônus de +${b}% em XP e moedas`:''}. A rota recomeça ao fim de cada volta, sempre com um bônus maior.`, mapGloss:'',
   goalN:g=>`meta: ${g} clientes`, served:(a,b)=>`${a}/${b} clientes atendidos`, travel:'Viajar',
   turmaNote:'Cada pedido atendido rende ❤️. A cada nível de amizade você ganha moedas, e a cada dois níveis um 🧲 Junta-tudo. A amizade não tem limite.',
@@ -908,6 +1007,15 @@ const UI={
   tripDouble:v=>`▶ Double the trip reward (+${v} coins)`, tripDoubled:v=>`Trip reward doubled: +${v} coins`,
   emptyT:'Basket empty', emptyP:(n,p,nx)=>`Each basket gains 1 charge every ${p}, even while the game is closed. Next ${n} charge: ${nx}.`,
   adFill:(g,a,m)=>`▶ Ad: +${g} charges in every basket (${a}/${m} today)`, adLimit:'You’ve watched all of today’s charge ads.', useRec:n=>`⚡ Use a Refill (${n})`, wait:'Wait',
+  up2:'Tier 2', up2Lock:'Tier 2 of this upgrade opens on lap 2, at a much higher price.', visit:'Visit', visitQ:n=>`Go back to ${n}?`, visitGo:'Go there',
+  visitP:(n,r)=>`Your stall on the route stays just as it is. Serve ${n} customers here to earn 🪙 ${r} and a 🎫 market stamp.`,
+  visitWelcome:c=>`Back in ${c}!`, visitGoal:(n,r)=>`Serve ${n} customers to earn 🪙 ${r} and a 🎫 stamp.`, visitDone:'Visit complete!',
+  visitDoneP:(n,r,k)=>`You served the crowd at ${n} and earned 🪙 ${r}. Stamps from this market: 🎫 ${k}.`, backRoute:'Back to the route', stayHere:'Stay a bit longer',
+  backHome:(c,v)=>`Back at your stall in ${c}.${v>0?` The visit stall sold for 🪙 ${v}.`:''}`, visiting:'Visit', visitBlock:'Head back to the route on the map before you travel.',
+  novo:'NEW', newMk:n=>`New markets this lap: ${n}.`, tier2Open:'Bigger baskets and Quick refill now have tier 2 in Upgrades.',
+  novB:n=>`✨ ${n} new markets on the route · see`, novT:'New on the route', novP:'New markets joined the route, each with two characters and regional ingredients. On the map you can also go back to any market you have passed and earn 🎫 stamps.',
+  mapNext:(v,n)=>`New markets join on lap ${v}: ${n}.`, maisJogos:'More games from Bentevi Apps', jogosNote:'Other games made by the Quitanda Zen team.',
+  credFotos:'The Rio Branco, Caruaru, Goiânia and Pelotas market art was based on photos from Wikimedia Commons: Filipe Mesquita de Oliveira (CC BY-SA 3.0), Antonino Junior PE (CC BY-SA 4.0), Eugenio Hansen, OFS (CC BY-SA 4.0) and Rafa Marin / Pelotas City Hall (public domain).',
   nowNext:(a,b)=>`Now: ${a}<br>Next: ${b}`, nowMax:a=>`Now: ${a} (max)`,
   farV:(a,b)=>`${a}% level 2 · ${b}% level 3`, capV:n=>`${n} charges`, spdV:x=>`1 charge every ${x}`,
   boardV:(c,r)=>`${c}×${r} (${c*r} spaces)`, boardD:'More spaces on the board to store and merge items.', opensAt:l=>`Opens at level ${l}.`,
@@ -967,7 +1075,7 @@ const UI={
   homeLine:(l,s,p)=>`Level ${l} · ⭐ ${s} markets done · Lap ${p}`, ready:'ready to travel',
   st:['Play time','XP per minute','Merges','Items picked','Orders filled','Markets completed','Rewarded ads','Full-screen ads','Simulated purchases'], waiting:'waiting',
   mapAria:'Map of Brazil with the Market Trail',
-  T:{shop:'Shop',help:'How to play',map:'Market Trail',turma:'Market Friends',miss:'Missions',rec:'Recipe Book',up:'Upgrades',cfg:'Settings'},
+  T:{shop:'Shop',help:'How to play',map:'Market Trail',turma:'Market Friends',miss:'Missions',rec:'Recipe Book',up:'Upgrades',cfg:'Settings',jogos:'More games'},
   mapNote:(p,s,b)=>`Lap ${p} around Brazil · ⭐ ${s} markets done${b?` · +${b}% bonus on XP and coins`:''}. The trail starts over after each lap, always with a bigger bonus.`,
   mapGloss:'In Portuguese, a <i>feira</i> is an open-air street market and a <i>mercado</i> is a covered market hall. <i>Mercadão</i> means “big market”.',
   goalN:g=>`goal: ${g} customers`, served:(a,b)=>`${a}/${b} customers served`, travel:'Travel',
@@ -1012,29 +1120,48 @@ const lname=l=>tx(LINES[l].name);
 // mercado fiquem bem diferentes entre si, também para quem tem daltonismo (vermelho-verde): as cores variam no tom e no
 // claro/escuro. Nas cores claras o número do selo fica escuro (COR_TXT_ESCURO); nas demais, branco.
 const COR_LINHA={fr:'#F3680F',ve:'#2DA810',pe:'#058DFA',te:'#954F6D',be:'#29D2C4',ar:'#7941CD',gr:'#C1BB6D',
-                 do:'#FB93B4',ca:'#BD2703',la:'#93B8F8',ln:'#BC5BFC',pa:'#845A0F',fl:'#B90AA1'};
-const COR_TXT_ESCURO={be:1,gr:1,do:1,la:1};
+                 do:'#FB93B4',ca:'#BD2703',la:'#93B8F8',ln:'#BC5BFC',pa:'#845A0F',fl:'#B90AA1',
+                 ac:'#1B5E20',jn:'#F5C400',cr:'#2A2AB8',pl:'#E8547A'};
+const COR_TXT_ESCURO={be:1,gr:1,do:1,la:1,jn:1};
 const lc=l=>COR_LINHA[l]||`hsl(${LINES[l].hue} 62% 46%)`;
 const lcs=l=>`--lc:${lc(l)};--lt:${COR_TXT_ESCURO[l]?'#17302A':'#fff'}`;   // cor da linha e do número sobre ela
-const feira=s=>FEIRAS[s%FEIRAS.length], lap=s=>Math.floor(s/FEIRAS.length)+1;
+/* Rota: a 1ª volta passa pelos 12 mercados de base; da 2ª volta em diante entram também as feiras novas (volta:2),
+   cada uma logo depois do mercado indicado em "apos". S.stop continua contando as feiras concluídas e
+   S.rt={v,i} guarda a volta e a posição na rota. Durante uma visita (S.vis), a feira atual é a visitada. */
+const NBASE=FEIRAS.filter(f=>!f.volta).length, VIS_GOAL=20, ROTAS={};
+const rota=v=>ROTAS[v]||(ROTAS[v]=FEIRAS.flatMap((f,i)=>f.volta?[]:[i,...FEIRAS.map((g,j)=>g.volta&&g.volta<=v&&g.apos===i?j:-1).filter(j=>j>=0)]));
+const rtProx=r=>r.i+1<rota(r.v).length?{v:r.v,i:r.i+1}:{v:r.v+1,i:0};
+const rtAnt=r=>r.i>0?{v:r.v,i:r.i-1}:r.v>1?{v:r.v-1,i:rota(r.v-1).length-1}:r;
+function rtDe(st,s){ let r=st&&st.rt?{v:st.rt.v,i:st.rt.i}:{v:1,i:0}, k=s-(st&&st.rt?st.stop:0); for(;k>0;k--) r=rtProx(r); for(;k<0;k++) r=rtAnt(r); return r; }
+const fIdxDe=(st,s)=>st&&st.vis&&s===st.stop?st.vis.f:(r=>rota(r.v)[r.i])(rtDe(st,s));
+const fIdx=s=>fIdxDe(S,s), feira=s=>FEIRAS[fIdx(s)], lap=s=>rtDe(S,s).v, rtCur=()=>rota(S.rt.v)[S.rt.i];
+// Mercados por onde o jogador já passou (concluídos ou que ficaram para trás na rota desta volta): dá para visitar pelo mapa
+const passadas=()=>{ const p=new Set(S.done||[]); rota(S.rt.v).slice(0,S.rt.i).forEach(i=>p.add(i)); p.delete(rtCur()); return p; };
+const conheceu=c=>c.at<0||(S.done||[]).includes(c.at)||c.at===fIdx(S.stop);
+const meta=()=>S.vis?VIS_GOAL:goal(S.stop), visRew=()=>Math.min(600,150+10*S.stop);
 // Arte dos mercados (pasta mercados/). Sem arte, fica o emoji do mercado.
 const artUrl=f=>f.img?`mercados/${f.img}.webp`:'';
 const heroHtml=(f,cls='')=>f.img?`<div class="hero${cls?' '+cls:''}"><img src="${artUrl(f)}" alt="${f.n}, ${f.c}" onerror="this.parentNode.outerHTML='<div class=&quot;big&quot;>${f.ic}</div>'"></div>`:`<div class="big">${f.ic}</div>`;
 const tileHtml=(f,cls='')=>`<span class="mtile${cls?' '+cls:''}" aria-hidden="true">${f.img?`<img src="${artUrl(f)}" alt="" onerror="this.replaceWith('${f.ic}')">`:f.ic}</span>`;
 const reg=f=>LANG==='en'?REG[f.reg]:f.reg;
-const linesAt=s=>feira(s).lines.slice(0,s===0?2:s===1?3:4);
+const linesFor=(fi,stop)=>FEIRAS[fi].lines.slice(0,stop===0?2:stop===1?3:4);
+const linesDe=(st,s)=>st&&st.vis&&s===st.stop?FEIRAS[st.vis.f].lines.slice(0,4):linesFor(fIdxDe(st,s),s);
+const linesAt=s=>linesDe(S,s);
 const lines=()=>linesAt(S.stop);
-const castAt=s=>CAST.filter(c=>c.at<0||c.at===s%FEIRAS.length);
+const castAt=s=>CAST.filter(c=>c.at<0||c.at===fIdx(s));
 const curto=n=>{ const w=n.split(' '); return n.length>9&&w.length>1?w[w.length-1]:n; };   // no cartão do pedido cabe só o primeiro nome
 const lapBonus=()=>1+.1*(lap(S.stop)-1);
-const cap=()=>BASE_CAP+CAP_UP*S.up.cap;
+// Nível 2 (só da 2ª volta em diante): Cestos maiores +1 carga por nível até 45; Recarga rápida −2 s por nível.
+const nivel2=()=>!!(S.rt&&S.rt.v>=2), upMax=k=>UPS[k].max+(UPS[k].max2&&nivel2()?UPS[k].max2:0);
+const capAt=lv=>BASE_CAP+CAP_UP*Math.min(lv,UPS.cap.max)+Math.max(0,lv-UPS.cap.max);
+const cap=()=>capAt(S.up.cap);
 // Recarga por mercado: 20 s no primeiro, subindo 15 s por parada até os 90 s (BASE_PERIOD)
 const stopPeriod=()=>Math.min(BASE_PERIOD,20000+15000*S.stop);
-const periodAt=lv=>stopPeriod()*Math.pow(.92,lv);
+const periodAt=lv=>Math.max(4000,stopPeriod()*Math.pow(.92,Math.min(lv,UPS.spd.max))-2000*Math.max(0,lv-UPS.spd.max));
 const period=()=>periodAt(S.up.spd)/(S.opts.test?10:1);
 const farOdds=lv=>{ const p3=Math.min(.2,.03*lv), p2=Math.min(.6,.1+.06*lv); return [p2-p3,p3]; };
 const mmss=sec=>sec<60?sec+' s':Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
-const upCost=k=>Math.round(UPS[k].base*Math.pow(UPS[k].k,S.up[k])/10)*10;
+const upCost=k=>{ const u=UPS[k], lv=S.up[k]; return u.max2&&lv>=u.max?Math.round(u.base2*Math.pow(u.k2,lv-u.max)/100)*100:Math.round(u.base*Math.pow(u.k,lv)/10)*10; };
 const encLvl=()=>Math.min(7,4+Math.floor(S.enc.k/3));
 const needH=lv=>3+2*lv;
 let recTab='rec', xferNew=null, S, sel=null, selOrder=null, offer=null, drag=null, popAt=-1, noClick=false, sheetName=null, adTimer=null, toastTimer=null, audio=null;
@@ -1050,7 +1177,7 @@ function doMerge(b,cols,rows,from,to,via){
   if(third>=0){b[third]=null;n=a.n+2;}
   b[from]=null; b[to]={l:a.l,n}; return {n,third};
 }
-function fillBoard(s){ const ls=linesAt(s.stop);
+function fillBoard(s){ const ls=linesDe(s,s.stop);
   s.board=s.board.map(x=>{ if(x) return x; const r=Math.random(); return {l:pick(ls),n:r<.5?1:r<.8?2:r<.95?3:4}; }); }
 function newMission(s,slot){
   const used=s.missions.filter((m,i)=>m&&i!==slot).map(m=>m.t), t=pick(Object.keys(MTYPES).filter(k=>!used.includes(k))), tier=s.missTier++;
@@ -1058,10 +1185,10 @@ function newMission(s,slot){
 }
 function fresh(coins){
   const now=Date.now(), s={v:2,level:1,xp:0,coins:coins||0,cols:6,rows:7,exp:0,board:Array(42).fill(null),baskets:{},orders:[],nextId:1,
-    stop:0,served:0,goalSeen:false,day:today(),daily:{adCharge:0,adDouble:0,chest:0},streak:0,giftDay:'',
+    stop:0,rt:{v:1,i:0},done:[],selos:{},novV:1,served:0,goalSeen:false,day:today(),daily:{adCharge:0,adDouble:0,chest:0},streak:0,giftDay:'',
     tut:0,recipes:[],decor:[],ev:EV_NEW(),friends:{},missions:[null,null,null],missTier:0,enc:{k:0,got:0},boost:{mag:2,rec:1},up:{far:0,cap:0,spd:0},swapAt:0,iap:{n:0,usd:0,once:[]},
     stats:{merges:0,items:0,orders:0,rew:0,inter:0,playMs:0,xp:0,first:now,lastInter:0},opts:{sound:true,noAds:false,test:false,lang:LANG}};
-  fillBoard(s); linesAt(0).forEach(k=>s.baskets[k]={c:BASE_CAP,t:now});   // no primeiro mercado os cestos começam cheios
+  fillBoard(s); linesDe(s,0).forEach(k=>s.baskets[k]={c:BASE_CAP,t:now});   // no primeiro mercado os cestos começam cheios
   for(let i=0;i<3;i++) s.missions[i]=newMission(s,i);
   return s;
 }
@@ -1124,6 +1251,22 @@ const Sfx={buf:{},p:{},
     const go=b=>{ if(!b) return; const s=audio.createBufferSource(), g=audio.createGain(); g.gain.value=(vol||.9)*vSom(); s.buffer=b; s.connect(g); g.connect(audio.destination); s.start(audio.currentTime+.01); };
     if(this.buf[k]) go(this.buf[k]); else { const p=this.carregar(k); if(p) p.then(go); } } };
 
+/* Som ao tirar do cesto: um "pop" de palha + nota que sobe na escala pentatônica a cada toque seguido (até 8 notas),
+   e um brilho a mais quando o item já sai no nível 2 ou 3. Gerado na hora, respeita Ajustes > Sons e o volume. */
+let cestoSeq=0, cestoT=0, ruido=null;
+function somCesto(n){ if(!S.opts.sound) return; try{ audio=audio||new (window.AudioContext||window.webkitAudioContext)(); audio.resume&&audio.resume(); }catch(e){ return; }
+  try{ const agora=performance.now(); cestoSeq=agora-cestoT<900?Math.min(cestoSeq+1,7):0; cestoT=agora;
+    const NT=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51], f=NT[cestoSeq], v=vSom(), t0=audio.currentTime+.005, A=audio.destination;
+    if(!ruido){ ruido=audio.createBuffer(1,Math.floor(audio.sampleRate*.06),audio.sampleRate); const d=ruido.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3); }
+    const nz=audio.createBufferSource(), bp=audio.createBiquadFilter(), gn=audio.createGain(); nz.buffer=ruido; bp.type='bandpass'; bp.frequency.value=1700; bp.Q.value=1.1; gn.gain.value=.22*v;
+    nz.connect(bp); bp.connect(gn); gn.connect(A); nz.start(t0);
+    const nota=(fr,dt,vol,dur,tipo)=>{ const o=audio.createOscillator(), g=audio.createGain(), a=t0+dt; o.type=tipo||'triangle';
+      o.frequency.setValueAtTime(fr*1.6,a); o.frequency.exponentialRampToValueAtTime(fr,a+.05);
+      g.gain.setValueAtTime(.0001,a); g.gain.exponentialRampToValueAtTime(vol*v+.0002,a+.012); g.gain.exponentialRampToValueAtTime(.0001,a+dur);
+      o.connect(g); g.connect(A); o.start(a); o.stop(a+dur+.02); };
+    nota(f,.01,.13,.22); nota(f*2,.01,.035,.3,'sine');
+    if(n>=2) nota(f*1.5,.08,.07,.3,'sine'); if(n>=3) nota(f*2,.15,.07,.4,'sine');
+  }catch(e){} }
 function beep(f,d){ if(!S.opts.sound) return; try{ audio=audio||new (window.AudioContext||window.webkitAudioContext)(); const o=audio.createOscillator(),g=audio.createGain(), t0=audio.currentTime+(d||0);
   o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(Math.max(.0011,.08*vSom()),t0); g.gain.exponentialRampToValueAtTime(.001,t0+.25);
   o.connect(g); g.connect(audio.destination); o.start(t0); o.stop(t0+.26);}catch(e){} }
@@ -1136,7 +1279,7 @@ const Musica={ tm:null, i:2, n:0, cur:null, src:null, g:null, buf:{}, falhou:fal
   ligar(){ const on=S.opts.music!==false; if(!on){ this.parar(); return; }
     try{ audio=audio||new (window.AudioContext||window.webkitAudioContext)(); audio.resume&&audio.resume(); }catch(e){ return; }
     if(this.falhou){ this.procedural(); return; }
-    this.tocar(S.tut<4?'tutorial':evNatalOn()?'natal':String(S.stop%FEIRAS.length+1).padStart(2,'0')); },
+    this.tocar(S.tut<4?'tutorial':evNatalOn()?'natal':String((m=>FEIRAS[m].volta?FEIRAS[m].apos+1:m+1)(fIdx(S.stop))).padStart(2,'0')); },
   carregar(k){ return this.buf[k]||(this.buf[k]=fetch(`musica/${k}.ogg`).then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(b=>new Promise((ok,no)=>audio.decodeAudioData(b,ok,no)))); },
   tocar(k){ if(this.cur===k&&this.src) return; this.cur=k;
     this.carregar(k).then(b=>{ if(this.cur!==k||S.opts.music===false) return;
@@ -1266,8 +1409,14 @@ function evPopup(){ const e=evAtivo(), cal=new Date().getTime();
    <div class="evlist">${evEtapas(e)}</div>${evColecao()}<button class="btn" data-act="mclose">${Ev('Fechar','Close')}</button>`); }
 const evCfgRow=()=>{ const e=evAtivo(), n=S.ev.got.length;
   return evEnfRow()+`<div class="row"><div><b>🎁 ${Ev('Eventos','Events')}</b><p>${e?`${e.ic} ${tx(e.name)}: ${Ev('faltam','left')} ${evCount(evLeft(e))}`:Ev('Nenhum evento ativo agora.','No event is on right now.')} · ${n} ${Ev(n===1?'prêmio guardado':'prêmios guardados',n===1?'prize kept':'prizes kept')}</p></div><button class="btn" data-act="evento">${Ev('Ver','Open')}</button></div>`; };
-const evBancaHtml=()=>{ const em=[]; for(const e of EVENTOS) for(const r of evTodos(e)) if(evTem(e,r)&&r.id!=='luzes'&&r.id!=='enfeites'&&r.id!=='gorro') em.push(evIc(r)); const arv=EVENTOS.some(e=>S.ev.got.includes(e.id+':enfeites'));
-  return evPiscaHtml()+(arv?`<div class="evarv" aria-hidden="true">${evIc({img:'ev-arvore',em:'🎄'})}</div>`:'')+(em.length?`<div class="evb" aria-hidden="true">${em.slice(0,6).join('')}</div>`:''); };
+/* Outros jogos da Bentevi Apps (status conferidos em 18/12/2026; atualizar a cada lançamento). Sem links para loja ainda. */
+const JOGOS=[
+  {id:'ler-brincando',n:'Ler Brincando',st:'teste',d:['Jogo de leitura para crianças: letras, sílabas e palavras em mundos para explorar. Os Mundos 1 e 2 são grátis.','A reading game for kids: letters, syllables and words across worlds to explore. Worlds 1 and 2 are free.']},
+  {id:'bentevi',n:'Bentevi',st:'breve',d:['Jogo de mistério com o bem-te-vi: pistas, segredos e enigmas para desvendar.','A mystery game starring the bem-te-vi bird: clues, secrets and puzzles to solve.']},
+  {id:'lume',n:'Lume: o Canto Perdido',st:'dev',d:['Aventura de exploração em 2.5D: um mundo grande, cheio de caminhos escondidos.','A 2.5D exploration adventure: a big world full of hidden paths.']}];
+const JOGO_ST={teste:['Em teste no Google Play','In testing on Google Play'],breve:['Em breve','Coming soon'],dev:['Em desenvolvimento','In development']};
+const evCantoHtml=()=>{ const em=[]; for(const e of EVENTOS) for(const r of evTodos(e)) if(evTem(e,r)&&r.id!=='luzes'&&r.id!=='enfeites'&&r.id!=='gorro') em.push(evIc(r)); const arv=EVENTOS.some(e=>S.ev.got.includes(e.id+':enfeites'));
+  return arv||em.length?`<div class="evcanto" aria-hidden="true">${arv?`<span class="evarv">${evIc({img:'ev-arvore',em:'🎄'})}</span>`:''}${em.slice(0,6).map(x=>`<span>${x}</span>`).join('')}</div>`:''; };
 const EV_NEW=()=>({got:[],prog:{},seen:{},cal:{}});
 /* ===================== NATAL: CALENDÁRIO E ENFEITES =====================
 Calendário de Natal: uma janela por dia do evento (datas de Brasília). Conta janelas abertas, não dias seguidos.
@@ -1409,7 +1558,7 @@ function spawn(k){
   if(!empty.length){ toast(t('boardFull')); return; }
   if(b.c>=cap())b.t=Date.now(); b.c--; const f=S.up.far, r=Math.random(), n=r<Math.min(.2,.03*f)?3:r<Math.min(.6,.1+.06*f)?2:1;
   tutFez('cesto');
-  const i=pick(empty); S.board[i]={l:k,n}; popAt=i; S.stats.items++; bump('spawn',1); Sfx.tocar('cesto',.6); render();
+  const i=pick(empty); S.board[i]={l:k,n}; popAt=i; S.stats.items++; bump('spawn',1); somCesto(n); render();
 }
 function merge(from,to,quiet,via){
   const r=doMerge(S.board,S.cols,S.rows,from,to,via); if(!r) return false;
@@ -1461,7 +1610,9 @@ function deliver(i,id){
     if(o.rec!=null&&!S.recipes.includes(o.rec)){ S.recipes.push(o.rec); (S.recFeira=S.recFeira||[]).push(o.rec); gain(30,30); toast(t('recipeFound',tx(RECIPES[o.rec].name))); }
     S.orders[S.orders.indexOf(o)]=newOrder();
     offer={xp:o.xp,co:o.co,who:c,until:Date.now()+8000};
-    if(S.served>=goal(S.stop)&&!S.goalSeen){ S.goalSeen=true; const nx=feira(S.stop+1); setTimeout(()=>Sfx.tocar('feira'),350);
+    if(S.vis){ if(S.served>=VIS_GOAL&&!S.goalSeen){ S.goalSeen=true; const fi=S.vis.f, r=visRew(); S.coins+=r; S.selos[fi]=(S.selos[fi]||0)+1; if(!S.done.includes(fi)) S.done.push(fi); setTimeout(()=>Sfx.tocar('feira'),350);
+      modal(`<div class="big">🎫</div><h1>${t('visitDone')}</h1><p>${t('visitDoneP',FEIRAS[fi].n,fmt(r),S.selos[fi])}</p>${recFeiraHtml()}<button class="btn" data-act="voltarrota">${t('backRoute')}</button><button class="btn ghosty" data-act="mclose">${t('stayHere')}</button>`); } }
+    else if(S.served>=goal(S.stop)&&!S.goalSeen){ S.goalSeen=true; const nx=feira(S.stop+1); setTimeout(()=>Sfx.tocar('feira'),350);
       modal(`<div class="big">⭐</div><h1>${t('fairDone')}</h1><p>${t('fairDoneP',goal(S.stop),feira(S.stop).n)}</p><p>${t('nextStop',nx.ic,nx.n,nx.c,nx.uf)}</p>${recFeiraHtml()}${nx.img?heroHtml(nx,'inline'):''}<button class="btn" data-act="travelask">${t('travelNow')}</button><button class="btn ghosty" data-act="mclose">${t('stay')}</button>`); }
     if(S.stats.orders%INTER_ORDERS===0) maybeInter();
   }
@@ -1489,7 +1640,7 @@ function expand(paid){
   S.board.forEach((x,i)=>{ if(x) nb[Math.floor(i/S.cols)*e.cols+i%S.cols]=x; });
   if(!paid) S.coins-=e.cost; S.board=nb; S.cols=e.cols; S.rows=e.rows; S.exp++; sel=null; render(); toast(t('expanded'));
 }
-function travelAsk(){
+function travelAsk(){ if(S.vis){ toast(t('visitBlock')); return; }
   const nx=S.stop+1, f=feira(nx), ls=linesAt(nx), gone=lines().filter(k=>!ls.includes(k));
   const val=S.board.reduce((a,x)=>a+(x&&gone.includes(x.l)?COV[x.n]*(x.n>=5?2:1):0),0);
   modal(`${heroHtml(f)}<h1>${f.n}</h1><p>${f.c} (${f.uf}) · ${reg(f)}${lap(nx)>1?' · '+t('lapN',lap(nx)):''}</p><p class="note">${tx(f.txt)}</p>
@@ -1501,17 +1652,19 @@ function recFeiraHtml(){ const rs=(S.recFeira||[]).filter(i=>RECIPES[i]); if(!rs
   return `<div class="recf"><b>📖 ${t('recFeira',rs.length)}</b>${rs.map(i=>{ const r=RECIPES[i];
     return `<div class="row"><span class="rie" aria-hidden="true">${r.it.map(([l,n])=>ie(l,n)).join('')}</span><div><b>${tx(r.name)}</b><p>${r.it.map(([l,n])=>item(l,n)[1]).join(' + ')}</p><p class="note">${tx(r.note)}</p></div></div>`; }).join('')}<p class="note">${t('recFeiraP',S.recipes.length,RECIPES.length)}</p></div>`; }
 function travel(){
-  if(S.served<goal(S.stop)) return;
-  const old=S.stop, oldLap=lap(old); S.stop++; S.served=0; S.goalSeen=false; S.recFeira=[];
+  if(S.vis||S.served<goal(S.stop)) return;
+  const old=S.stop, oldLap=lap(old), oldF=fIdx(old); if(!S.done.includes(oldF)) S.done.push(oldF);
+  S.rt=rtProx(S.rt); S.stop++; S.served=0; S.goalSeen=false; S.recFeira=[];
   const ls=lines(), now=Date.now(), f=feira(S.stop); let sold=0;
   S.board=S.board.map(x=>{ if(x&&!ls.includes(x.l)){ sold+=COV[x.n]*(x.n>=5?2:1); return null; } return x; });
   S.baskets={}; ls.forEach(k=>S.baskets[k]={c:0,t:now}); S.orders=[]; fillBoard(S);
   const rew=Math.min(500,50+25*old); S.coins+=sold+rew; S.boost.mag++; sel=null; selOrder=null; offer=null; tripBonus=rew;
   sheetName=null; $('sheet').hidden=true; homeOn=false;
-  const loc=CAST.filter(c=>c.at===S.stop%FEIRAS.length);
-  const html=`${heroHtml(f)}<h1>${t('welcome',f.c)}</h1><p><b>${f.n}</b>${lap(S.stop)>oldLap?`<br>${t('newLap',lap(S.stop),Math.round((lapBonus()-1)*100))}`:''}</p>
+  const loc=CAST.filter(c=>c.at===fIdx(S.stop)), nv=lap(S.stop), novas=FEIRAS.filter(x=>x.volta===nv);
+  if(nv>oldLap) S.novV=Math.max(S.novV||1,nv);
+  const html=`${heroHtml(f)}<h1>${t('welcome',f.c)}</h1><p><b>${f.n}</b>${nv>oldLap?`<br>${t('newLap',nv,Math.round((lapBonus()-1)*100))}${novas.length?`<br>${t('newMk',novas.map(x=>x.c).join(', '))}<br>${t('tier2Open')}`:''}`:''}</p>
    <p>${t('tripRew',fmt(rew+sold))}</p><p>${t('meet')}<br>${loc.map(c=>`${pf(c)} <b>${c.n}</b>, ${tx(c.role)}`).join('<br>')}</p><button class="btn" data-act="arrive">${t('openStall')}</button><button class="btn ghosty" data-act="tripdouble">${t('tripDouble',fmt(rew))}</button>`;
-  render(); playTrip(old%FEIRAS.length,S.stop%FEIRAS.length,()=>{ beep(520); beep(660,.12); beep(880,.24); modal(html); Musica.ligar(); });
+  render(); playTrip(oldF,fIdx(S.stop),()=>{ beep(520); beep(660,.12); beep(880,.24); modal(html); Musica.ligar(); });
 }
 const PXY=(lon,lat)=>{ const mer=a=>Math.log(Math.tan(Math.PI/4+a*Math.PI/360)), K=638.5/(mer(5.27)-mer(-33.75)); return [.3+(lon+73.99)*612/39.2,.3+(mer(5.27)-mer(lat))*K]; };
 const PF=f=>PXY(f.lon,f.lat);
@@ -1528,6 +1681,34 @@ function playTrip(a,b,cb){
     if(k<1) trip.raf=requestAnimationFrame(step); else trip.end=setTimeout(endTrip,reduce?900:500); };
   trip.raf=requestAnimationFrame(step);
 }
+// Visitar de novo um mercado por onde já passou: a banca da rota fica guardada (S.vis.snap) e volta igual depois.
+function visitAsk(fi){ const f=FEIRAS[fi]; if(!f) return;
+  if(S.vis){ toast(t('visitBlock')); return; }
+  modal(`${heroHtml(f)}<h1>${t('visitQ',f.n)}</h1><p>${f.c} (${f.uf}) · ${reg(f)}${S.selos[fi]?' · 🎫 '+S.selos[fi]:''}</p><p class="note">${tx(f.txt)}</p><p>${t('visitP',VIS_GOAL,fmt(visRew()))}</p>
+   <button class="btn" data-act="visit:${fi}">${t('visitGo')}</button><button class="btn ghosty" data-act="mclose">${t('notYet')}</button>`); }
+function visitar(fi){
+  if(S.vis||!FEIRAS[fi]||!passadas().has(fi)) return;
+  const now=Date.now(), from=fIdx(S.stop);
+  S.vis={f:fi,snap:{board:S.board,cols:S.cols,rows:S.rows,baskets:S.baskets,orders:S.orders,served:S.served,goalSeen:S.goalSeen,recFeira:S.recFeira||[]}};
+  S.board=Array(S.cols*S.rows).fill(null); S.served=0; S.goalSeen=false; S.recFeira=[]; S.orders=[];
+  S.baskets={}; lines().forEach(k=>S.baskets[k]={c:cap(),t:now}); fillBoard(S);
+  sel=null; selOrder=null; offer=null; tripBonus=0; sheetName=null; sheetPilha=[]; $('sheet').hidden=true; homeOn=false;
+  const f=FEIRAS[fi], loc=CAST.filter(c=>c.at===fi);
+  const html=`${heroHtml(f)}<h1>${t('visitWelcome',f.c)}</h1><p><b>${f.n}</b></p><p>${t('visitGoal',VIS_GOAL,fmt(visRew()))}</p>${loc.length?`<p>${loc.map(c=>`${pf(c)} <b>${c.n}</b>, ${tx(c.role)}`).join('<br>')}</p>`:''}<button class="btn" data-act="arrive">${t('openStall')}</button>`;
+  render(); playTrip(from,fi,()=>{ beep(660); beep(880,.12); modal(html); Musica.ligar(); });
+}
+function voltarRota(){
+  if(!S.vis) return; const sn=S.vis.snap, from=S.vis.f;
+  const sold=S.board.reduce((a,x)=>a+(x?COV[x.n]*(x.n>=5?2:1):0),0);   // o que ficou na banca da visita é vendido
+  let b=sn.board; if(sn.cols!==S.cols||sn.rows!==S.rows){ b=Array(S.cols*S.rows).fill(null); sn.board.forEach((x,k)=>{ if(x){ const j=Math.floor(k/sn.cols)*S.cols+k%sn.cols; if(j<b.length) b[j]=x; } }); }
+  S.board=b; S.baskets=sn.baskets; S.orders=sn.orders; S.served=sn.served; S.goalSeen=sn.goalSeen; S.recFeira=sn.recFeira; S.vis=null; S.coins+=sold;
+  sel=null; selOrder=null; offer=null; sheetName=null; sheetPilha=[]; $('sheet').hidden=true; homeOn=false;
+  render(); playTrip(from,fIdx(S.stop),()=>{ beep(880); beep(660,.12); toast(t('backHome',FEIRAS[fIdx(S.stop)].c,fmt(sold))); Musica.ligar(); render(); });
+}
+// Novidades da volta (para quem já estava na 2ª volta quando as feiras novas chegaram)
+function novidades(){ const v=S.rt.v, nov=FEIRAS.filter(f=>f.volta&&f.volta<=v); S.novV=Math.max(S.novV||1,v);
+  modal(`<div class="big">✨</div><h1>${t('novT')}</h1><p>${t('novP')}</p><div class="novl">${nov.map(f=>`<div class="row">${tileHtml(f)}<div><b>${f.n}</b><p>${f.c} (${f.uf})</p></div></div>`).join('')}</div><p>${t('tier2Open')}</p>
+   <button class="btn" data-act="nav:map">${t('openMap')}</button><button class="btn ghosty" data-act="mclose">${t('close')}</button>`); }
 function endTrip(){ if(!trip) return; cancelAnimationFrame(trip.raf); clearTimeout(trip.end); const cb=trip.cb; trip=null; $('trip').hidden=true; cb(); }
 function basketEmpty(k){
   pedirAvisos();
@@ -1641,7 +1822,7 @@ function iapItem(key){
   if(kind==='coins'){ const c=SHOP.coins.find(x=>x[0]===id); return {n:t('coinsN',fmt(c[1])),usd:c[2],give(){ S.coins+=c[1]; }}; }
   if(kind==='item'){ const c=SHOP.items.find(x=>x[0]===id); return {n:`${c[2]} × ${c[1]==='rec'?'⚡ '+t('recName'):'🧲 '+t('magName')}`,usd:c[3],give(){ S.boost[c[1]]+=c[2]; }}; }
   if(kind==='pack'){ const p=SHOP.packs.find(x=>x.id===id); return {n:tx(p.n),usd:p.usd,give(){ S.coins+=p.coins; S.boost.rec+=p.rec; S.boost.mag+=p.mag;
-      if(p.up) for(const k in UPS) S.up[k]=Math.min(UPS[k].max,S.up[k]+p.up); if(p.noAds) S.opts.noAds=true; if(p.once) S.iap.once.push(p.id); if(p.premio){ const e=evById(p.ev); evDar(e,evPremio(e,p.premio),true); } }}; }
+      if(p.up) for(const k in UPS) S.up[k]=Math.max(S.up[k],Math.min(UPS[k].max,S.up[k]+p.up)); if(p.noAds) S.opts.noAds=true; if(p.once) S.iap.once.push(p.id); if(p.premio){ const e=evById(p.ev); evDar(e,evPremio(e,p.premio),true); } }}; }
   if(kind==='up') return {n:`${tx(UPS[id].n)} · ${t('lvN',S.up[id]+1)}`,usd:SHOP.up,give(){ if(S.up[id]<UPS[id].max) S.up[id]++; }};
   if(kind==='exp'){ const e=EXPS[S.exp]; return e&&{n:t('expandTo',e.cols,e.rows),usd:SHOP.exp,give(){ expand(true); }}; }
   if(kind==='deco') return {n:tx(DECOR[+id][1]),usd:decoUsd(DECOR[+id][2]),give(){ if(!S.decor.includes(+id)) S.decor.push(+id); }};
@@ -1661,7 +1842,7 @@ function shopHtml(){
   const buy=(key,v,dis)=>`<button class="btn buy" data-act="iap:${key}" ${dis||!Compras.disponivel(key)?'disabled':''}><span>${Compras.rotulo(key,usd(v))}</span></button>`;
   const row=(ic,bd,name,desc,btn,tag)=>`<div class="row"><span class="thumb" aria-hidden="true">${ic}${bd?`<b>${bd}</b>`:''}</span><div><b>${name}</b>${tag?` <span class="tag">${tag}</span>`:''}<p>${desc}</p></div>${btn}</div>`;
   const base=SHOP.coins[0][1]/SHOP.coins[0][2], miss=DECOR.map((_,i)=>i).filter(i=>!S.decor.includes(i)), e=EXPS[S.exp];
-  const val=(k,lv)=>k==='far'?t('farV',...farOdds(lv).map(x=>Math.round(x*100))):k==='cap'?t('capV',BASE_CAP+CAP_UP*lv):t('spdV',mmss(Math.round(periodAt(lv)/1000)));
+  const val=(k,lv)=>k==='far'?t('farV',...farOdds(lv).map(x=>Math.round(x*100))):k==='cap'?t('capV',capAt(lv)):t('spdV',mmss(Math.round(periodAt(lv)/1000)));
   return `<p class="note">${Compras.modo==='play'?t('shopPlay'):t('shopNote')}</p><h2>${t('hPacks')}</h2>`
    +SHOP.packs.filter(packVisivel).map(p=>{ const got=p.once&&S.iap.once.includes(p.id); return row(p.ev?evById(p.ev).ic:'🎁','',tx(p.n),packText(p)+(p.once?' · '+t('once'):''),got?`<button class="btn" disabled>${t('bought')}</button>`:buy('pack-'+p.id,p.usd),p.seg?'':t('savePct',Math.round((1-p.usd/packValue(p))*100))); }).join('')
    +`<h2>${t('hCoins')}</h2>`+SHOP.coins.map(([id,n,v])=>{ const b=Math.round((n/v/base-1)*100); return row('🪙','',t('coinsN',fmt(n)),b>0?t('bonusPct',b):'&nbsp;',buy('coins-'+id,v)); }).join('')
@@ -1740,11 +1921,11 @@ function render(){ if(S&&S.ev) evFab();
   $('xptxt').textContent=`XP ${fmt(S.xp)} / ${fmt(need(S.level))}`;
   $('coins').innerHTML='🪙 '+fmt(S.coins)+(S.stop>=1&&PUB.loja?'<b>+</b>':''); $('coins').dataset.act=PUB.loja?'nav:shop':'nav:up'; $('coins').setAttribute('aria-label',t(PUB.loja?'shopAria':'coinsAria',fmt(S.coins)));
   renderOrders();
-  const f=feira(S.stop), g=goal(S.stop), done=S.served>=g;
+  const f=feira(S.stop), g=meta(), done=S.served>=g;
   const curIt=sel!=null?S.board[sel]:null, EL=encLvl();
   $('stripbox').className='striprow';
-  $('stripbox').innerHTML=(done?`<button class="strip go" data-act="travelask"><span>${t('goTravel',feira(S.stop+1).c)}</span></button>`
-    :`<button class="strip" data-act="nav:map" aria-label="${t('openMap')} · ${f.n} · ${t('clients',S.served,g)}">${tileHtml(f,'xs')}<span>${f.n}<span class="cid"> · ${f.c}</span></span><div class="bar"><i style="width:${S.served/g*100}%"></i></div><span class="cnt">👥 ${S.served}/${g}</span></button>`)
+  $('stripbox').innerHTML=(done?(S.vis?`<button class="strip go" data-act="voltarrota"><span>${t('backRoute')}</span></button>`:`<button class="strip go" data-act="travelask"><span>${t('goTravel',feira(S.stop+1).c)}</span></button>`)
+    :`<button class="strip" data-act="nav:map" aria-label="${t('openMap')} · ${f.n} · ${t('clients',S.served,g)}">${tileHtml(f,'xs')}<span>${S.vis?'🎫 ':''}${f.n}<span class="cid"> · ${f.c}</span></span><div class="bar"><i style="width:${S.served/g*100}%"></i></div><span class="cnt">👥 ${S.served}/${g}</span></button>`)
     +`<button class="encb${curIt&&curIt.n>=EL?' want':''}${S.encHint===1?' chama':''}" data-enc="1" aria-label="${t('encAria',ENC_N,EL)}">📦 ${S.enc.got}/${ENC_N} <small>${t('levelPlus',EL)}</small></button>`;
   $('board').innerHTML=S.board.map((x,i)=>x
     ?`<button class="cell has${sel===i?' sel':''}${popAt===i?' pop':''}" style="${lcs(x.l)}" data-cell="${i}" aria-label="${t('cellAria',item(x.l,x.n)[1],x.n)}"><span class="em">${item(x.l,x.n)[0]}</span><span class="lv">${x.n}</span></button>`
@@ -2017,19 +2198,21 @@ function bancaHtml(){
   if(!ls.length) h+=`<p class="vazia">${t('bancaVazia')}</p>`;
   for(const [i,p] of Object.entries(DECOR_POS)) if(has(+i))
     h+=`<div class="${p.t?'':'obj'}" style="left:${p.x}%;width:${p.w}%;${p.t?`top:${p.t-(31-T)}%`:`bottom:${p.b}%`};z-index:${p.z||(p.t?27:p.s?25:40-Math.round(p.b))}">${de(+i).replace('class="ii"',p.v?`style="margin-bottom:-${(p.v*100).toFixed(1)}%"`:'')}</div>`;
-  return h+evBancaHtml()+varal(5,6)+varal(10,8.5)+(has(0)?'<div class="toldo"></div>':'<div class="viga"></div>')+'</div></div>';
+  return h+evPiscaHtml()+varal(5,6)+varal(10,8.5)+(has(0)?'<div class="toldo"></div>':'<div class="viga"></div>')+'</div></div>';
 }
 function renderHome(){
-  const f=feira(S.stop), g=goal(S.stop), ls=lines(), gift=S.giftDay!==today(), d=Math.min((S.giftDay===dstr(Date.now()-864e5)?S.streak:0)+1,7), N=t('nav');
+  const f=feira(S.stop), g=meta(), ls=lines(), canto=evCantoHtml(), gift=S.giftDay!==today(), d=Math.min((S.giftDay===dstr(Date.now()-864e5)?S.streak:0)+1,7), N=t('nav');
   $('homein').innerHTML=`<div class="floaty" aria-hidden="true"><i style="left:4%;top:6px">🍉</i><i style="right:6%;top:0;animation-delay:.8s">🧀</i><i style="left:1%;top:40px;animation-delay:1.5s;font-size:20px">🌽</i><i style="right:1%;top:44px;animation-delay:.4s;font-size:20px">🥖</i></div>
    <div class="logo"><b>${t('logo')}</b><small>${t('logoSub')}</small>${t('logoSay')?`<p class="say">${t('logoSay')}</p>`:''}</div>
-   <div class="stall">${bancaHtml()}
+   ${S.rt.v>=2&&(S.novV||1)<S.rt.v&&FEIRAS.some(x=>x.volta&&x.volta<=S.rt.v)?`<button class="novb" data-act="novidades">${t('novB',FEIRAS.filter(x=>x.volta&&x.volta<=S.rt.v).length)}</button>`:''}
+   <div class="stall${canto?' comcanto':''}">${bancaHtml()}${canto}
      <div class="keeper"><span${evGorro()?' class="gorro"':''}>${pf(CAST[0])}${evGorro()?evIc({img:'ev-gorro',em:''}):''}</span><p><b>Seu Zé:</b> ${tx(TIPS[tip])}</p></div></div>
    <button class="play" data-act="play">▶ ${t('play',S.stats.items||S.stats.merges)}</button>
    ${gift?`<button class="gift" data-act="gift">${t('giftBtn',d,20*d)}</button>`:''}
    <button class="where${f.img?' art':''}" data-act="nav:map"${f.img?` style="--art:url('${artUrl(f)}')"`:''}><span><b>${f.img?'':f.ic+' '}${f.n}</b> · ${f.c} (${f.uf})</span><div class="bar"><i style="width:${Math.min(100,S.served/g*100)}%"></i></div>
-     <small>${t('homeLine',S.level,S.stop,lap(S.stop))} · ${S.served>=g?t('ready'):t('clients',S.served,g)}</small></button>
+     <small>${S.vis?'🎫 '+t('visiting')+' · ':''}${t('homeLine',S.level,S.stop,lap(S.stop))} · ${S.served>=g?t('ready'):t('clients',S.served,g)}</small></button>
    <div class="hnav">${[['map','🗺️',S.served>=g],['turma','🧑‍🤝‍🧑'],['miss','🎯',S.missions.some(m=>m.p>=m.goal)],...(PUB.loja?[['shop','🛒']]:[]),['help','❓'],['cfg','⚙️']].map(([k,i,dt])=>`<button data-act="nav:${k}"><span>${i}</span>${N[k]}${dt?'<i class="dot"></i>':''}</button>`).join('')}</div>
+   <button class="maisj" data-act="nav:jogos">${JOGOS.map(j=>`<img src="jogos/${j.id}.webp" alt="" onerror="this.remove()">`).join('')}<span>${t('maisJogos')}</span></button>
    <div class="seg" role="group" aria-label="${t('lang')}"><button data-act="lang:pt" aria-pressed="${LANG==='pt'}">🇧🇷 Português</button><button data-act="lang:en" aria-pressed="${LANG==='en'}">🌎 English</button></div>`;
 }
 function tick(){
@@ -2048,16 +2231,16 @@ function statsHtml(){
   return [Math.floor(s/60)+' min '+(s%60)+' s',m>.2?(S.stats.xp/m).toLocaleString(LANG==='en'?'en-US':'pt-BR',{maximumFractionDigits:1}):t('waiting'),fmt(S.stats.merges),fmt(S.stats.items),fmt(S.stats.orders),S.stop,S.stats.rew,S.stats.inter,`${S.iap.n} · ${usd(S.iap.usd)}`].map((b,i)=>`<span>${L[i]}</span><span>${b}</span>`).join('');
 }
 function mapSvg(o={}){
-  const pts=FEIRAS.map(PF), cur=S.stop%FEIRAS.length, base=(lap(S.stop)-1)*FEIRAS.length;
+  const pts=FEIRAS.map(PF), R=rota(S.rt.v), cur=fIdx(S.stop), pass=passadas(), rc=rtCur();
   const ufs=Object.entries(UFMAP).map(([k,d])=>`<path class="uf r${REGUF[k]}" d="${d}"><title>${k.toUpperCase()} · ${tx([REGS[REGUF[k]],REG[REGS[REGUF[k]]]])}</title></path>`).join('');
   const labs=Object.entries(UFLAB).filter(([k])=>k!=='df').map(([k,[x,y,r]])=>`<text class="uflab${r<15?' s':''}" x="${x}" y="${y}">${k.toUpperCase()}</text>`).join('');
-  let route=`<polyline class="route" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
-  if(!o.trip) route+=`<polyline class="route done" points="${pts.slice(0,cur+1).map(p=>p.join(',')).join(' ')}"/>`;
+  let route=`<polyline class="route" points="${R.map(i=>pts[i].join(',')).join(' ')}"/>`;
+  if(!o.trip) route+=`<polyline class="route done" points="${R.slice(0,S.rt.i+1).map(i=>pts[i].join(',')).join(' ')}"/>`;
   let extra='';
   if(o.trip){ const [a,b]=o.trip.map(i=>pts[i]), mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2, dx=b[0]-a[0], dy=b[1]-a[1], L=Math.hypot(dx,dy)||1, off=L*(o.plane?.22:.08);
     extra=`<path id="trippath" class="trippath" d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} Q${(mx+dy/L*off).toFixed(1)} ${(my-dx/L*off).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}"/><g id="veh" transform="translate(${a[0]} ${a[1]})"><text class="veh">${o.plane?'✈️':'🚌'}</text></g>`; }
-  const nodes=pts.map((p,i)=>{ const st=base+i<S.stop?'done':i===cur?'cur':'lock';
-    return `<g class="node ${st}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><title>${i+1}. ${FEIRAS[i].n}, ${FEIRAS[i].c}</title>${st==='cur'?'<circle class="ring" r="18"/>':''}<circle r="18"/>${FEIRAS[i].img?`<image href="${artUrl(FEIRAS[i])}" x="-16" y="-16" width="32" height="32" preserveAspectRatio="xMidYMid slice" clip-path="url(#nclip)"/>`:`<text>${FEIRAS[i].ic}</text>`}${st==='done'?'<circle class="ok" cx="14" cy="-14" r="8"/><text class="okt" x="14" y="-14">✓</text>':''}</g>`; }).join('');
+  const nodes=pts.map((p,i)=>{ const st=i===cur?'cur':pass.has(i)?'done':'lock', pos=R.indexOf(i), nv=FEIRAS[i].volta&&!(S.done||[]).includes(i)&&pos>=0, mov=o.trip&&o.trip.includes(i);
+    return `<g class="node ${st}${pos<0&&!mov?' prox':''}${i===rc&&S.vis?' casa':''}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><title>${pos>=0?pos+1+'. ':''}${FEIRAS[i].n}, ${FEIRAS[i].c}</title>${st==='cur'?'<circle class="ring" r="18"/>':''}<circle r="18"/>${FEIRAS[i].img?`<image href="${artUrl(FEIRAS[i])}" x="-16" y="-16" width="32" height="32" preserveAspectRatio="xMidYMid slice" clip-path="url(#nclip)"/>`:`<text>${FEIRAS[i].ic}</text>`}${st==='done'?'<circle class="ok" cx="14" cy="-14" r="8"/><text class="okt" x="14" y="-14">✓</text>':''}${nv?`<g class="nv"><rect x="-17" y="11" width="34" height="12" rx="6"/><text y="17">${t('novo')}</text></g>`:''}</g>`; }).join('');
   return `<svg viewBox="-8 -8 647 655" role="img" aria-label="${t('mapAria')}"><defs><clipPath id="nclip"><circle r="16"/></clipPath></defs>${ufs}${labs}${route}${nodes}${extra}</svg>`;
 }
 // Bolinhas de nível: uma cheia para cada nível comprado, vazias até o máximo, e o número (ex.: 3/10)
@@ -2074,7 +2257,7 @@ function verIng(l,n){
   const cab=(ic,nome)=>`<div class="ihead"><span class="ibig" style="--lc:${lc(l)}">${ic}</span><div><h2>${nome}</h2><p>${lname(l)} · ${t('nivelDe',n,MAX)}</p></div></div>`;
   if(!vis(n)){ modal(`<div class="info">${cab('❔','???')}<p class="itxt">${n===1?t('ingDica1'):(vis(n-1)?t('ingDica',item(l,n-1)[1]):t('ingDicaL'))}</p>${cadeia(l,n,vis)}<dl class="idet">${detRow(t('dOnde'),onde)}</dl></div>${fechaBtn()}`); return; }
   const rs=RECIPES.map((r,i)=>[r,i]).filter(([r])=>r.it.some(x=>x[0]===l&&x[1]===n)), rk=rs.filter(([,i])=>S.recipes.includes(i)).map(([r])=>tx(r.name)), rf=rs.length-rk.length;
-  const fas=CAST.filter(c=>c.fav===l&&(c.at<0||S.stop>=c.at)).map(c=>`${pf(c)} ${c.n}`).join(', ');
+  const fas=CAST.filter(c=>c.fav===l&&conheceu(c)).map(c=>`${pf(c)} ${c.n}`).join(', ');
   const prox=n>=MAX?t('dMax'):vis(n+1)?t('dJunte',item(l,n+1)[1]):t('dJunteNovo');
   modal(`<div class="info">${cab(ie(l,n),nm)}${INFO[l+n]?`<p class="itxt">${tx(INFO[l+n])}</p>`:''}${cadeia(l,n,vis)}<dl class="idet">${detRow(t('dProx'),prox)}${detRow(t('dOnde'),onde)}${detRow(t('dRec'),rs.length?[...rk,...(rf?[t('dRecFalta',rf)]:[])].join(', '):'')}${detRow(t('dFas'),fas)}</dl></div>${fechaBtn()}`);
 }
@@ -2092,14 +2275,17 @@ function verCast(id){
 function renderSheet(){
   const T=t('T'); let h='';
   if(sheetName==='map'){
-    const base=(lap(S.stop)-1)*FEIRAS.length, g=goal(S.stop), done=S.served>=g;
+    const R=rota(S.rt.v), g=meta(), done=S.served>=g, cur=fIdx(S.stop), rc=rtCur(), pass=passadas(), prox=FEIRAS.filter(f=>f.volta&&f.volta>S.rt.v&&f.volta===S.rt.v+1);
     h=`<p class="note">${t('mapNote',lap(S.stop),S.stop,Math.round((lapBonus()-1)*100))}</p>${t('mapGloss')?`<p class="note">${t('mapGloss')}</p>`:''}<div class="map">${mapSvg()}<div class="legend">${REGS.map((r,i)=>`<span><i class="r${i}" style="background:var(--r${i})"></i>${tx([r,REG[r]])}</span>`).join('')}</div></div>`
-     +FEIRAS.map((f,i)=>{ const s=base+i, st=s<S.stop?'ok':s===S.stop?'cur':'lock', ls=linesAt(s), loc=CAST.filter(c=>c.at===i);
-        return `<div class="row ${st==='cur'?'cur':st==='lock'?'lock':''}">${f.img?tileHtml(f,st==='lock'?'lock':''):`<span class="mtile">${st==='lock'?'🔒':f.ic}</span>`}<div><b>${i+1}. ${f.n}</b> ${st==='ok'?'⭐':''}<p>${f.c} (${f.uf}) · ${reg(f)}</p><p>${tx(f.txt)}</p><p>${ls.map(k=>ie(k,1)).join(' ')} · ${loc.map(c=>pf(c)).join(' ')} · ${t('goalN',goal(s))}</p>${st==='cur'?`<div class="bar"><i style="width:${Math.min(100,S.served/g*100)}%"></i></div><p>${t('served',S.served,g)}</p>`:''}</div>${st==='cur'?`<button class="btn" data-act="travelask" ${done?'':'disabled'}>${t('travel')}</button>`:''}</div>`; }).join('');
+     +(S.vis?`<div class="row cur"><div><b>🎫 ${t('visiting')}: ${FEIRAS[cur].n}</b><p>${t('visitGoal',VIS_GOAL,fmt(visRew()))}</p></div><button class="btn" data-act="voltarrota">${t('backRoute')}</button></div>`:'')
+     +R.map((i,pos)=>{ const f=FEIRAS[i], s=S.stop+pos-S.rt.i, st=i===cur?'cur':pass.has(i)?'ok':'lock', ls=st==='lock'||i===rc?linesFor(i,s):f.lines.slice(0,4), loc=CAST.filter(c=>c.at===i), nv=f.volta&&!(S.done||[]).includes(i), se=S.selos[i]||0;
+        const btn=st==='cur'?(S.vis?'':`<button class="btn" data-act="travelask" ${done?'':'disabled'}>${t('travel')}</button>`):i===rc&&S.vis?`<button class="btn ghosty" data-act="voltarrota">${t('backRoute')}</button>`:st==='ok'&&!S.vis?`<button class="btn ghosty" data-act="visitask:${i}">${t('visit')}</button>`:'';
+        return `<div class="row ${st==='cur'?'cur':st==='lock'?'lock':''}">${f.img?tileHtml(f,st==='lock'?'lock':''):`<span class="mtile">${st==='lock'?'🔒':f.ic}</span>`}<div><b>${pos+1}. ${f.n}</b> ${st==='ok'&&(S.done||[]).includes(i)?'⭐':''}${nv?` <span class="tag novo">${t('novo')}</span>`:''}${se?` <span class="tag">🎫 ${se}</span>`:''}<p>${f.c} (${f.uf}) · ${reg(f)}</p><p>${tx(f.txt)}</p><p>${ls.map(k=>ie(k,1)).join(' ')} · ${loc.map(c=>pf(c)).join(' ')} · ${t('goalN',st==='ok'?VIS_GOAL:goal(s))}</p>${st==='cur'?`<div class="bar"><i style="width:${Math.min(100,S.served/g*100)}%"></i></div><p>${t('served',S.served,g)}</p>`:''}</div>${btn}</div>`; }).join('')
+     +(prox.length?`<p class="note">${t('mapNext',S.rt.v+1,prox.map(f=>f.c).join(', '))}</p>`:'');
   } else if(sheetName==='turma'){
-    const met=c=>c.at<0||S.stop>=c.at;
+    const met=conheceu;
     h=`<p class="note">${t('turmaNote')} ${t('dToqueT')}</p>`
-     +CAST.map(c=>{ const f=S.friends[c.id]||{h:0,lv:0}, here=c.at<0||c.at===S.stop%FEIRAS.length;
+     +CAST.map(c=>{ const f=S.friends[c.id]||{h:0,lv:0}, here=c.at<0||c.at===fIdx(S.stop);
         return met(c)?`<div class="row toque${here?' cur':''}" data-act="vercast:${c.id}" role="button" tabindex="0"><span class="face">${pf(c)}</span><div><b>${c.n}</b> · ❤️ ${f.lv}<p>${tx(c.role)} · ${c.at<0?t('withYou'):FEIRAS[c.at].c} · ${t('likes',ie(c.fav,1),lname(c.fav))}</p><p>“${tx(c.q)}”</p><div class="bar"><i style="width:${f.h/needH(f.lv)*100}%"></i></div></div></div>`
           :`<div class="row lock"><span class="face">❔</span><div><b>???</b><p>${t('meetAt',FEIRAS[c.at].n,FEIRAS[c.at].c)}</p></div></div>`; }).join('');
   } else if(sheetName==='miss'){
@@ -2125,10 +2311,10 @@ function renderSheet(){
         :`<div class="row lock toque" data-act="verrec:${i}" role="button" tabindex="0"><div><b>???</b><p>${r.it.every(x=>ls.includes(x[0]))?t('recHere'):t('recOther')} · ${r.it.map(x=>lname(x[0])).join(' + ')}</p></div></div>`).join('')+evRecHtml());
   } else if(sheetName==='up'){
     const e=EXPS[S.exp], buy=(act,c,dis)=>`<button class="btn buy" data-act="${act}" ${dis?'disabled':''}><span>${t('buy')}</span><small>🪙 ${fmt(c)}</small></button>`;
-    const val=(k,lv)=>k==='far'?t('farV',...farOdds(lv).map(x=>Math.round(x*100))):k==='cap'?t('capV',BASE_CAP+CAP_UP*lv):t('spdV',mmss(Math.round(periodAt(lv)/1000)));
+    const val=(k,lv)=>k==='far'?t('farV',...farOdds(lv).map(x=>Math.round(x*100))):k==='cap'?t('capV',capAt(lv)):t('spdV',mmss(Math.round(periodAt(lv)/1000)));
     const grid=(c,r,oc,or)=>{ const z=Math.min(44/c,44/r), q=(z*.8).toFixed(1); let g=''; for(let y=0;y<r;y++) for(let x=0;x<c;x++) g+=`<rect class="${x>=oc||y>=or?'gn':'gc'}" x="${(x*z+(44-c*z)/2).toFixed(1)}" y="${(y*z+(44-r*z)/2).toFixed(1)}" width="${q}" height="${q}" rx="1.5"/>`; return `<svg viewBox="0 0 44 44" aria-hidden="true">${g}</svg>`; };
-    h=`<p class="note">${t('upNote')}</p>${S.stop>=1&&PUB.loja?`<div class="row"><div><p>${t('toShop')}</p></div><button class="btn sm" data-act="nav:shop">${t('openShop')}</button></div>`:''}<h2>${t('hBaskets')}</h2>`+Object.keys(UPS).map(k=>{ const u=UPS[k], lv=S.up[k], c=upCost(k), mx=lv>=u.max;
-        return `<div class="row"><span class="thumb" aria-hidden="true">${u.ic}${u.bd?`<b>${u.bd}</b>`:''}</span><div><b>${tx(u.n)}</b>${pips(lv,u.max)}<p>${tx(u.d)}</p><p class="nn">${mx?t('nowMax',val(k,lv)):t('nowNext',val(k,lv),val(k,lv+1))}</p></div>${mx?'':buy('buyup:'+k,c,S.coins<c)}</div>`; }).join('')
+    h=`<p class="note">${t('upNote')}</p>${S.stop>=1&&PUB.loja?`<div class="row"><div><p>${t('toShop')}</p></div><button class="btn sm" data-act="nav:shop">${t('openShop')}</button></div>`:''}<h2>${t('hBaskets')}</h2>`+Object.keys(UPS).map(k=>{ const u=UPS[k], lv=S.up[k], c=upCost(k), mx=lv>=upMax(k), t2=u.max2&&lv>=u.max&&nivel2();
+        return `<div class="row"><span class="thumb" aria-hidden="true">${u.ic}${u.bd?`<b>${u.bd}</b>`:''}</span><div><b>${tx(u.n)}</b>${t2?` <span class="tag n2">${t('up2')}</span>${pips(lv-u.max,u.max2)}`:pips(Math.min(lv,u.max),u.max)}<p>${tx(u.d)}</p><p class="nn">${mx?t('nowMax',val(k,lv)):t('nowNext',val(k,lv),val(k,lv+1))}</p>${u.max2&&lv>=u.max&&!nivel2()?`<p class="note">${t('up2Lock')}</p>`:''}</div>${mx?'':buy('buyup:'+k,c,S.coins<c)}</div>`; }).join('')
      +`<h2>${t('hBoard')}</h2>`+(e?`<div class="row"><span class="thumb">${grid(e.cols,e.rows,S.cols,S.rows)}</span><div><b>${t('expandTo',e.cols,e.rows)}</b>${pips(S.exp,EXPS.length)}<p>${t('boardD')}${S.level<e.lvl?' '+t('opensAt',e.lvl):''}</p><p class="nn">${t('nowNext',t('boardV',S.cols,S.rows),t('boardV',e.cols,e.rows))}</p></div>${buy('buyexp',e.cost,S.level<e.lvl||S.coins<e.cost)}</div>`:`<div class="row"><div>${pips(S.exp,EXPS.length)}<p class="note">${t('boardMax')}</p></div></div>`)
      +`<h2>${t('hDeco')}</h2>${pips(S.decor.length,DECOR.length)}<p class="note">${t('decoD')} ${S.level<6?t('opensAt',6):''} ${t('bonusNow',S.decor.length)}</p>`
      +DECOR.map(([em,n,c],i)=>{ const has=S.decor.includes(i); return `<div class="row"><span class="thumb" aria-hidden="true">${de(i)}</span><div><b>${tx(n)}</b><p>+1% XP</p></div>${has?`<button class="btn" disabled>${t('onStall')}</button>`:buy('buydeco:'+i,c,S.level<6||S.coins<c)}</div>`; }).join('');
@@ -2136,7 +2322,10 @@ function renderSheet(){
     h=shopHtml();
   } else if(sheetName==='help'){
     h=`<p class="note">${t('helpNote')}</p><div class="help">`+t('HELP').map(([i,a,b])=>`<div class="row"><span class="thumb" aria-hidden="true">${i}</span><div><b>${a}</b><p>${b}</p></div></div>`).join('')+'</div>'
-      +`<div class="row"><div><b>👨‍🌾 ${t('tutAgain')}</b><p>${t('tutAgainD')}</p></div><button class="btn" data-act="tutagain">${t('tutAgain')}</button></div>`;
+      +`<div class="row"><div><b>👨‍🌾 ${t('tutAgain')}</b><p>${t('tutAgainD')}</p></div><button class="btn" data-act="tutagain">${t('tutAgain')}</button></div>`
+      +`<p class="note creditos">${t('credFotos')}</p>`;
+  } else if(sheetName==='jogos'){
+    h=`<p class="note">${t('jogosNote')}</p>`+JOGOS.map(j=>`<div class="row jogo"><img class="jic" src="jogos/${j.id}.webp" alt="" onerror="this.remove()"><div><b>${j.n}</b> <span class="tag st-${j.st}">${tx(JOGO_ST[j.st])}</span><p>${tx(j.d)}</p>${j.v?`<p class="note">${tx(j.v)}</p>`:''}</div></div>`).join('');
   } else {
     const tg=(k,[a,b])=>`<div class="row"><div><b>${a}</b><p>${b}</p></div><button class="btn${S.opts[k]?'':' ghosty'}" data-act="opt:${k}" aria-pressed="${S.opts[k]}">${S.opts[k]?t('on'):t('off')}</button></div>`;
     const vol=(k,v,[a,b])=>{ const p=Math.round((S.opts[v]==null?1:S.opts[v])*100);
@@ -2228,13 +2417,17 @@ document.addEventListener('click',e=>{
     else if(k==='claim'){ const m=S.missions[+v]; if(m&&m.p>=m.goal){ S.missions[+v]=newMission(S,+v); S.coins+=m.co; const x=gain(m.xp,0); beep(880); toast(t('missDone',m.co,x)); render(); } }
     else if(k==='chest'){ if(S.daily.chest<CHEST_MAX) showAd('rew',()=>{ S.daily.chest++; S.coins+=Math.round(80*bonus()); S.boost.mag++; Sfx.tocar('premio'); }); }
     else if(k==='buyexp') expand();
-    else if(k==='buyup'){ const c=upCost(v); if(S.up[v]<UPS[v].max&&S.coins>=c){ S.coins-=c; S.up[v]++; beep(820); render(); pulsaSaldo(); } }
+    else if(k==='buyup'){ const c=upCost(v); if(S.up[v]<upMax(v)&&S.coins>=c){ S.coins-=c; S.up[v]++; beep(820); render(); pulsaSaldo(); } }
     else if(k==='buydeco'){ const i=+v; if(!S.decor.includes(i)&&S.level>=6&&S.coins>=DECOR[i][2]){ S.coins-=DECOR[i][2]; S.decor.push(i); beep(820); render(); } }
     else if(k==='ver'&&PUB.dev){ verTaps=(verTaps||0)+1; if(verTaps>=5){ verTaps=0; S.opts.dev=!S.opts.dev; toast(t(S.opts.dev?'devOn':'devOff')); render(); } }
     else if(k==='opt'&&v==='notif'){ S.opts.notif=!S.opts.notif; if(S.opts.notif&&Avisos) Avisos.pedir(); render(); }
     else if(k==='opt'){ S.opts[v]=!S.opts[v]; if(v==='music'||v==='sound'||v==='enfeites') Musica.ligar(); for(const x of lines()) S.baskets[x].t=Date.now(); render(); }
     else if(k==='travelask'){ closeModal(); travelAsk(); }
     else if(k==='travel'){ closeModal(); travel(); }
+    else if(k==='visitask'){ closeModal(); visitAsk(+v); }
+    else if(k==='visit'){ closeModal(); visitar(+v); }
+    else if(k==='voltarrota'){ closeModal(); voltarRota(); }
+    else if(k==='novidades') novidades();
     else if(k==='evento'){ if(a.closest('#over')) trocaModal(evPopup); else evPopup(); }
     else if(k==='calendario'){ if(a.closest('#over')) trocaModal(evCalendario); else evCalendario(); }
     else if(k==='calabre') calAbre(v);
@@ -2475,6 +2668,11 @@ function completa(){
   S.albumDone=S.albumDone||[]; S.ev=S.ev||EV_NEW(); S.ev.got=S.ev.got||[]; S.ev.prog=S.ev.prog||{}; S.ev.seen=S.ev.seen||{}; S.ev.cal=S.ev.cal||{}; if(S.opts.enfeites==null) S.opts.enfeites=true;
   if(!PUB.dev){ S.opts.dev=false; S.opts.test=false; }
   if(S.tut<4&&S.tutV!==2){ S.tutG=0; S.tutP=null; } S.tutV=2;   // tutorial animado: quem estava no antigo recomeça do início
+  // Rota com as feiras da 2ª volta: quem já jogava continua no mesmo mercado e na mesma volta
+  if(!S.rt||!rota(S.rt.v)||S.rt.i==null){ const v=Math.floor(S.stop/NBASE)+1; S.rt={v,i:Math.max(0,rota(v).indexOf(S.stop%NBASE))}; }
+  if(!Array.isArray(S.done)) S.done=S.stop>=NBASE?FEIRAS.map((f,i)=>i).filter(i=>!FEIRAS[i].volta):Array.from({length:S.stop},(_,i)=>i);
+  S.selos=S.selos||{}; if(S.novV==null) S.novV=S.rt.v>=2?1:S.rt.v;
+  if(S.vis&&(!S.vis.snap||!FEIRAS[S.vis.f])) S.vis=null;
 }
 function start(d){
   LANG=detectLang(); S=(d&&d.v===2&&Array.isArray(d.board))?d:load();
