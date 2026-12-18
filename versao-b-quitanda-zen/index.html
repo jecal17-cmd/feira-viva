@@ -1708,7 +1708,7 @@ function voltarRota(){
 // Novidades da volta (para quem já estava na 2ª volta quando as feiras novas chegaram)
 function novidades(){ const v=S.rt.v, nov=FEIRAS.filter(f=>f.volta&&f.volta<=v); S.novV=Math.max(S.novV||1,v);
   modal(`<div class="big">✨</div><h1>${t('novT')}</h1><p>${t('novP')}</p><div class="novl">${nov.map(f=>`<div class="row">${tileHtml(f)}<div><b>${f.n}</b><p>${f.c} (${f.uf})</p></div></div>`).join('')}</div><p>${t('tier2Open')}</p>
-   <button class="btn" data-act="nav:map">${t('openMap')}</button><button class="btn ghosty" data-act="mclose">${t('close')}</button>`); }
+   <button class="btn" data-act="novmapa">${t('openMap')}</button><button class="btn ghosty" data-act="mclose">${t('close')}</button>`); }
 function endTrip(){ if(!trip) return; cancelAnimationFrame(trip.raf); clearTimeout(trip.end); const cb=trip.cb; trip=null; $('trip').hidden=true; cb(); }
 function basketEmpty(k){
   pedirAvisos();
@@ -2428,6 +2428,7 @@ document.addEventListener('click',e=>{
     else if(k==='visit'){ closeModal(); visitar(+v); }
     else if(k==='voltarrota'){ closeModal(); voltarRota(); }
     else if(k==='novidades') novidades();
+    else if(k==='novmapa'){ closeModal(); empilha('map'); sheetName='map'; $('sheet').hidden=false; renderSheet(); $('sheet').scrollTop=0; }
     else if(k==='evento'){ if(a.closest('#over')) trocaModal(evPopup); else evPopup(); }
     else if(k==='calendario'){ if(a.closest('#over')) trocaModal(evCalendario); else evCalendario(); }
     else if(k==='calabre') calAbre(v);
