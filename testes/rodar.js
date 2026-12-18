@@ -1,7 +1,7 @@
 // Roda todos os testes da pasta testes/ e mostra um resumo. Sai com erro se algum falhar (assim o GitHub marca em vermelho).
 // Uso: cd testes && npm ci && npm test
 const {spawnSync}=require('child_process'), path=require('path');
-const TESTES=['abrir-jogos.js','pedidos-variedade.js','compras-kit.js','rota-save.js','rota-ultimo-cesto.js','quitanda-volta2.js'];
+const TESTES=['abrir-jogos.js','pedidos-variedade.js','compras-kit.js','rota-save.js','rota-ultimo-cesto.js','quitanda-volta2.js','quitanda-sem-anuncio-e-loja-moedas.js'];
 let falhou=[];
 for(const t of TESTES){
   console.log(`\n=== ${t}`);
