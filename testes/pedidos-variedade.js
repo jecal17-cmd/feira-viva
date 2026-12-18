@@ -7,7 +7,7 @@ const bloco=(ini,fim)=>{ const a=html.indexOf(ini); if(a<0) throw new Error('nã
 const regras=html.slice(html.indexOf('/* ===================== REGRAS'),html.indexOf('function tickBaskets('));
 const ctx={Math,Date}; vm.createContext(ctx);
 vm.runInContext(['let S;','const MAX=8;',bloco('const FEIRAS=[','\n];'),bloco('const CAST=[','\n];'),bloco('const RECIPES=[','\n];'),
-  bloco('const pick=',';\n'),bloco('const feira=',';\n'),bloco('const linesAt=',';\n'),bloco('const lines=',';\n'),bloco('const castAt=',';\n'),
+  bloco('const pick=',';\n'),bloco('const NBASE=','const linesAt=s=>linesDe(S,s);'),bloco('const lines=',';\n'),bloco('const castAt=',';\n'),
   regras,'globalThis.API={newOrder,linesAt,FEIRAS,usar:s=>{S=s;}};'].join('\n'),ctx);
 const A=ctx.API, N=20000;
 
