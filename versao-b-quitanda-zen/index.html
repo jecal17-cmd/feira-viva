@@ -491,6 +491,9 @@ const MAX=8, KEY='quitanda-zen-v2', ENC_N=5;
 const XPV=[0,1,4,9,18,36,70,140,280], COV=[0,1,2,5,10,22,45,90,180];
 const BASE_CAP=10, CAP_UP=2, BASE_PERIOD=90000;       // cargas por cesto, cargas por melhoria e ms por carga
 const AD_MAX=12, AD_CHARGE=6, CHEST_MAX=5, DOUBLE_MAX=15; // limites diários e prêmios de anúncio
+// Anúncio com prêmio que não carrega (ex.: conta de anúncios suspensa, sem internet): o prêmio sai mesmo assim, dentro dos
+// mesmos limites diários de cada botão, e com pelo menos AD_SEM_GAP ms entre dois prêmios sem anúncio (o tempo de um anúncio).
+const AD_SEM_GAP=30000;
 // Anúncios de tela cheia (espontâneos): só depois de 10 min de jogo desde a instalação, com pelo menos 6 min entre um e outro,
 // a cada 6 pedidos ou na chegada a um mercado; nunca nos 2 primeiros minutos depois de abrir o app nem nos 4 min seguintes a um
 // anúncio com prêmio que a pessoa escolheu ver. Subir de nível não mostra anúncio.
@@ -872,7 +875,10 @@ const SHOP={
         {id:'p3',n:['Kit Feirante','Vendor kit'],coins:5000,rec:12,mag:12,usd:6.99},
         // kit com noAds precisa ser once:true (permanente): só assim o "sem anúncios" volta ao reinstalar ou trocar de celular
         {id:'p4',n:['Kit Quitanda Lendária','Legendary Quitanda kit'],once:true,coins:8000,rec:15,mag:15,noAds:true,usd:9.99}],
- up:.99, exp:1.99, noAds:2.99, decoAll:7.99
+ up:.99, exp:1.99, noAds:2.99, decoAll:7.99,
+ // Itens comprados com moedas do jogo: [id, tipo, quantidade, preço em moedas]. Bem caros de propósito (cada unidade passa de
+ // 10.000 moedas: uns 200 pedidos a partir do nível 30), para quem tem pressa preferir os mesmos itens com dinheiro real logo acima na Loja.
+ coinItems:[['r1','rec',1,12000],['m1','mag',1,12000],['r3','rec',3,33000],['m3','mag',3,33000]]
 };
 const decoUsd=c=>c<=600?.5:c<=2500?.99:1.99;                       // preço de cada decoração, pela faixa do preço em moedas
 const packValue=p=>p.coins*UNIT.coins+p.rec*UNIT.rec+p.mag*UNIT.mag+(p.noAds?UNIT.noAds:0);
@@ -910,7 +916,8 @@ const UI={
   farV:(a,b)=>`${a}% nível 2 · ${b}% nível 3`, capV:n=>`${n} cargas`, spdV:x=>`1 carga a cada ${x}`,
   boardV:(c,r)=>`${c}×${r} (${c*r} casas)`, boardD:'Mais casas no tabuleiro para guardar e juntar itens.', opensAt:l=>`Abre no nível ${l}.`,
   decoD:'Enfeita sua banca na tela inicial e dá +1% de XP em tudo, para sempre.', upNote:'Moedas vêm de pedidos, vendas, missões e viagens. Toque em Comprar para usar.',
-  tapEnter:'Toque para entrar', adFail:'O anúncio não carregou. Tente de novo em instantes.', bonusNow:b=>`Bônus atual: +${b}%.`, uGiftMag:'Presente: 1 🧲 Junta-tudo', uGiftRec:'Presente: 1 ⚡ Recarga',
+  tapEnter:'Toque para entrar', adFail:'O anúncio não carregou. Tente de novo em instantes.', adSem:'O anúncio não carregou, mas o prêmio é seu!', adSemWait:s=>`Prêmio sem anúncio de novo em ${s} s.`,
+  hCoinItems:'Itens com moedas do jogo', coinItemsP:'Caros, para juntar com calma. Com pressa? Os mesmos itens estão em Itens, logo acima.', coinFalta:f=>`Faltam ${f} moedas.`, coinBuyT:'Trocar moedas', coinBuyP:(v,n)=>`Trocar <b>${v} 🪙</b> por <b>${n}</b>?`, coinBuyOk:v=>`Trocar ${v} 🪙`, coinBuyDone:n=>`Você ganhou ${n}!`, bonusNow:b=>`Bônus atual: +${b}%.`, uGiftMag:'Presente: 1 🧲 Junta-tudo', uGiftRec:'Presente: 1 ⚡ Recarga',
   credit:'Mapa do Brasil: @svg-maps/brazil, licença CC BY 4.0.',
   helpNote:'Tudo o que você precisa saber para tocar a sua banca.',
   HELP:[['🧺','Cestos','Toque num cesto para colher um item novo. Os cestos ganham cargas com o tempo, até encher, mesmo com o jogo fechado: 1 a cada 20 s no primeiro mercado, chegando a 90 s nos seguintes. No primeiro mercado eles começam cheios; nos outros, vazios.'],
@@ -1020,7 +1027,8 @@ const UI={
   farV:(a,b)=>`${a}% level 2 · ${b}% level 3`, capV:n=>`${n} charges`, spdV:x=>`1 charge every ${x}`,
   boardV:(c,r)=>`${c}×${r} (${c*r} spaces)`, boardD:'More spaces on the board to store and merge items.', opensAt:l=>`Opens at level ${l}.`,
   decoD:'Decorates your stall on the home screen and adds +1% XP to everything, forever.', upNote:'Coins come from orders, sales, missions and trips. Tap Buy to spend them.',
-  tapEnter:'Tap to enter', adFail:'The ad didn’t load. Please try again in a moment.', bonusNow:b=>`Current bonus: +${b}%.`, uGiftMag:'Gift: 1 🧲 Merge-all', uGiftRec:'Gift: 1 ⚡ Refill',
+  tapEnter:'Tap to enter', adFail:'The ad didn’t load. Please try again in a moment.', adSem:'The ad didn’t load, but the reward is yours!', adSemWait:s=>`Next reward without an ad in ${s} s.`,
+  hCoinItems:'Items for game coins', coinItemsP:'Pricey, so save up. In a hurry? The same items are under Items, just above.', coinFalta:f=>`${f} more coins needed.`, coinBuyT:'Trade coins', coinBuyP:(v,n)=>`Trade <b>${v} 🪙</b> for <b>${n}</b>?`, coinBuyOk:v=>`Trade ${v} 🪙`, coinBuyDone:n=>`You got ${n}!`, bonusNow:b=>`Current bonus: +${b}%.`, uGiftMag:'Gift: 1 🧲 Merge-all', uGiftRec:'Gift: 1 ⚡ Refill',
   credit:'Map of Brazil: @svg-maps/brazil, CC BY 4.0 license.',
   helpNote:'Everything you need to know to run your stall.',
   HELP:[['🧺','Baskets','Tap a basket to pick a new item. Baskets gain charges over time until full, even while the game is closed: 1 every 20 s at the first market, slowing to 90 s later on. They start full at the first market and empty at the others.'],
@@ -1533,10 +1541,16 @@ let adPausa=null, adN=0;
 function rushPausa(){ if(adN++===0) adPausa=Date.now(); }
 function rushVolta(){ if(adN===0||--adN>0) return; const d=Date.now()-adPausa, t0=adPausa; adPausa=null;
   for(const o of S.orders) if(o.rush&&o.rush>t0) o.rush+=d; save(); }
+// Se o anúncio com prêmio não carregar, o prêmio sai mesmo assim (ver AD_SEM_GAP).
+let adRodando=false;
+const adSemOk=()=>Date.now()-(S.stats.semAd||0)>=AD_SEM_GAP;
 function showAd(kind,cb){
+  if(AdNet&&adRodando) return;   // toque duplo enquanto um anúncio carrega: ignora (senão o 2º toque daria prêmio sem anúncio)
+  if(AdNet&&kind==='rew'&&!adSemOk()){ toast(t('adSemWait',Math.ceil((AD_SEM_GAP-(Date.now()-(S.stats.semAd||0)))/1000))); return; }
   rushPausa();
   if(kind==='rew'){ S.stats.rew++; S.stats.lastRew=Date.now(); } else S.stats.inter++;
-  if(AdNet){ closeModal(); AdNet.show(kind).catch(()=>false).then(ok=>{ rushVolta(); if(kind==='rew'){ if(ok){ if(cb)cb(); } else toast(t('adFail')); } render(); }); return; }
+  if(AdNet){ closeModal(); adRodando=true; AdNet.show(kind).catch(()=>false).then(ok=>{ adRodando=false; rushVolta();
+      if(kind==='rew'){ if(ok){ if(cb)cb(); } else { S.stats.semAd=Date.now(); if(cb)cb(); toast(t('adSem')); } } render(); }); return; }
   let s=kind==='rew'?4:3;
   const draw=()=>{ $('card').innerHTML=`<h2>${t('adTitle')}</h2><div class="adbox">${t(kind==='rew'?'adRew':'adInt')}</div><button class="btn" id="adclose" ${s>0?'disabled':''}>${s>0?t('closeIn',s):t('close')}</button>`;
     if(s<=0){ $('adclose').onclick=()=>{ rushVolta(); closeModal(); if(cb)cb(); render(); }; $('adclose').focus(); } };
@@ -1838,6 +1852,13 @@ function iapDar(key,restaurar){ const it=iapItem(key); if(!it) return '';
   it.give(); S.iap.n++; S.iap.usd=Math.round((S.iap.usd+it.usd)*100)/100; return it.n; }
 function iapFesta(nomes){ if(nomes.length){ beep(880); beep(1100,.12); toast(t('iapDone',nomes.join(', '))); } render(); if(sheetName) renderSheet(); }
 function iapBuy(key){ closeModal(); const n=iapDar(key); if(!n) return; save(); iapFesta([n]); }
+// Compra com moedas do jogo (SHOP.coinItems): pede confirmação, porque o preço é alto.
+function coinItemAsk(id){ const c=SHOP.coinItems.find(x=>x[0]===id); if(!c) return;
+  if(S.coins<c[3]){ toast(t('coinFalta',fmt(c[3]-S.coins))); return; }
+  modal(`<div class="big">${c[1]==='rec'?'⚡':'🧲'}</div><h2>${t('coinBuyT')}</h2><p>${t('coinBuyP',fmt(c[3]),`${c[2]} × ${t(c[1]==='rec'?'recName':'magName')}`)}</p><button class="btn" data-act="cbuyok:${id}">${t('coinBuyOk',fmt(c[3]))}</button><button class="btn ghosty" data-act="mclose">${t('cancel')}</button>`); }
+function coinItemBuy(id){ closeModal(); const c=SHOP.coinItems.find(x=>x[0]===id); if(!c||S.coins<c[3]) return;
+  S.coins-=c[3]; S.boost[c[1]]+=c[2]; S.stats.coinShop=(S.stats.coinShop||0)+1; save(); beep(880); beep(1100,.12);
+  toast(t('coinBuyDone',`${c[2]} × ${c[1]==='rec'?'⚡ '+t('recName'):'🧲 '+t('magName')}`)); render(); if(sheetName) renderSheet(); }
 function shopHtml(){
   const buy=(key,v,dis)=>`<button class="btn buy" data-act="iap:${key}" ${dis||!Compras.disponivel(key)?'disabled':''}><span>${Compras.rotulo(key,usd(v))}</span></button>`;
   const row=(ic,bd,name,desc,btn,tag)=>`<div class="row"><span class="thumb" aria-hidden="true">${ic}${bd?`<b>${bd}</b>`:''}</span><div><b>${name}</b>${tag?` <span class="tag">${tag}</span>`:''}<p>${desc}</p></div>${btn}</div>`;
@@ -1847,6 +1868,7 @@ function shopHtml(){
    +SHOP.packs.filter(packVisivel).map(p=>{ const got=p.once&&S.iap.once.includes(p.id); return row(p.ev?evById(p.ev).ic:'🎁','',tx(p.n),packText(p)+(p.once?' · '+t('once'):''),got?`<button class="btn" disabled>${t('bought')}</button>`:buy('pack-'+p.id,p.usd),p.seg?'':t('savePct',Math.round((1-p.usd/packValue(p))*100))); }).join('')
    +`<h2>${t('hCoins')}</h2>`+SHOP.coins.map(([id,n,v])=>{ const b=Math.round((n/v/base-1)*100); return row('🪙','',t('coinsN',fmt(n)),b>0?t('bonusPct',b):'&nbsp;',buy('coins-'+id,v)); }).join('')
    +`<h2>${t('hItems')}</h2>`+SHOP.items.map(([id,k,n,v])=>row(k==='rec'?'⚡':'🧲','×'+n,`${n} × ${t(k==='rec'?'recName':'magName')}`,t(k==='rec'?'recD':'magD'),buy('item-'+id,v))).join('')
+   +`<h2>${t('hCoinItems')}</h2><p class="note">${t('coinItemsP')}</p>`+SHOP.coinItems.map(([id,k,n,v])=>row(k==='rec'?'⚡':'🧲','×'+n,`${n} × ${t(k==='rec'?'recName':'magName')}`,S.coins>=v?t(k==='rec'?'recD':'magD'):t('coinFalta',fmt(v-S.coins)),`<button class="btn buy" data-act="cbuy:${id}" ${S.coins<v?'disabled':''}><span>🪙 ${fmt(v)}</span></button>`)).join('')
    +row('🚫','',t('noAdsName'),t('noAdsD'),S.opts.noAds?`<button class="btn" disabled>${t('bought')}</button>`:buy('noads-0',SHOP.noAds))
    +(Compras.modo==='play'?`<p class="note">${t('restoreP')}</p><button class="btn ghosty" data-act="restaurar">${t('restore')}</button>`:'');   // melhorias, ampliações e decorações não são vendidas: são conquistas com moedas do jogo
 }
@@ -2397,6 +2419,8 @@ document.addEventListener('click',e=>{
     else if(k==='shop'){ $('toast').hidden=true; closeModal(); empilha('shop'); sheetName='shop'; $('sheet').hidden=false; renderSheet(); $('sheet').scrollTop=0; }
     else if(k==='iap'&&PUB.loja) iapAsk(v);
     else if(k==='iapok'&&PUB.loja) iapBuy(v);
+    else if(k==='cbuy') coinItemAsk(v);
+    else if(k==='cbuyok') coinItemBuy(v);
     else if(k==='restaurar') Compras.restaurar();
     else if(k==='adpriv'){ if(AdNet) AdNet.privacy(); }
     else if(k==='tripskip') endTrip();
