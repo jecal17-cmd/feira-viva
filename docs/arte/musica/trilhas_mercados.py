@@ -1,4 +1,4 @@
-"""Trilhas de fundo dos 12 mercados do Quitanda Zen.
+"""Trilhas de fundo dos mercados (01 a 12: Quitanda Zen e Rota; 13 a 16: segunda volta, Rio Branco, Caruaru, Goiânia e Pelotas).
 
 Cada mercado ganha um loop calmo (16 compassos) com um toque discreto da música do lugar: o ritmo, os timbres e o
 andamento lembram o gênero local, mas tudo fica suave, para combinar com o clima "zen" do jogo. O loop fecha sem
@@ -179,6 +179,27 @@ def estilo(nome):
         R['perc'] = lambda b: [('tambor', 0, .5, 70), ('chocalho', 1, .3), ('tambor', 2, .45, 70), ('chocalho', 3, .3)]
         R['comp_'] = lambda b, ac: [('pluck', 0, ac[0] - 12, .7, .45, 1), ('sanf', 1, ac, .3), ('pluck', 2, ac[2] - 24, .6, .45, 1), ('sanf', 3, ac, .3)]
         R['rit'] = [[(0, .5), (.5, .5), (1, 1), (2, 1), (3, 1)], [(0, 1.5), (1.5, .5), (2, 2)]] * 8
+    # --- segunda volta (Rota das Feiras, dez/2026): os 4 mercados que eram da Quitanda ganham trilha própria
+    elif nome == '13':   # Rio Branco · valsa de seringueiro: sanfona em 3/4, violão, tambor de marcação bem leve
+        R.update(bpm=88, comp=3, raiz=62, esc=MENOR, prog=[0, 0, 4, 4, 5, 3, 4, 0, 5, 5, 3, 0, 6, 3, 4, 0], lead='sanfona', semente=23)
+        R['perc'] = lambda b: [('tambor', 0, .55, 65), ('chocalho', 1.5, .3)]
+        R['comp_'] = lambda b, ac: [('pluck', 0, ac[0] - 12, .7, .5, 1.3)] + [('pluck', s, n, .35, .8, .55) for s in (1, 2) for n in ac] + [('pad', 0, ac, 3)]
+        R['rit'] = [[(0, 2), (2, 1)], [(0, 1), (1, 1), (2, 1)]] * 8
+    elif nome == '14':   # Caruaru · banda de pífanos e forró pé de serra: pífano (sopro agudo), zabumba, triângulo
+        R.update(bpm=112, comp=4, raiz=67, esc=MIXO, prog=[0, 0, 6, 0, 3, 3, 6, 0, 0, 3, 6, 4, 3, 6, 4, 0], lead='pifano', semente=24)
+        R['perc'] = lambda b: [('tambor', 0, 1, 70), ('tambor', .75, .5, 70), ('tambor', 1.5, .7, 105), ('tambor', 2, .9, 70), ('tambor', 3, .6, 105), ('tambor', 3.5, .5, 70)] + [('triangulo', k / 4, .55 if k % 4 == 2 else .28, k % 4 == 2) for k in range(16)]
+        R['comp_'] = lambda b, ac: [('sanf', s, ac, .22) for s in (.5, 1.5, 2.5, 3.5)]
+        R['rit'] = [[(0, .5), (.5, .5), (1, .5), (1.5, .5), (2, 1), (3, 1)], [(0, .75), (.75, .25), (1, 1), (2, 2)]] * 8
+    elif nome == '15':   # Goiânia · catira: viola caipira ponteada, palmas e sapateado
+        R.update(bpm=100, comp=4, raiz=62, esc=MAIOR, prog=[0, 0, 4, 4, 0, 3, 4, 0, 3, 3, 0, 5, 3, 4, 4, 0], lead='harpa', semente=25)
+        R['perc'] = lambda b: [('palma', s, .55) for s in (0, .5, 1.5, 2, 2.5, 3.5)] + [('tambor', s, .45, 180) for s in (.25, .75, 2.25, 2.75)]
+        R['comp_'] = lambda b, ac: [x for k, n in enumerate([ac[0] - 12, ac[2], ac[1] + 12, ac[2], ac[0] - 12, ac[2], ac[1] + 12, ac[2] + 12]) for x in [('pluck', k * .5, n, .5, .95, .7), ('pluck', k * .5 + .01, n + 12, .2, .95, .5)]]
+        R['rit'] = [[(0, .5), (.5, .5), (1, 1), (2, .5), (2.5, .5), (3, 1)], [(0, 1), (1, 1), (2, 2)]] * 8
+    elif nome == '16':   # Pelotas · vaneira suave: gaita, violão, pandeiro leve (doce como a Fenadoce)
+        R.update(bpm=98, comp=4, raiz=69, esc=MAIOR, prog=[0, 3, 4, 0, 0, 3, 4, 4, 5, 3, 0, 4, 3, 4, 4, 0], lead='sanfona', semente=26)
+        R['perc'] = lambda b: [('tambor', 0, .55, 72), ('tambor', 2, .5, 72)] + [('chocalho', k / 2, .45 if k % 2 else .25) for k in range(8)]
+        R['comp_'] = lambda b, ac: [('pluck', 0, ac[0] - 12, .65, .5, 1), ('pluck', 2, ac[2] - 24, .55, .5, 1)] + [('sanf', s, ac, .24) for s in (1, 1.5, 3, 3.5)]
+        R['rit'] = [[(0, 1), (1, .5), (1.5, .5), (2, 2)], [(0, .5), (.5, .5), (1, 1), (2, 1), (3, 1)]] * 8
     return R
 
 # ----------------------------------------------------------------- render
@@ -212,6 +233,7 @@ def render(nome):
         elif lead == 'sanfona': add(sanfona(m, d * .95, 1.1), t)
         elif lead == 'sino': add(sino(m, max(d, 1.0)), t, 1.1)
         elif lead == 'harpa': add(pluck(m, max(d, 1.4), .95, .9), t, 1.0)
+        elif lead == 'pifano': add(sopro(m + 12, d * .9, ar=.15), t, .6)   # pífano: uma oitava acima, com mais sopro
     # loop sem emenda: o que passa do fim volta para o começo
     loop = mix[:L].copy(); cauda = mix[L:]; loop[:len(cauda)] += cauda[:L]
     # reverberação circular (sala pequena), também sem emenda

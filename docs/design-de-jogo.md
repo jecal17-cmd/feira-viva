@@ -387,6 +387,62 @@ Plano completo em `docs/eventos/natal-2026-plano.md`. Entrou agora o pacote que 
 - **Arte (05/12, à tarde):** prêmios, calendário e Seu Zé de gorro com a arte 3D (`itens/nt-*.webp` e `ev-*.webp`, nos dois jogos); cenário pintado "Feira de Natal" no topo do pop-up e do calendário (`mercados/natal.webp`); árvore de Natal sobre a banca para quem tem o prêmio Enfeites de Natal; na Rota, o caixote vira **presente embrulhado** nas 4 fases do evento (mesma regra, arte `obstaculos/presente-1..5.webp`). A linha jogável Ceia de Natal já tem arte (`nt-1` a `nt-5`), mas ainda não está no jogo.
 - **Testar:** `?evento=natal26&evdia=2026-12-24` simula o dia (o relógio do evento e do calendário passa a ser essa data, ao meio-dia de Brasília). `?evdia=2027-01-09` mostra a Segunda chance.
 
+### 3.19 Rota completa: mercados 5 a 16, chefes, Selos e prêmios (22/12/2026)
+
+A Rota passa de 4 para **16 mercados**: os 12 da Quitanda na mesma ordem e, depois de Curitiba, a **segunda volta** com os 4 mercados novos da Quitanda (Rio Branco, Caruaru, Goiânia e Pelotas). Cada mercado abre ao vencer o chefe do anterior. As 84 fases novas ficam no fim de `PHASES` (posições 32 a 115), e assim os saves antigos continuam valendo. No mapa, a primeira volta é a linha cheia e a segunda, tracejada; a lista do mapa ganha o título "Segunda volta".
+
+**Estrutura de cada mercado** (igual à dos 4 primeiros): fase 1 de boas-vindas (pedidos, sem regra nova), fase 2 com a regra do mercado e meta de criar item de nível 4, fase 3 com a terceira linha, fase 4 com a regra mais forte ou um tutorial, fase 5 com meta de criar item de nível 5, fase 6 com pedidos e obstáculos, e o chefe. Cada mercado tem 3 linhas próprias de 5 níveis (36 no total), 7 cartões do Diário, as curiosidades dos 15 itens no Álbum (`INFO`) e personagens dos pedidos (8 novos, com a mesma ilustração e biografia da Quitanda).
+
+| Mercado | Linhas | Regra nova | Chefe | Selo |
+|---|---|---|---|---|
+| 5 · Fortaleza | Caju, Caranguejo, Renda e rede | **Vento Aracati**: a cada 4 turnos, as fileiras marcadas são empurradas até a ponta | Vento Aracati: todas as fileiras, alternando o lado | 🍹 Cajuína: o 1º obstáculo de cada fase já começa aberto |
+| 6 · Campo Grande | Sobá, Chipa, Tereré | **Fila impaciente**: cada pedido espera um prazo; vencido, o cliente vai embora e leva 1 turno | Cheia do Pantanal: fila + cheia nas 2 fileiras de baixo | 🍜 Sobá: pedidos com prazo esperam 50% mais |
+| 7 · São Paulo | Mortadela, Pastel, Frutas do Mercadão | **Horário de pico**: a cada 3 turnos cai uma sacola numa casa vazia (obstáculo de 1 fusão) | Domingo de pico: sacolas a cada 2 turnos | 🥪 Mortadela: 25% de chance de um item de nível 2 de brinde ao entregar |
+| 8 · Belo Horizonte | Queijo de Minas, Doces de Minas, Café | **Fogão a lenha**: o item na casa do fogão sobe 1 nível a cada 4 turnos | A Maria-fumaça: o trem anda numa fileira | 🧀 Queijo Minas: 1 Caldeirão grátis por fase |
+| 9 · Rio de Janeiro | Feijão, Carne-seca, Cuscuz | **Troca de par**: a cada 4 turnos, duas colunas trocam de lugar | Forró até o sol raiar: 3 pares de colunas | 🪗 Forró: 3 fusões seguidas sem colher devolvem 1 turno |
+| 10 · Porto Alegre | Churrasco, Chimarrão, Café colonial | **Minuano**: a cada 4 turnos, a fileira gira 1 casa | Minuano forte: 3 fileiras | 🧉 Chimarrão: nos 2 primeiros turnos nenhuma regra age |
+| 11 · Florianópolis | Ostra, Berbigão, Tainha | **Ostras fechadas** (2 fusões ao lado) e **maré** na fileira de baixo | Arrastão da tainha: a rede arrasta as 2 fileiras de baixo | 🦪 Pérola: 5% de chance de a fusão subir 1 nível extra |
+| 12 · Curitiba | Pinhão, Barreado, Pierogi | **Geada**: a cada 4 turnos, 1 item congela por 3 turnos (não anda nem é entregue; fusão ao lado descongela) | Geada negra: 2 itens a cada 3 turnos + Minuano | 🌲 Pinhão: pedidos comuns pedem só 1 item |
+| 13 · Rio Branco | Cupuaçu, Castanha, Baixaria | **Ouriços**: a cada 5 turnos cai um na fileira de cima (2 fusões ao lado) | Cheia do rio Acre: ouriços + cheia | 🌰 Castanha: 1 Martelo grátis por fase |
+| 14 · Caruaru | Bode, Barro, São João | **Quadrilha**: duas fileiras trocam de lugar; sol de Salvador | Maior São João do Mundo: 3 pares de fileiras + sol que anda | 🎎 Barro: 20% de chance de o cesto dar nível 2 |
+| 15 · Goiânia | Pequi, Pamonha, Empadão | **Catira**: a coluna desce 1 casa; fila impaciente | Cavalhadas: cavaleiros em 2 colunas, em sentidos opostos, + fila e sacolas | 🟡 Pequi: +3 turnos na 1ª vez que os turnos acabam |
+| 16 · Pelotas | Doces finos, Pêssego, Charque | **Encomenda da Dona Lourdes** (como a da Maria Flor) e geada | A grande Fenadoce: geada, Minuano, fila e encomenda | 🎂 Doce Fino: 3 ⭐ com 40% dos turnos sobrando, 2 ⭐ com 20% |
+
+Todas as regras novas agem no fim do turno (`novoTick()`), depois do mofo, da maré, do sol e da roda. Obstáculos e itens presos (água, geada) funcionam como parede para o vento e para as fileiras que se mexem. Cada regra tem contador no topo da fase ("Vento → em 2 turnos"), casas marcadas com cor e seta, e uma linha na janela antes da fase (`regrasLi`). Tutoriais novos em `TUT` (63 telas, uma por regra, Selo e mercado). Valores em `VENTO_EVERY`, `FILA_PEN`, `FOGAO_EVERY`, `MOV_EVERY`, `GEADA_LEN`.
+
+**Selos.** Os 16 Selos seguem a regra de sempre: 3 itens de nível 5 de cada linha do mercado e o chefe vencido. Os Selos novos agem só quando estão na mochila e marcados para levar (`P.sl`). Os dois que dão ferramenta grátis (Queijo Minas e Castanha) ficam fora do limite de 2 ferramentas por fase; o botão da ferramenta mostra "grátis".
+
+**Prêmios.** Na primeira vitória sobre cada chefe sai o **baú do mercado** (`bauMercado`): 150 moedas, 1 Martelo e 1 Caldeirão, e +3 Turnos a cada 4 mercados. O chefe de Curitiba fecha a **primeira volta** (500 moedas e troféu 🥇); o de Pelotas fecha a **Rota** (1000 moedas e Troféu da Rota 🏆). Os troféus ficam em `S.trofeus` e aparecem na tela inicial. Nada disso é vendido na loja.
+
+**Arte.** Os itens, Selos, obstáculos e chefes dos mercados 5 a 16 ainda não têm arte: o jogo mostra o emoji e passa a usar a imagem assim que ela entra nas listas `ARTE_LINHAS`, `SELO_ART`, `OBS_ART` e `BOSS_ART`. Os emoji usados vão até a versão 13, para não virar quadradinho em Android mais antigo. Prompts (fundo verde ou rosa de chroma key) em `docs/arte/prompt-nano-banana-rota-completa.md`. A ilustração dos 4 mercados da segunda volta e dos 8 personagens novos veio da Quitanda.
+
+**Som.** Rio Branco, Caruaru, Goiânia e Pelotas ganharam trilha própria (`musica/13.ogg` a `16.ogg`: valsa de seringueiro, banda de pífanos com forró, catira e vaneira), geradas por `docs/arte/musica/trilhas_mercados.py`; a Quitanda passou a usá-las também (antes repetia a do mercado vizinho). Cada chefe pode ter um som próprio (`sons/chefe-<chefe>.mp3`, lista `SOM_CHEFE`), tocado quando a fase começa e quando a regra do chefe age; os 16 sons são gerados no ElevenLabs por `docs/arte/musica/sons_chefes_elevenlabs.py`, que pede a chave em `ELEVENLABS_API_KEY`. Até lá, os chefes ficam com os sons de sempre.
+
+**Balanceamento.** O robô de `testes/rota-robo.js` entrega o que conta para a meta, junta o que os pedidos e a meta pedem e colhe a linha que mais falta; não usa ferramentas, Selos nem Despensa e ignora sol, vento e fileiras que se mexem. Ele é mais forte que o robô da seção 3.16 nas metas de criar item, por isso as fases 2 e 5 dos 4 primeiros mercados subiram. Cada fase jogada 300 vezes (`node testes/rota-balanceamento.js 300`):
+
+| Mercado | 1 | 2 | 3 | 4 | 5 | 6 | Chefe |
+|---|---|---|---|---|---|---|---|
+| 1 · Belém | 100% | 85% | 97% | 33% | 69% | 68% | 58% |
+| 2 · Manaus | 100% | 87% | 98% | 36% | 72% | 42% | 57% |
+| 3 · Salvador | 100% | 96% | 99% | 38% | 68% | 48% | 49% |
+| 4 · Recife | 100% | 97% | 97% | 79% | 75% | 32% | 34% |
+| 5 · Fortaleza | 100% | 95% | 99% | 71% | 74% | 40% | 49% |
+| 6 · Campo Grande | 100% | 100% | 76% | 72% | 45% | 57% | 49% |
+| 7 · São Paulo | 100% | 94% | 98% | 98% | 72% | 63% | 59% |
+| 8 · Belo Horizonte | 100% | 98% | 98% | 52% | 78% | 69% | 59% |
+| 9 · Rio de Janeiro | 100% | 96% | 98% | 99% | 77% | 55% | 55% |
+| 10 · Porto Alegre | 100% | 97% | 96% | 75% | 72% | 54% | 45% |
+| 11 · Florianópolis | 100% | 86% | 99% | 37% | 75% | 53% | 43% |
+| 12 · Curitiba | 100% | 97% | 97% | 79% | 75% | 38% | 39% |
+| 13 · Rio Branco | 100% | 82% | 98% | 85% | 76% | 57% | 57% |
+| 14 · Caruaru | 100% | 96% | 99% | 76% | 69% | 42% | 36% |
+| 15 · Goiânia | 100% | 96% | 96% | 99% | 57% | 49% | 52% |
+| 16 · Pelotas | 100% | 75% | 99% | 75% | 76% | 54% | 42% |
+
+Ajustes feitos com o robô: a fase 6 de Pelotas pedia limpar 4 obstáculos com só 3 caixotes (0%); ganhou 1 caixote e geada mais lenta. As fases 5 de São Paulo, Belo Horizonte, Rio, Florianópolis, Curitiba, Rio Branco, Caruaru e Pelotas perderam de 1 a 4 turnos (estavam acima de 80%); as de Campo Grande e Goiânia ganharam turnos; os chefes de Rio Branco e Goiânia perderam 1 turno. A Dona Lourdes dá +1 turno por item entregue, por isso a fase 5 de Pelotas começa com menos turnos.
+
+**Vigiar com jogadores.** Se o vento e as fileiras que se mexem ficam claros sem ler o tutorial (o robô os ignora, então podem ser mais difíceis para uma pessoa do que a tabela diz, ou mais fáceis, para quem os usa a favor); se a fila impaciente frustra (perder 1 turno quando o cliente vai embora); e se a segunda volta, com regras misturadas, parece justa.
+
 ## 4. Versão B — Quitanda Zen (passatempo, foco em anúncios)
 
 ### 4.1 Loop

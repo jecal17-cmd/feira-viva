@@ -1,6 +1,7 @@
 """Fatia uma grade de itens gerada de uma vez (ver docs/arte/prompt-nano-banana.md) e põe cada item no jogo.
 
 Uso:  python fatiar_grade.py GRADE.png COLUNAS LINHAS LOTE
+  Grade em fundo verde (#00FF00) ou rosa (#FF00FF): o fundo é tirado pela cor (recortar_chroma.py), sem rembg.
   LOTE  chave de grades.json: "todos" (8 x 8), "1".."4" (4 x 4), "extra" (5 x 4: refações e decoração) ou "personagens" (6 x 5)
 Cada célula vira um item: o fundo é tirado (rembg), a matriz de 512 px vai para docs/arte/itens/ (ou docs/arte/itens/rota/)
 e o WebP normalizado vai para o jogo certo (Quitanda ou, com o prefixo rota/, Rota das Feiras).
@@ -10,11 +11,14 @@ import json, os, sys
 from PIL import Image
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 import recortar_itens as R
+import recortar_chroma as C
 
 RAIZ = os.path.normpath(os.path.join(AQUI, '..', '..', '..'))
 grade, cols, rows, lote = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
 codigos = json.load(open(os.path.join(AQUI, 'grades.json')))[lote]
 im = Image.open(grade).convert('RGB'); W, H = im.size; cw, ch = W / cols, H / rows
+chroma = C.tem_chroma(im)
+if chroma: print('fundo de chroma key: recorte pela cor')
 tmp = os.path.join(AQUI, '_celulas'); os.makedirs(tmp, exist_ok=True)
 def salvar(cod, q):
     if cod.startswith(('decoracao/', 'personagens/')):          # ainda não aparecem no jogo: só a matriz em docs/arte/
@@ -31,6 +35,6 @@ for k, cod in enumerate(codigos):          # "a+b": a mesma célula serve aos do
     x, y = k % cols, k // cols
     cel = im.crop((round(x * cw), round(y * ch), round((x + 1) * cw), round((y + 1) * ch)))
     arq = os.path.join(tmp, cod.replace('/', '_').replace('+', '_') + '.png'); cel.save(arq)
-    q = R.recortar(arq)
+    q = C.quadrado(C.recortar(arq)) if chroma else R.recortar(arq)
     for c in cod.split('+'): salvar(c, q)
     print(cod, 'ok')

@@ -4,6 +4,7 @@ Usado quando o recorte do fundo branco deixou sombra, halo ou manchas (dez/2026)
 imagem sobre um fundo de cor que não existe no objeto, e aqui a cor do fundo vira transparência.
 
 Uso:  python recortar_chroma.py CODIGO=IMAGEM.png [CODIGO=IMAGEM.png ...]
+      python recortar_chroma.py rota/CODIGO=IMAGEM.png        (item da Rota das Feiras: docs/arte/itens/rota/ e versao-a-rota-das-feiras/itens/)
       python recortar_chroma.py tutorial/NOME=IMAGEM.png      (prêmios do tutorial, 192 px, sem normalizar)
       python recortar_chroma.py decoracao/NOME=IMAGEM.png     (decoração da banca: matriz 512 + WebP 128 do jogo)
   A cor do fundo é lida nas bordas da imagem (mediana), então serve para verde ou rosa.
@@ -21,8 +22,15 @@ RAIZ = os.path.normpath(os.path.join(AQUI, '..', '..', '..'))
 TUTORIAL = os.path.join(RAIZ, 'versao-b-quitanda-zen', 'tutorial')
 PERTO, LONGE = 70, 150   # distância de cor ao fundo: até PERTO é fundo, a partir de LONGE é objeto (entre: borda suave)
 
-def recortar(caminho):
-    im = np.asarray(Image.open(caminho).convert('RGB')).astype(np.float32)
+def tem_chroma(img):
+    """True se a borda da imagem é verde (#00FF00) ou rosa (#FF00FF) chapado."""
+    a = np.asarray(img.convert('RGB')).astype(np.float32)
+    r, g, b = np.median(np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]]), axis=0)
+    return (g > 180 and r < 110 and b < 110) or (r > 180 and b > 180 and g < 110)
+
+def recortar(caminho, cortar=True):
+    """caminho: arquivo ou imagem PIL. cortar=False mantém o tamanho do quadro (ladrilhos dos obstáculos)."""
+    im = np.asarray((caminho if isinstance(caminho, Image.Image) else Image.open(caminho)).convert('RGB')).astype(np.float32)
     borda = np.concatenate([im[0], im[-1], im[:, 0], im[:, -1]])
     fundo = np.median(borda, axis=0)
     verde = fundo[1] > fundo[0] and fundo[1] > fundo[2]
@@ -56,6 +64,7 @@ def recortar(caminho):
         cor[..., 0] = np.where(np.minimum(r, b) > lim, np.minimum(r, np.maximum(lim, r - (np.minimum(r, b) - lim))), r)
         cor[..., 2] = np.where(np.minimum(r, b) > lim, np.minimum(b, np.maximum(lim, b - (np.minimum(r, b) - lim))), b)
     out = Image.fromarray(np.dstack([np.clip(cor, 0, 255), alfa * 255]).astype(np.uint8), 'RGBA')
+    if not cortar: return out
     out = out.crop(out.getchannel('A').point(lambda v: 255 if v > 10 else 0).getbbox())
     return out
 
@@ -79,6 +88,10 @@ if __name__ == '__main__':
             m = quadrado(out, 1.06).resize((512, 512), Image.LANCZOS)
             m.save(os.path.join(AQUI, '..', 'decoracao', nome + '.png'), optimize=True)
             m.resize((128, 128), Image.LANCZOS).save(os.path.join(RAIZ, 'versao-b-quitanda-zen', 'decoracao', nome + '.webp'), 'WEBP', quality=88, method=6)
+        elif cod.startswith('rota/'):
+            nome = cod.split('/', 1)[1]; os.makedirs(os.path.join(AQUI, 'rota'), exist_ok=True)
+            m = quadrado(out).resize((512, 512), Image.LANCZOS); m.save(os.path.join(AQUI, 'rota', nome + '.png'), optimize=True)
+            R.normalizar(m, nome).resize((256, 256), Image.LANCZOS).save(os.path.join(RAIZ, 'versao-a-rota-das-feiras', 'itens', nome + '.webp'), quality=88, method=6)
         else:
             quadrado(out).resize((512, 512), Image.LANCZOS).save(os.path.join(AQUI, cod + '.png'), optimize=True)
             R.para_jogo(cod)
