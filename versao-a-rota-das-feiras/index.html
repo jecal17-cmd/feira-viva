@@ -1211,7 +1211,8 @@ const SELOS=[['🍇',['Força do Açaí','Açaí Power'],['+3 turnos em toda fas
 const SELO_IC=SELOS.map(s=>s[0]);
 // Arte dos Selos 5 a 16 (itens/selo-<m+1>.webp, 16ª casa de cada grade do docs/arte/prompt-nano-banana-rota-completa.md):
 // inclua o número do mercado (0 a 15) aqui quando a imagem chegar. Sem arte, o Selo aparece como emoji.
-const SELO_ART=new Set([]), seloIc=m=>SELO_ART.has(m)?`<img class="si" src="itens/selo-${m+1}.webp" alt="">`:SELOS[m][0];
+const SELO_ART=new Set([4,5,6,7,8,9,10,11,12,13,14,15]),        // índice do mercado (selo-5 a selo-16)
+ seloIc=m=>SELO_ART.has(m)?`<img class="si" src="itens/selo-${m+1}.webp" alt="">`:SELOS[m][0];
 const MARKETS=[
  {n:'Ver-o-Peso',c:'Belém',img:'01-ver-o-peso-belem',uf:'PA',reg:0,ic:'🛶',lon:-48.5,lat:-1.45},{n:'Mercado Adolpho Lisboa',c:'Manaus',img:'02-mercado-adolpho-lisboa-manaus',uf:'AM',reg:0,ic:'🌳',lon:-60,lat:-3.1},
  {n:'Feira de São Joaquim',c:'Salvador',img:'03-feira-de-sao-joaquim-salvador',uf:'BA',reg:1,ic:'🥁',lon:-38.5,lat:-13},{n:'Mercado de São José',c:'Recife',img:'04-mercado-de-sao-jose-recife',uf:'PE',reg:1,ic:'🎭',lon:-34.9,lat:-8.05},
@@ -1580,7 +1581,8 @@ const pick=a=>a[Math.floor(Math.random()*a.length)], rint=(a,b)=>a+Math.floor(Ma
 // Arte (pastas itens/ e mercados/). Sem arte, fica o emoji.
 // Linhas com arte própria em itens/ (5 níveis cada). As 36 linhas dos mercados 5 a 16 usam o emoji até a arte chegar:
 // depois de recortar a grade (docs/arte/prompt-nano-banana-rota-completa.md), inclua o código da linha aqui.
-const ARTE_LINHAS=['ac','pe','jt','pr','md','fr','ff','cm','cc','cs','qc','cn'];
+const ARTE_LINHAS=['ac','pe','jt','pr','md','fr','ff','cm','cc','cs','qc','cn',
+ 'cj','cg','rd','sb','cp','te','mo','ps','fx','qm','dl','cf','fj','ks','cz','ch','mt','cl','os','bb','ta','ph','br','pg','cu','kb','bx','bo','bm','ju','pq','pm','eg','dc','pc','cq'];
 const ITEM_ART=new Set(ARTE_LINHAS.flatMap(l=>[1,2,3,4,5].map(n=>l+"-"+n)));
 const ie=(l,n)=>ITEM_ART.has(l+'-'+n)?`<img class="ii" src="itens/${l}-${n}.webp" alt="" draggable="false">`:LINES[l].it[n-1][0];
 const artUrl=f=>f.img?`mercados/${f.img}.webp`:'';
@@ -2364,7 +2366,7 @@ function regrasLi(c){ const li=(ic,pt,en)=>`<li>${ic} ${tr(pt,en)}</li>`; let h=
   if(c.geada) h+=li('❄️',`Geada: ${c.geada.n>1?c.geada.n+' itens congelam':'1 item congela'} a cada ${c.geada.e} turnos`,`Frost: ${c.geada.n>1?c.geada.n+' items freeze':'1 item freezes'} every ${c.geada.e} turns`);
   return h; }
 // Arte dos obstáculos já pronta em obstaculos/. Sem arte, o jogo mostra o emoji; ao chegar a arte, é só incluir o nome aqui.
-const OBS_ART=new Set(['caixa','mofo','engradado','sol','ciranda','presente']), obsArt=n=>OBS_ART.has(n);
+const OBS_ART=new Set(['caixa','mofo','engradado','sol','ciranda','presente','sacola','ostra','ourico']), obsArt=n=>OBS_ART.has(n);
 function gameHtml(){
   const left=P.turns-P.used, c=P.cfg, cur=sel!=null?P.board[sel]:null, have=new Set(P.board.concat(P.desp||[]).filter(x=>isItem(x)&&!x.m&&!x.g).map(x=>x.l+x.n)), [t3,t2]=estrelasCorte(), need3=Math.ceil(P.turns*t3);
   // Mercados 5 a 16: casas marcadas (vento, fileiras e colunas que se mexem, fogão) e a seta de cada regra.
@@ -2534,7 +2536,7 @@ const OBS_FX={crate:['caixa',[2,3,4,5],70,1.5],mold:['mofo',[2,3,4],120,1.3],lim
  engr:['engradado',[3,4,5],80,1.5],gift:['presente',[2,3,4,5],90,1.6],racha:['engradado',[2],260,1.35],calor:['sol',[5],520,1.15],giro:['ciranda',[5],420,3.2],
  // mercados 5 a 16: valem quando a arte entrar em OBS_ART (até lá, fxEmo mostra o emoji)
  sacola:['sacola',[2,3,4,5],70,1.5],'engr-ostra':['ostra',[3,4,5],80,1.5],'racha-ostra':['ostra',[2],260,1.35],'engr-ourico':['ourico',[3,4,5],80,1.5],'racha-ourico':['ourico',[2],260,1.35]};
-const OBS_PRE=[]; for(const n of ['caixa','mofo','engradado','sol','ciranda','presente']) for(let k=1;k<=5;k++){ const im=new Image(); im.src=`obstaculos/${n}-${k}.webp`; OBS_PRE.push(im); }
+const OBS_PRE=[]; for(const n of ['caixa','mofo','engradado','sol','ciranda','presente','sacola','ostra','ourico']) for(let k=1;k<=5;k++){ const im=new Image(); im.src=`obstaculos/${n}-${k}.webp`; OBS_PRE.push(im); }
 function fxObs(f){
   if((f.t==='saveiro'||f.t==='galo'||f.t==='boss')&&P&&P.cfg.boss) Sfx.tocar('chefe-'+P.cfg.boss,.8);
   if(f.t==='saveiro') return fxSaveiro(f);
@@ -2576,7 +2578,7 @@ function fxCai(f){ if(RM()) return; f.cells.forEach((k,j)=>{ const c=cellEl(k); 
 function fxVento(f){ const b=$('board'); if(!b||RM()) return; const r=b.getBoundingClientRect();
   f.rows.slice(0,4).forEach((row,j)=>{ const y=r.top+(row+.5)*r.height/ROWS; anim(fxEl('💨',f.dir>0?r.left:r.right,y,'',30),[{transform:T(0,0,.8),opacity:0},{transform:T(f.dir*r.width*.5,0,1.1),opacity:1,offset:.4},{transform:T(f.dir*r.width,0,.9),opacity:0}],800,'ease-in-out',j*90); }); }
 // Chefes novos: a ilustração do chefe desfila por cima do tabuleiro, como o Galo. Sem arte, desfila o emoji do chefe.
-const BOSS_ART=new Set([]);                                           // nomes de obstaculos/<chefe>.webp já prontos
+const BOSS_ART=new Set(['aracati','cheia','pico','trem','forro','minuano','arrastao','geada','acre','saojoao','cavalhada','fenadoce']);                                           // nomes de obstaculos/<chefe>.webp já prontos
 function fxBoss(){ const k=P&&P.cfg.boss, b=$('board'); if(!k||!b) return; shake(b,2); if(RM()) return; const r=b.getBoundingClientRect(), w=Math.min(140,r.width*.45), art=BOSS_ART.has(k);
   const el=document.createElement(art?'img':'div'); if(art){ el.src=`obstaculos/${k}.webp`; el.alt=''; } else { el.textContent=BOSS_IC[k]||'⭐'; el.style.fontSize=(w*.6)+'px'; }
   el.className='saveiro'+(art?'':' bossem'); el.style.width=w+'px'; el.style.top=(r.top+w*.45)+'px'; el.style.left=r.left+'px'; document.body.appendChild(el);
