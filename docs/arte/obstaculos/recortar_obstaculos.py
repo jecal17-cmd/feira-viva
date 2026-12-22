@@ -1,7 +1,10 @@
 """Recorta as tiras de 5 quadros do mofo e da caixa (fundo branco) em WebP transparentes.
 
 Uso: python docs/arte/obstaculos/recortar_obstaculos.py [nomes...]   (sem nomes: mofo, caixa, engradado, sol e saveiro;
-     os de Recife, quando chegarem: ciranda e galo)
+     os de Recife: ciranda e galo; mercados 5 a 16, ver docs/arte/prompt-nano-banana-rota-completa.md:
+     tiras sacola, ostra, ourico, gelo; chefes aracati, cheia, pico, trem, forro, minuano, arrastao, geada,
+     acre, saojoao, cavalhada, fenadoce)
+Fundo branco ou chapado verde (#00FF00) / rosa (#FF00FF): o chroma é detectado na borda e recortado pela cor.
 Entrada: docs/arte/obstaculos/{mofo,caixa,engradado,sol}-original.jpg (2320x464, 5 quadros de 464 px)
 Saída:   versao-a-rota-das-feiras/obstaculos/{nome}-1..5.webp (192 px)
          e o saveiro do chefe de Salvador (saveiro-original.jpg -> saveiro.webp, 360 px de largura)
@@ -16,6 +19,10 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy import ndimage
+sys.path.insert(0, str(Path(__file__).parents[1] / 'itens'))
+import recortar_chroma as C
+FIGURAS = ('saveiro', 'galo', 'aracati', 'cheia', 'pico', 'trem', 'forro', 'minuano', 'arrastao', 'geada',
+           'acre', 'saojoao', 'cavalhada', 'fenadoce')     # uma figura só, desfila sobre o tabuleiro no chefe
 
 AQUI = Path(__file__).parent
 SAIDA = AQUI.parents[2] / 'versao-a-rota-das-feiras' / 'obstaculos'
@@ -46,7 +53,17 @@ def recortar(quadro, miolos=True, limiar=175):
 SAIDA.mkdir(parents=True, exist_ok=True)
 nomes = sys.argv[1:] or ['mofo', 'caixa', 'engradado', 'sol', 'saveiro']
 for nome in nomes:
-    tira = Image.open(AQUI / f'{nome}-original.jpg')
+    arq = next((AQUI / f'{nome}-original.{e}' for e in ('jpg', 'png', 'webp') if (AQUI / f'{nome}-original.{e}').exists()), AQUI / f'{nome}-original.jpg')
+    tira = Image.open(arq); chroma = C.tem_chroma(tira)
+    if chroma and nome in FIGURAS:
+        q = C.recortar(tira); q.resize((360, round(360 * q.height / q.width)), Image.LANCZOS).save(SAIDA / f'{nome}.webp', quality=88, method=6)
+        print(f'{nome}.webp (chroma)'); continue
+    if chroma:                                   # tira de quadros: divide a largura em 5 partes iguais
+        lado = tira.width // 5
+        for k in range(5):
+            q = C.recortar(tira.crop((k * lado, 0, (k + 1) * lado, tira.height)), cortar=False)
+            q.resize((TAM, TAM), Image.LANCZOS).save(SAIDA / f'{nome}-{k + 1}.webp', quality=88, method=6); print(f'{nome}-{k + 1}.webp (chroma)')
+        continue
     if nome == 'ciranda':                        # ladrilhos opacos com espaçamento irregular: acha cada um pelas colunas não brancas
         a = np.asarray(tira.convert('RGB')).astype(int); escuro = a.min(2) < 225
         col = escuro.sum(0) > 40; lin = np.where(escuro.sum(1) > 40)[0]; xs, on = [], False
@@ -60,7 +77,7 @@ for nome in nomes:
             if k < 2:                                # versão espelhada para as rodas que giram ao contrário
                 q.transpose(Image.FLIP_LEFT_RIGHT).save(SAIDA / f'ciranda-{k + 1}i.webp', quality=88, method=6); print(f'ciranda-{k + 1}i.webp')
         continue
-    if nome in ('saveiro', 'galo'):              # uma figura só (saveiro de Salvador, Galo de Recife): recorta e corta as sobras
+    if nome in FIGURAS:              # uma figura só (saveiro de Salvador, Galo de Recife): recorta e corta as sobras
         q = recortar(tira, miolos=False, limiar=238); q = q.crop(q.getbbox())
         q.resize((360, round(360 * q.height / q.width)), Image.LANCZOS).save(SAIDA / f'{nome}.webp', quality=88, method=6)
         print(f'{nome}.webp'); continue

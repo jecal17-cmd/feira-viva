@@ -1287,7 +1287,7 @@ const Musica={ tm:null, i:2, n:0, cur:null, src:null, g:null, buf:{}, falhou:fal
   ligar(){ const on=S.opts.music!==false; if(!on){ this.parar(); return; }
     try{ audio=audio||new (window.AudioContext||window.webkitAudioContext)(); audio.resume&&audio.resume(); }catch(e){ return; }
     if(this.falhou){ this.procedural(); return; }
-    this.tocar(S.tut<4?'tutorial':evNatalOn()?'natal':String((m=>FEIRAS[m].volta?FEIRAS[m].apos+1:m+1)(fIdx(S.stop))).padStart(2,'0')); },
+    this.tocar(S.tut<4?'tutorial':evNatalOn()?'natal':String(fIdx(S.stop)+1).padStart(2,'0')); },
   carregar(k){ return this.buf[k]||(this.buf[k]=fetch(`musica/${k}.ogg`).then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(b=>new Promise((ok,no)=>audio.decodeAudioData(b,ok,no)))); },
   tocar(k){ if(this.cur===k&&this.src) return; this.cur=k;
     this.carregar(k).then(b=>{ if(this.cur!==k||S.opts.music===false) return;
