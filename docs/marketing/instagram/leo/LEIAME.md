@@ -13,11 +13,11 @@ Sem um desses itens, nada é publicado. Post sem aprovação não gera erro; pos
 ## Configuração, uma vez só
 
 1. **Instagram:** a @leoecafe precisa ser conta de criador ou comercial.
-2. **Meta:** no app "Bentevi Publicador" (developers.facebook.com), em Instagram → Configuração da API com login do Instagram, adicione a @leoecafe e gere o token.
+2. **Meta:** no app "Bentevi Publicador" (developers.facebook.com), em Casos de uso → Personalizar → Configuração da API com login unificado, abra "2. Gerar tokens de acesso". Em **Adicionar conta**, inclua a @leoecafe como Testador do Instagram; aceite o convite em instagram.com/accounts/manage_access, aba "Convites do testador"; volte e clique em **Gerar token**.
 3. **GitHub:** em Settings → Secrets and variables → Actions, crie `LEO_IG_TOKEN` (o token) e `LEO_IG_USER_ID` (o ID numérico da conta).
 4. **Conferir:** Actions → Instagram · Léo → Run workflow, modo `teste`.
 
-O token vale 60 dias. O publicador confere se ele é mesmo da @leoecafe antes de postar.
+O token do login unificado não expira. O publicador confere se ele é mesmo da @leoecafe antes de postar.
 
 ## Disparo pelo cron-job.org
 
