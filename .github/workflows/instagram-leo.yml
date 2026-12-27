@@ -1,0 +1,47 @@
+# Publica no Instagram (@leoecafe) as tirinhas APROVADAS de docs/marketing/instagram/leo/calendario.json.
+# Disparado pelo cron-job.org (workflow_dispatch). Separado do instagram.yml, que cuida da @benteviapps.
+#
+# Segredos (Settings → Secrets and variables → Actions → Secrets):
+#   LEO_IG_TOKEN    token da conta @leoecafe, gerado no app "Bentevi Publicador" (developers.facebook.com)
+#   LEO_IG_USER_ID  ID numérico da conta @leoecafe
+name: Instagram · Léo
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'teste = só conferir; agora = publicar o id abaixo já'
+        type: choice
+        options: [teste, agora, auto]
+        default: teste
+      id:
+        description: 'Id do post (AAAA-MM-DD), só para o modo "agora"'
+        required: false
+        default: ''
+
+concurrency:
+  group: instagram-leo
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: docs/marketing/instagram
+      - name: Publicar
+        env:
+          IG_TOKEN: ${{ secrets.LEO_IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.LEO_IG_USER_ID }}
+          MODO: ${{ github.event.inputs.modo }}
+          POST_ID: ${{ github.event.inputs.id }}
+        run: |
+          cd docs/marketing/instagram/leo
+          if [ "$MODO" = "teste" ]; then python3 publicar_leo.py --teste
+          elif [ "$MODO" = "agora" ]; then python3 publicar_leo.py --id "$POST_ID"
+          else python3 publicar_leo.py; fi
