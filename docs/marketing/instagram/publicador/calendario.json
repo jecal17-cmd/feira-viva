@@ -317,14 +317,12 @@
       "id": "2026-12-29",
       "quando": "2026-12-29T12:00:00-03:00",
       "app": "Ler Brincando",
-      "tipo": "carrossel",
+      "tipo": "reel",
       "midia": [
-        "lerbrincando:marca/instagram/dez-2026/feed/lb10-lancamento-1.jpg",
-        "lerbrincando:marca/instagram/dez-2026/feed/lb10-lancamento-2.jpg",
-        "lerbrincando:marca/instagram/dez-2026/feed/lb10-lancamento-3.jpg",
-        "lerbrincando:marca/instagram/dez-2026/feed/lb10-lancamento-4.jpg"
+        "feira-viva:docs/marketing/instagram/dez-2026/videos/r4-primeira-historinha.mp4"
       ],
-      "legenda": "Chegou! 🦉 O Ler Brincando está na Google Play. É o app em que a corujinha Lili ensina crianças de 5 a 7 anos a ler pelo som das letras: 8 mundos e 95 fases curtas, do primeiro som à primeira historinha. Não tem anúncios, funciona sem internet e os mundos 1 e 2 são grátis. A versão completa é uma compra única, liberada por um adulto.\n\nObrigado a cada família que testou com a gente nestas semanas. O link está na bio. Marque quem tem criança nessa fase 💛\n\n@brazil.games @abragames_oficial\n\n#alfabetização #alfabetizaçãofônica #educaçãoinfantil #lerbrincando #benteviapps"
+      "legenda": "A primeira historinha 📖 No fim da jornada, a criança lê frases inteiras com leitura acompanhada, feitas só com o que já aprendeu. Comente LER para testar.\n\n#alfabetizacao #lerbrincando #leitura #educacaoinfantil #benteviapps",
+      "capa": "lerbrincando:marca/instagram/dez-2026/reels/lb-r2-capa.jpg"
     },
     {
       "id": "2026-12-29-2",
@@ -351,12 +349,14 @@
       "id": "2026-12-31",
       "quando": "2026-12-31T12:00:00-03:00",
       "app": "Ler Brincando",
-      "tipo": "reel",
+      "tipo": "carrossel",
       "midia": [
-        "feira-viva:docs/marketing/instagram/dez-2026/videos/r4-primeira-historinha.mp4"
+        "lerbrincando:marca/instagram/dez-2026/feed/lb10-lancamento-1.jpg",
+        "lerbrincando:marca/instagram/dez-2026/feed/lb10-lancamento-2.jpg",
+        "lerbrincando:marca/instagram/dez-2026/feed/lb10-lancamento-3.jpg",
+        "lerbrincando:marca/instagram/dez-2026/feed/lb10-lancamento-4.jpg"
       ],
-      "legenda": "A primeira historinha 📖 No fim da jornada, a criança lê frases inteiras com leitura acompanhada, feitas só com o que já aprendeu. Comente LER para testar.\n\n#alfabetizacao #lerbrincando #leitura #educacaoinfantil #benteviapps",
-      "capa": "lerbrincando:marca/instagram/dez-2026/reels/lb-r2-capa.jpg"
+      "legenda": "Chegou! 🦉 O Ler Brincando está na Google Play. É o app em que a corujinha Lili ensina crianças de 5 a 7 anos a ler pelo som das letras: 8 mundos e 95 fases curtas, do primeiro som à primeira historinha. Não tem anúncios, funciona sem internet e os mundos 1 e 2 são grátis. A versão completa é uma compra única, liberada por um adulto.\n\nObrigado a cada família que testou com a gente nestas semanas. O link está na bio. Marque quem tem criança nessa fase 💛\n\n@brazil.games @abragames_oficial\n\n#alfabetização #alfabetizaçãofônica #educaçãoinfantil #lerbrincando #benteviapps"
     },
     {
       "id": "2027-01-01",
