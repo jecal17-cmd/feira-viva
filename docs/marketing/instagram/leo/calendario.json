@@ -7,7 +7,7 @@
    "app": "Léo",
    "titulo": "Alguma dúvida?",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2026-12-28-alguma-duvida.jpg"
    ],
