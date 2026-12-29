@@ -19,7 +19,7 @@
    "app": "Léo",
    "titulo": "Tô chegando",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2026-12-29-to-chegando.jpg"
    ],
@@ -31,7 +31,7 @@
    "app": "Léo",
    "titulo": "Dia de folga",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2026-12-30-dia-de-folga.jpg"
    ],
@@ -55,7 +55,7 @@
    "app": "Léo",
    "titulo": "Não posso levantar",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2027-01-01-nao-posso-levantar.jpg"
    ],
@@ -79,7 +79,7 @@
    "app": "Léo",
    "titulo": "Sem café",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2027-01-04-sem-cafe.jpg"
    ],
@@ -91,7 +91,7 @@
    "app": "Léo",
    "titulo": "Página 23",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2027-01-05-pagina-23.jpg"
    ],
@@ -103,7 +103,7 @@
    "app": "Léo",
    "titulo": "Dez mil passos",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2027-01-06-dez-mil-passos.jpg"
    ],
@@ -115,7 +115,7 @@
    "app": "Léo",
    "titulo": "Em ligação",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2027-01-07-em-ligacao.jpg"
    ],
@@ -127,7 +127,7 @@
    "app": "Léo",
    "titulo": "O pedido",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2027-01-08-o-pedido.jpg"
    ],
@@ -139,7 +139,7 @@
    "app": "Léo",
    "titulo": "Três em ponto",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2027-01-09-tres-em-ponto.jpg"
    ],
@@ -151,7 +151,7 @@
    "app": "Léo",
    "titulo": "Café forte",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2027-01-11-cafe-forte.jpg"
    ],
@@ -175,7 +175,7 @@
    "app": "Léo",
    "titulo": "Hora extra",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2027-01-13-hora-extra.jpg"
    ],
@@ -187,7 +187,7 @@
    "app": "Léo",
    "titulo": "Procura-se",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2027-01-14-procura-se.jpg"
    ],
@@ -199,7 +199,7 @@
    "app": "Léo",
    "titulo": "Até amanhã",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2027-01-15-ate-amanha.jpg"
    ],
@@ -223,7 +223,7 @@
    "app": "Léo",
    "titulo": "Sinal perfeito",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2027-01-18-sinal-perfeito.jpg"
    ],
@@ -235,7 +235,7 @@
    "app": "Léo",
    "titulo": "Ok.",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2027-01-19-ok.jpg"
    ],
@@ -247,7 +247,7 @@
    "app": "Léo",
    "titulo": "Zona de conforto",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2027-01-20-zona-de-conforto.jpg"
    ],
@@ -259,7 +259,7 @@
    "app": "Léo",
    "titulo": "Olho no olho",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2027-01-21-olho-no-olho.jpg"
    ],
@@ -271,7 +271,7 @@
    "app": "Léo",
    "titulo": "Dois reais",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2027-01-22-dois-reais.jpg"
    ],
@@ -283,7 +283,7 @@
    "app": "Léo",
    "titulo": "Hora de comer",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2027-01-23-hora-de-comer.jpg"
    ],
@@ -295,7 +295,7 @@
    "app": "Léo",
    "titulo": "Sugestão anônima",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2027-01-25-sugestao-anonima.jpg"
    ],
@@ -307,7 +307,7 @@
    "app": "Léo",
    "titulo": "Cinco minutos",
    "tipo": "imagem",
-   "aprovado": false,
+   "aprovado": true,
    "midia": [
     "feira-viva:docs/marketing/instagram/leo/midia/2027-01-26-cinco-minutos.jpg"
    ],
