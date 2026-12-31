@@ -14,6 +14,8 @@ Três jogos mobile em português, todos feitos em HTML5 de arquivo único e empa
 
 A desenvolvedora se chama **Bentevi Apps** (antes, Bentevi Games). Desde 25/11/2026 a vinheta de abertura é a mesma em todos os apps (Quitanda, Rota, Ler Brincando e Teto): o bem-te-vi chega voando e batendo as asas, freia, pousa no galho e canta; embaixo do nome aparece "apps". A arte veio do Nano Banana e o código fica em `vinheta.montar`/`vinheta.quadro` (bloco `VINHETA_IMG` + motor, antes de `let introState`); fontes, recortes, prompts e o vídeo em `docs/arte/vinheta/`. O canto é uma gravação real (0,84 s), isolada de um vídeo com filtro de ruído espectral e embutida em base64 nos dois `index.html` (`CANTO`); se o aparelho não decodificar, volta o canto sintetizado (`birdSynth`). O bico e as letras "bem · te · vi" seguem o tempo das notas da gravação (`CALL`). Arquivos em `docs/arte/bentevi-canto.wav` e `.mp3`.
 
+**Mais jogos da Bentevi Apps (26/12/2026):** os jogos se divulgam entre si num painel só. Na Quitanda é a folha `jogos` (const `JOGOS`), e a Rota ganhou o mesmo painel; o mesmo conteúdo está em `src/jogos.js` da Vertente, da Cobertura e da Correnteza e em "Mais jogos" no menu do Bentevi e do Lume. Entraram os três jogos de lógica: **Vertente**, **Cobertura** e **Correnteza** (repositórios próprios, em desenvolvimento). O **Ler Brincando não recebe o painel**, por causa do público infantil (decisão do Jean). Ao mudar a situação de um jogo (em desenvolvimento, em breve, na Google Play), mude em todos. Imagens em `versao-*/jogos/` (WebP 160 px); teste em `testes/mais-jogos.js`.
+
 ## Onde está cada coisa (feira-viva)
 
 | Caminho | Conteúdo |

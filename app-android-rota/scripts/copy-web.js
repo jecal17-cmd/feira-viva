@@ -15,7 +15,7 @@ fs.writeFileSync(path.join(dst, 'index.html'), html);
 const icone = path.join(path.dirname(src), 'icone-192.png');
 if (fs.existsSync(icone)) fs.copyFileSync(icone, path.join(dst, 'icone-192.png'));
 // Arte dos mercados, dos itens, dos personagens e dos obstáculos; trilhas dos mercados e sons dos chefes
-for (const pasta of ['mercados', 'itens', 'personagens', 'musica', 'obstaculos', 'sons']) {
+for (const pasta of ['mercados', 'itens', 'personagens', 'musica', 'obstaculos', 'sons', 'jogos']) {
   const arte = path.join(path.dirname(src), pasta);
   if (fs.existsSync(arte)) fs.cpSync(arte, path.join(dst, pasta), { recursive: true });
 }

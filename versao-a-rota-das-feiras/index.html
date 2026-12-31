@@ -70,6 +70,11 @@ h1{font-size:26px;line-height:1.1} h2{font-size:18px}
 .hero{background:var(--panel);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:6px}
 .hero .big{font-size:40px;letter-spacing:6px}
 .hgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.maisj{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--panel);border-radius:14px;padding:6px 10px;font-weight:800;font-size:12.5px;text-align:left;min-height:44px}
+.maisj img{width:26px;height:26px;border-radius:7px;object-fit:cover}.maisj span{margin-left:4px}
+.jogo .jic{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:none}
+.jogo .btn{display:inline-block;margin-top:8px;text-decoration:none}
+.tag.st-play{background:#2A8F63;color:#fff}.tag.st-teste{background:#E8F5E9;color:#1B5E20}.tag.st-breve{background:#FFF3CD;color:#7A5600}.tag.st-dev{background:#E3E7FF;color:#2A2AB8}
 .ii{width:1.12em;height:1.12em;object-fit:contain;vertical-align:-.2em;pointer-events:none;-webkit-user-drag:none}
 .mbanner{flex:0 0 auto;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--bg)} .mbanner img{width:100%;height:100%;object-fit:cover;display:block}
 .mtile{flex:0 0 auto;width:52px;height:52px;border-radius:12px;overflow:hidden;display:grid;place-items:center;font-size:28px;line-height:1;background:var(--bg);position:relative}
@@ -2307,6 +2312,16 @@ function bancaHtml(){
 }
 // "ao Mercado ..., em Manaus" / "à Feira de São Joaquim, em Salvador": artigo pelo começo do nome.
 const dePara=f=>`${/^(Feira|Rota)/.test(f.n)?'à':'ao'} ${f.n}, em ${f.c}`;
+/* Mais jogos da Bentevi Apps: o mesmo painel da Quitanda Zen (situação conferida em 26/12/2026; mudar também lá e em src/jogos.js da Vertente, da Cobertura e da Correnteza). */
+const JOGOS=[
+  {id:'quitanda-zen',n:'Quitanda Zen',st:'play',loja:'https://play.google.com/store/apps/details?id=com.feiraviva.quitanda',d:['A irmã calma da Rota: junte itens sem pressa e sem derrota, viajando pelas feiras do Brasil.','The Trail’s calm sister: merge items with no rush and no losing, travelling through Brazil’s markets.']},
+  {id:'vertente',n:'Vertente',st:'dev',d:['Lógica com água, no espírito do sudoku: erga o relevo e deixe a água contar se você acertou.','A water logic puzzle in the spirit of sudoku: raise the land and let the water tell you if you got it right.']},
+  {id:'cobertura',n:'Cobertura',st:'dev',d:['Lógica com antenas: ache cada uma pelo sinal que chega aos prédios.','An antenna logic puzzle: find each one by the signal that reaches the buildings.']},
+  {id:'correnteza',n:'Correnteza',st:'dev',d:['Lógica com setas: descubra a corrente e leve o barquinho até a saída.','An arrow logic puzzle: work out the current and guide the little boat to the exit.']},
+  {id:'bentevi',n:'Bentevi',st:'breve',d:['Jogo de mistério com o bem-te-vi: pistas, segredos e enigmas para desvendar.','A mystery game starring the bem-te-vi bird: clues, secrets and puzzles to solve.']},
+  {id:'lume',n:'Lume: o Canto Perdido',st:'dev',d:['Aventura de exploração em 2.5D: um mundo grande, cheio de caminhos escondidos.','A 2.5D exploration adventure: a big world full of hidden paths.']},
+  {id:'ler-brincando',n:'Ler Brincando',st:'teste',d:['Jogo de leitura para crianças: letras, sílabas e palavras em mundos para explorar. Os Mundos 1 e 2 são grátis.','A reading game for kids: letters, syllables and words across worlds to explore. Worlds 1 and 2 are free.']}];
+const JOGO_ST={play:['Na Google Play','On Google Play'],teste:['Em teste no Google Play','In testing on Google Play'],breve:['Em breve','Coming soon'],dev:['Em desenvolvimento','In development']};
 function homeHtml(){
   const ts=totalStars(), nc=S.cards.length, ult=ultM();
   return `<div class="homein"><div class="logo"><b>Rota das<br>Feiras</b><small>${tr('Feira Viva · versão de teste','Brazil’s market trail · test build')}</small>${LANG==='en'?'<p class="say"><i>rota das feiras</i> (HO-tah dahs FAY-rahs): the trail of street markets</p>':''}</div>
@@ -2314,6 +2329,7 @@ function homeHtml(){
    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap"><span class="pill">⭐ ${ts}</span><span class="pill">🪙 ${fmt(S.coins)}</span><span class="pill">📖 ${nc}/${CARDS.length}</span>${(S.trofeus||[]).includes('rota')?`<span class="pill" role="img" title="${tr('Troféu da Rota','Trail Trophy')}" aria-label="${tr('Troféu da Rota','Trail Trophy')}">🏆</span>`:(S.trofeus||[]).includes('volta1')?`<span class="pill" role="img" title="${tr('Primeira volta completa','First leg complete')}" aria-label="${tr('Troféu da primeira volta','First leg trophy')}">🥇</span>`:''}</div></div>
    <button class="btn big" data-act="go:map">▶ ${tr('Jogar','Play')}</button>
    <div class="hgrid"><button data-act="sheet:diary"><span>📖</span>${tr('Diário','Journal')}</button><button data-act="sheet:selos"><span>🏅</span>${tr('Selos','Seals')}</button><button data-act="sheet:album"><span>🧺</span>${tr('Álbum','Album')}${Object.values(S.alb).includes(1)||Object.values(S.met).includes(1)?'<i class="dot"></i>':''}</button><button data-act="sheet:shop"><span>🛒</span>${tr('Loja','Shop')}</button><button data-act="sheet:cfg"><span>⚙️</span>${tr('Ajustes','Settings')}</button></div>
+   <button class="maisj" data-act="sheet:jogos">${JOGOS.slice(0,6).map(j=>`<img src="jogos/${j.id}.webp" alt="" onerror="this.remove()">`).join('')}<span>${tr('Mais jogos da Bentevi Apps','More games from Bentevi Apps')}</span></button>
    ${langSeg()}</div>`;
 }
 const PXY=(lon,lat)=>{ const mer=a=>Math.log(Math.tan(Math.PI/4+a*Math.PI/360)), K=638.5/(mer(5.27)-mer(-33.75)); return [.3+(lon+73.99)*612/39.2,.3+(mer(5.27)-mer(lat))*K]; };
@@ -2477,6 +2493,8 @@ function renderSheet(){
     h=`<p class="note">${tr(`Selos são conquistados jogando, nunca vendidos. Antes de cada fase você escolhe quais levar. Cada um dos ${OPEN_M} mercados tem o seu, e a mochila leva todos.`,`Seals are earned by playing, never sold. Before each level you choose which ones to bring. Each of the ${OPEN_M} markets has its own, and the bag holds all of them.`)}</p>`
      +sealChecks()
      +SELOS.map(([em,n,d],i)=>`<div class="row${S.selos.includes(i)?' cur':' lock'}"><span class="face">${S.selos.includes(i)?seloIc(i):'🔒'}</span><div><b>${tx(n)}</b> · ${MARKETS[i].c}<p>${tx(d)}</p></div></div>`).join('');
+  } else if(sheetName==='jogos'){ T=tr('Mais jogos','More games');
+    h=`<p class="note">${tr('Outros jogos feitos pela mesma equipe da Rota das Feiras.','Other games made by the Rota das Feiras team.')}</p>`+JOGOS.map(j=>`<div class="row jogo"><img class="jic" src="jogos/${j.id}.webp" alt="" onerror="this.remove()"><div><b>${j.n}</b> <span class="tag st-${j.st}">${tx(JOGO_ST[j.st])}</span><p>${tx(j.d)}</p>${j.loja?`<a class="btn sm" href="${j.loja}" target="_blank" rel="noopener">${tr('Ver na Google Play','View on Google Play')}</a>`:''}</div></div>`).join('');
   } else { T=tr('Ajustes','Settings');
     const rows=PHASES.map((c,i)=>{ const h=phStat(i), done=h.wins+h.losses, rate=done?Math.round(h.losses/done*100):null, al=rate!=null&&done>=3&&(rate>60||rate<10);
       return (pnum(i)===1?`<tr class="grp"><td colspan="7">${mkt(i).ic} ${mkt(i).c}</td></tr>`:'')+`<tr><td>${pnum(i)}${c.boss?' '+bossIc(c):''}</td><td>${h.tries}</td><td>${h.wins}</td><td>${h.losses}${h.stuck?` (${h.stuck}🧱)`:''}</td><td class="${al?'alert':''}">${rate==null?'—':rate+'%'}</td><td>${h.wins?(h.left/h.wins).toFixed(1):'—'}</td><td>${starsOf(i)||'—'}</td></tr>`; }).join('');
